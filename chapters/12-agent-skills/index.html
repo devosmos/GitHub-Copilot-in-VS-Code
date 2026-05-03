@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="12-agent-skills">
+  <title>Agent Skills — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h1>Agent Skills</h1>
+    <p class="subtitle">Portable, reusable skill modules that extend agent capabilities</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand the Agent Skills architecture</li>
+      <li class="animate-in">Create a skill folder with instructions and scripts</li>
+      <li class="animate-in">Load skills on-demand during agent sessions</li>
+      <li class="animate-in">Build cross-tool compatible skills</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Agent Skills? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>What Are Agent Skills?</h2>
+    <p>Skills are folders containing <strong>instructions + scripts + resources</strong> that teach agents <em>how</em> to do specific tasks. Unlike agents (which define <strong>WHO</strong>), skills define <strong>WHAT</strong> and <strong>HOW</strong>. Open standard at <code>agentskills.io</code>. Think of skills as <em>"training modules"</em> for your AI.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📖</span>
+        <h4>Instructions + Scripts</h4>
+        <p>Each skill is a folder with an <code>instructions.md</code> file that explains the procedure, plus optional helper scripts and resource files the agent can use.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Reusable Modules</h4>
+        <p>Skills are portable — drop a skill folder into any project, and any agent can pick it up. Share skills across teams, projects, and organizations.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>Cross-Tool Compatible</h4>
+        <p>Skills work across <strong>VS Code</strong>, <strong>Copilot CLI</strong>, and the <strong>Coding Agent</strong> (cloud). Write once, use everywhere — the same skill works in any environment.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Agents vs. Skills:</strong> Agents define <em>who</em> does the work (a security reviewer, a documentation writer). Skills define <em>how</em> to do the work (run tests, deploy code, migrate APIs). An agent can load multiple skills to expand its capabilities.
+    </div>
+  </section>
+
+  <!-- Slide 4: Skill Folder Structure -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Skill Folder Structure</h2>
+    <p>A skill is a <strong>folder</strong> containing at minimum an <code>instructions.md</code> file. Supporting scripts, templates, and configs are optional but powerful additions. The <code>instructions.md</code> tells the agent how to use the skill, when to apply it, and what tools are needed.</p>
+    <pre><code><span class="fn">test-runner</span>/                    <span class="com"># skill folder</span>
+├── <span class="str">instructions.md</span>             <span class="com"># REQUIRED — what the skill does</span>
+├── <span class="fn">run_tests.sh</span>                <span class="com"># helper script (optional)</span>
+├── <span class="fn">parse_results.py</span>            <span class="com"># analysis script (optional)</span>
+└── <span class="fn">templates</span>/                  <span class="com"># resource files (optional)</span>
+    └── <span class="str">report_template.md</span>      <span class="com"># output template</span>
+
+<span class="fn">deployment</span>/                     <span class="com"># another skill</span>
+├── <span class="str">instructions.md</span>             <span class="com"># deployment procedure</span>
+├── <span class="fn">deploy.sh</span>                   <span class="com"># deployment script</span>
+└── <span class="fn">checklist.md</span>                <span class="com"># pre-deploy checklist</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>The <code>instructions.md</code> file is the heart of every skill.</strong> It tells the agent: when to use the skill, the step-by-step workflow to follow, what tools are required, and how to format the output. Everything else is supporting material.
+    </div>
+  </section>
+
+  <!-- Slide 5: Creating a Skill -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Creating a Skill</h2>
+    <p>Let's walk through creating a <strong>test-runner skill</strong> step by step. This skill teaches an agent how to discover, run, and analyze Python tests — then suggest fixes for failures.</p>
+    <pre><code><span class="com"># Step 1: Create the skill folder</span>
+<span class="fn">mkdir</span> <span class="str">test-runner</span>
+
+<span class="com"># Step 2: Write instructions.md</span>
+<span class="com"># This is the core — it tells the agent:</span>
+<span class="com"># - WHEN to use: "run tests", "check tests", "fix tests"</span>
+<span class="com"># - HOW to discover: find test_*.py, *_test.py files</span>
+<span class="com"># - HOW to run: python -m pytest -v --tb=short</span>
+<span class="com"># - HOW to analyze: parse results, summarize, fix failures</span>
+
+<span class="com"># Step 3: Add helper scripts</span>
+<span class="com"># run_tests.sh — discovers tests, runs pytest, reports results</span>
+<span class="com"># The agent can execute this script via run_in_terminal</span>
+
+<span class="com"># Step 4: Use the skill</span>
+<span class="com"># In Agent mode, ask: "Run the tests and fix any failures"</span>
+<span class="com"># The agent loads the skill and follows the instructions:</span>
+<span class="com"># → Discovers test files</span>
+<span class="com"># → Runs pytest with verbose output</span>
+<span class="com"># → Parses results into a summary table</span>
+<span class="com"># → Suggests fixes for each failing test</span></code></pre>
+    <div class="callout callout-info">
+      <strong>Skills are declarative:</strong> You describe the <em>procedure</em>, not imperative code. The agent interprets the instructions and adapts to the current project. The same test-runner skill works for any Python project — it discovers tests dynamically.
+    </div>
+  </section>
+
+  <!-- Slide 6: Skills vs Agents vs Prompts -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Skills vs Agents vs Prompts</h2>
+    <p>These three features work together as a layered system. Understanding the distinction helps you decide which to create for each use case.</p>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Defines</th>
+          <th>Purpose</th>
+          <th>Example</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Agents</strong> (<code>.agent.md</code>)</td>
+          <td>WHO</td>
+          <td>A persona / role with tools</td>
+          <td>Security Reviewer, Doc Writer</td>
+        </tr>
+        <tr>
+          <td><strong>Skills</strong> (folder)</td>
+          <td>HOW</td>
+          <td>A procedure / workflow</td>
+          <td>Test Runner, Deployment</td>
+        </tr>
+        <tr>
+          <td><strong>Prompt Files</strong> (<code>.prompt.md</code>)</td>
+          <td>WHAT</td>
+          <td>A specific task template</td>
+          <td>/scaffold-api, /add-tests</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1.5em;">All three can work together: An <strong>agent</strong> uses <strong>skills</strong> to accomplish tasks triggered by <strong>prompt files</strong>.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🧑‍💼</span>
+        <h4>Agents = WHO</h4>
+        <p>Define a persona with a role, expertise, and tool access. The agent is the <em>actor</em> — the one doing the work.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Skills = HOW</h4>
+        <p>Define a step-by-step procedure or workflow. Skills are <em>capabilities</em> that any agent can learn and apply.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>Prompts = WHAT</h4>
+        <p>Define a specific task to accomplish. Prompt files are <em>triggers</em> — slash commands that kick off a task.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Practical Skill Ideas -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Practical Skill Ideas</h2>
+    <p>Skills can model any <strong>repeatable workflow</strong>. Here are four high-impact skills you can build for your projects right away.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Test Runner</h4>
+        <p>Discover test files, run pytest with verbose output, parse results into a summary table, identify failing tests, and suggest targeted fixes with explanations.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🚀</span>
+        <h4>Deployment</h4>
+        <p>Build the project, run linting and type checks, execute the test suite, follow a pre-deploy checklist, and generate a deployment summary report.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Code Migrator</h4>
+        <p>Analyze code for deprecated patterns, identify API version differences, apply upgrade transformations, and verify compatibility after migration.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>Performance Profiler</h4>
+        <p>Run benchmarks on target functions, identify bottlenecks using profiling tools, suggest optimizations, and validate that changes improve performance.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Design principle:</strong> A good skill is specific enough to be useful but general enough to work across projects. Focus on the <em>workflow pattern</em>, not project-specific details.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Hands-on: Exploring a Skill</h2>
+    <p>Explore the <strong>sample-skill/</strong> directory in this chapter. Read the files to understand how a skill teaches an agent to run tests.</p>
+    <pre><code><span class="com"># Step 1: Explore the skill folder</span>
+<span class="com"># Open the sample-skill/ directory in this chapter</span>
+<span class="com"># You'll find:</span>
+<span class="com">#   instructions.md  — the core skill definition</span>
+<span class="com">#   run_tests.sh     — helper script for discovering/running tests</span>
+
+<span class="com"># Step 2: Read instructions.md</span>
+<span class="com"># Notice the structure:</span>
+<span class="com"># - "When to Use" — triggers that activate the skill</span>
+<span class="com"># - "Workflow" — step-by-step procedure (discover, run, analyze, fix)</span>
+<span class="com"># - "Output Format" — how to present results</span>
+
+<span class="com"># Step 3: Read run_tests.sh</span>
+<span class="com"># This helper script discovers test files and runs pytest</span>
+<span class="com"># The agent can invoke it via run_in_terminal</span>
+
+<span class="com"># Step 4: Try it with the sample code</span>
+<span class="com"># Open example_skill.py — it has functions and tests</span>
+<span class="com"># In Agent mode, ask: "Run the tests in this project"</span>
+<span class="com"># Watch the agent follow the skill's workflow</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Understand the skill folder convention. 2) See how <code>instructions.md</code> guides agent behavior. 3) Observe how helper scripts support the workflow. 4) Use this pattern to create your own skills.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📖</span>
+        <h4>Instructions.md</h4>
+        <p>The required core file of every skill. Contains when to use the skill, the step-by-step workflow, required tools, and output format expectations.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📜</span>
+        <h4>Helper Scripts</h4>
+        <p>Optional shell scripts, Python scripts, and templates that support the skill workflow. The agent executes these via <code>run_in_terminal</code> as needed.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🌐</span>
+        <h4>Cross-Tool</h4>
+        <p>Skills work across VS Code, Copilot CLI, and the cloud Coding Agent. Write a skill once, use it in any environment — the open standard ensures compatibility.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⚡</span>
+        <h4>On-Demand Loading</h4>
+        <p>Agents load skills dynamically when they match the task. Skills aren't always active — they activate when their trigger conditions are met during a session.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 12</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What is the required file in a skill folder?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>config.json</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>instructions.md</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>skill.yaml</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>manifest.json</div>
+        </div>
+        <div class="quiz-explanation">Every skill folder must contain an <strong>instructions.md</strong> file. This is the core definition that tells the agent when to use the skill, the step-by-step workflow, and how to format output. Everything else (scripts, templates) is optional.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> How do skills differ from agents?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Skills define WHO, agents define HOW</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Skills define HOW to do things, agents define WHO does them</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>They're the same thing</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Skills only work in CLI</div>
+        </div>
+        <div class="quiz-explanation">Skills define <strong>HOW</strong> — they describe a procedure or workflow (like running tests). Agents define <strong>WHO</strong> — they describe a persona with a role and tool access (like a security reviewer). An agent can load skills to expand its capabilities.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q3.</span> Where can agent skills be used?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Only VS Code</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Only the CLI</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>VS Code, CLI, and cloud coding agent</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Only with Enterprise plans</div>
+        </div>
+        <div class="quiz-explanation">Agent skills are an <strong>open standard</strong> that works across all Copilot environments: <strong>VS Code</strong>, the <strong>Copilot CLI</strong>, and the cloud-based <strong>Coding Agent</strong>. Write a skill once and use it in any environment.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Built-in Agent Modes</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../11-custom-agents/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../13-builtin-agents/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../11-custom-agents/index.html">← Custom Agents</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 12 of 22</a>
+  <a href="../13-builtin-agents/index.html">Built-in Agent Modes →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

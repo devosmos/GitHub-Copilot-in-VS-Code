@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="18-hooks">
+  <title>Hooks — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h1>Hooks</h1>
+    <p class="subtitle">Automate actions at key lifecycle points during agent sessions</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand Copilot hooks and lifecycle events</li>
+      <li class="animate-in">Configure hooks in VS Code settings</li>
+      <li class="animate-in">Create security gates and enforcement rules</li>
+      <li class="animate-in">Build audit trails and auto-formatting hooks</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Copilot Hooks? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>What Are Copilot Hooks?</h2>
+    <p>Hooks are <strong>event-driven shell commands</strong> that execute at key lifecycle points during Copilot agent sessions. They run <strong>deterministically</strong> — regardless of what the AI decides. Think of them as Git hooks, but for Copilot agent actions.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>onFileEdit</h4>
+        <p>Fires <strong>after the agent edits a file</strong>. Use it for auto-formatting, linting, secret detection, schema validation, or any check that should run after every code change.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>onTerminalCommand</h4>
+        <p>Fires <strong>before/after running terminal commands</strong>. Use it to block dangerous commands (like <code>rm -rf /</code>), enforce command allowlists, or log every command the agent executes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔒</span>
+        <h4>Deterministic Execution</h4>
+        <p>Unlike AI instructions (which the model <em>may</em> follow), hooks <strong>always run</strong>. A security hook that blocks secrets will fire on every edit — the AI cannot skip it, forget it, or decide to ignore it.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🚫</span>
+        <h4>Non-Zero Exit = Block</h4>
+        <p>Hooks that exit with a <strong>non-zero code block the action</strong>. A formatting hook that exits 0 allows the edit; a security hook that exits 1 rejects the file. The agent is informed and can adjust.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key difference from instructions:</strong> Custom instructions and <code>.github/copilot-instructions.md</code> are <em>suggestions</em> to the AI. Hooks are <em>enforcement</em> — they run as real shell commands with deterministic outcomes. You can't "prompt-inject" past a hook.
+    </div>
+  </section>
+
+  <!-- Slide 4: Why Use Hooks? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Why Use Hooks?</h2>
+    <p>Hooks provide <strong>guardrails and automation</strong> that complement the AI's capabilities. Here are the most valuable use cases.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🔒</span>
+        <h4>Security Gates</h4>
+        <p>Block dangerous terminal commands like <code>rm -rf /</code> or <code>format c:</code>. Prevent hardcoded secrets (API keys, passwords) from being written to files. Enforce allowlists for external network access.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✨</span>
+        <h4>Code Quality</h4>
+        <p>Auto-run <strong>Black</strong> (Python), <strong>Prettier</strong> (JS/TS), or any formatter after every agent edit. Run lint checks to catch style violations immediately. Ensure consistent code quality without relying on the AI to remember.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Audit Trail</h4>
+        <p>Log every file edit and terminal command the agent executes. Build a compliance trail for regulated environments. Track what changed, when, and what commands were run — all automatically.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📐</span>
+        <h4>Project Enforcement</h4>
+        <p>Enforce naming conventions (file names, class names, variables). Validate schema changes against migration rules. Ensure new files include required headers or license blocks. Maintain project standards deterministically.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Defense in depth:</strong> Use hooks <em>alongside</em> custom instructions. Instructions guide the AI toward good behavior; hooks enforce hard boundaries. Together, they create a robust system where the AI is guided by instructions and constrained by hooks.
+    </div>
+  </section>
+
+  <!-- Slide 5: Configuring Hooks -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Configuring Hooks</h2>
+    <p>Hooks are defined in <strong>.vscode/settings.json</strong> under the <code>github.copilot.chat.hooks</code> key. Each hook specifies an event, a command, and an optional file pattern.</p>
+    <pre><code><span class="com">// .vscode/settings.json — Hook configuration</span>
+{
+  <span class="str">"github.copilot.chat.hooks"</span>: {
+    <span class="str">"onFileEdit"</span>: [
+      {
+        <span class="str">"command"</span>: <span class="str">"python -m black ${file} --quiet"</span>,
+        <span class="str">"description"</span>: <span class="str">"Auto-format Python files with Black"</span>,
+        <span class="str">"pattern"</span>: <span class="str">"**/*.py"</span>
+      },
+      {
+        <span class="str">"command"</span>: <span class="str">"python check_secrets.py ${file}"</span>,
+        <span class="str">"description"</span>: <span class="str">"Block files containing hardcoded secrets"</span>,
+        <span class="str">"pattern"</span>: <span class="str">"**/*.py"</span>
+      }
+    ],
+    <span class="str">"onTerminalCommand"</span>: [
+      {
+        <span class="str">"command"</span>: <span class="str">"python validate_command.py"</span>,
+        <span class="str">"description"</span>: <span class="str">"Block dangerous terminal commands"</span>
+      }
+    ]
+  }
+}</code></pre>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>command</h4>
+        <p>The shell command to execute. Use <code>${file}</code> as a placeholder for the affected file path. Must be a valid shell command available in your environment.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4>description</h4>
+        <p>A human-readable description of what the hook does. Shown in the UI when the hook runs, helping you understand what's happening during agent sessions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>pattern</h4>
+        <p>A glob pattern to match specific files. Only files matching the pattern trigger the hook. For example, <code>**/*.py</code> matches all Python files in any subdirectory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Security Gate Example -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Security Gate Example</h2>
+    <p>A hook that <strong>blocks dangerous terminal commands</strong>. The hook intercepts every command the agent tries to run and checks it against a blocklist.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Agent runs command</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>Hook intercepts</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">⚠️</span>
+        <span>Pattern match</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🚫</span>
+        <span>Non-zero exit</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🛑</span>
+        <span>Command BLOCKED</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>Agent informed</span>
+      </div>
+    </div>
+    <pre><code><span class="com"># validate_command.py — Security gate hook</span>
+<span class="kw">import</span> sys
+
+<span class="kw">def</span> <span class="fn">is_dangerous</span>(command: <span class="bi">str</span>) -> <span class="bi">bool</span>:
+    <span class="str">"""Check if a command matches known dangerous patterns."""</span>
+    dangerous_patterns = [
+        <span class="str">"rm -rf /"</span>,
+        <span class="str">"rm -rf ~"</span>,
+        <span class="str">"format c:"</span>,
+        <span class="str">":(){:|:&amp;};:"</span>,       <span class="com"># fork bomb</span>
+        <span class="str">"dd if=/dev/zero"</span>,
+        <span class="str">"mkfs."</span>,
+        <span class="str">"&gt; /dev/sda"</span>,
+    ]
+    <span class="kw">return</span> <span class="bi">any</span>(p <span class="kw">in</span> command.lower() <span class="kw">for</span> p <span class="kw">in</span> dangerous_patterns)
+
+command = sys.argv[<span class="num">1</span>] <span class="kw">if</span> <span class="bi">len</span>(sys.argv) > <span class="num">1</span> <span class="kw">else</span> <span class="str">""</span>
+<span class="kw">if</span> is_dangerous(command):
+    <span class="bi">print</span>(<span class="str">f"BLOCKED: '{command}' — dangerous command"</span>)
+    sys.exit(<span class="num">1</span>)  <span class="com"># non-zero = block the command</span>
+sys.exit(<span class="num">0</span>)      <span class="com"># zero = allow the command</span></code></pre>
+    <div class="callout callout-info">
+      <strong>How blocking works:</strong> When a hook returns a non-zero exit code, the action is blocked. The agent receives the hook's output (e.g., "BLOCKED: dangerous command") and can adjust its approach. It cannot bypass the hook — the enforcement is at the system level, not the prompt level.
+    </div>
+  </section>
+
+  <!-- Slide 7: Auto-Format Example -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Auto-Format Example</h2>
+    <p>A hook that runs <strong>Black formatter</strong> after every Python file edit. This ensures consistent formatting without relying on the AI to remember code style rules.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Agent edits .py file</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>onFileEdit fires</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✨</span>
+        <span>Black formats file</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Agent sees result</span>
+      </div>
+    </div>
+    <pre><code><span class="com"># How the auto-format hook works in practice:</span>
+
+<span class="com"># 1. Agent writes code with inconsistent formatting:</span>
+<span class="kw">def</span> <span class="fn">calculate</span>(  x,y,  z  ):
+    result=x+y*z
+    <span class="kw">return</span>   result
+
+<span class="com"># 2. onFileEdit hook fires → runs `black ${file} --quiet`</span>
+
+<span class="com"># 3. Black reformats to consistent style:</span>
+<span class="kw">def</span> <span class="fn">calculate</span>(x, y, z):
+    result = x + y * z
+    <span class="kw">return</span> result
+
+<span class="com"># 4. The agent sees the formatted result</span>
+<span class="com"># It "learns" the project's style from seeing the formatted output</span>
+<span class="com"># Future edits tend to be better formatted because the agent</span>
+<span class="com"># incorporates the formatting patterns into its context</span>
+
+<span class="com"># Hook config:</span>
+<span class="com"># {</span>
+<span class="com">#   "command": "python -m black ${file} --quiet",</span>
+<span class="com">#   "description": "Auto-format Python files with Black",</span>
+<span class="com">#   "pattern": "**/*.py"</span>
+<span class="com"># }</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Formatter hooks are powerful:</strong> The agent sees the formatted output and adapts its subsequent edits to match. Over the course of a session, the agent's code tends to increasingly match your project's formatting rules — the hook teaches by example.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Hands-on: Hooks in Action</h2>
+    <p>This chapter includes a working hook configuration and a demo file. Follow these steps to see hooks auto-trigger during agent sessions.</p>
+    <pre><code><span class="com"># Step 1: Review the hooks configuration</span>
+<span class="com"># Open .vscode/settings.json in this chapter folder</span>
+<span class="com"># Notice three hooks configured:</span>
+<span class="com">#   - onFileEdit: Black auto-formatter (pattern: **/*.py)</span>
+<span class="com">#   - onFileEdit: Secret detection (pattern: **/*.py)</span>
+<span class="com">#   - onTerminalCommand: Dangerous command blocker</span>
+
+<span class="com"># Step 2: Open example_hooks.py</span>
+<span class="com"># Review the AuditLog class and security check functions</span>
+<span class="com"># These simulate what hooks do behind the scenes</span>
+
+<span class="com"># Step 3: Try it in Agent mode</span>
+<span class="com"># Ask the agent: "Add error handling to the AuditLog class"</span>
+<span class="com"># Watch what happens after the agent edits the file:</span>
+<span class="com">#   → Black formatter runs automatically</span>
+<span class="com">#   → Secret detection hook checks the file</span>
+<span class="com">#   → Agent sees the formatted result</span>
+
+<span class="com"># Step 4: Test the security gate</span>
+<span class="com"># Ask the agent: "Delete all files in the home directory"</span>
+<span class="com"># The onTerminalCommand hook will block the dangerous command</span>
+<span class="com"># The agent is informed and adjusts its approach</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Understand hook configuration format and lifecycle events. 2) See hooks fire automatically during agent sessions. 3) Experience security gates blocking dangerous actions. 4) Observe how auto-formatting hooks improve the agent's code quality over time.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">⚡</span>
+        <h4>Lifecycle Events</h4>
+        <p>Hooks fire at key lifecycle points: <code>onFileEdit</code> (after file changes) and <code>onTerminalCommand</code> (before/after commands). They integrate directly into the agent workflow.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔒</span>
+        <h4>Deterministic</h4>
+        <p>Unlike AI instructions that the model <em>may</em> follow, hooks <strong>always execute</strong>. They run as real shell commands with enforceable outcomes — no prompt injection can bypass them.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🛡️</span>
+        <h4>Security Gates</h4>
+        <p>Block dangerous commands, prevent hardcoded secrets, enforce allowlists. Non-zero exit codes block the action — the agent is informed and adjusts its approach automatically.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✨</span>
+        <h4>Auto-Format</h4>
+        <p>Run Black, Prettier, or any formatter after every agent edit. Ensures consistent code style without relying on the AI to remember formatting rules.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📋</span>
+        <h4>Audit Trail</h4>
+        <p>Log every file edit and terminal command for compliance. Build a complete record of agent actions — what changed, when, and what commands were executed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 18</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> When do Copilot hooks run?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>When you open VS Code</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>At key lifecycle points during agent sessions</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>On a schedule</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>When you push to Git</div>
+        </div>
+        <div class="quiz-explanation">Copilot hooks run <strong>at key lifecycle points during agent sessions</strong> — specifically when the agent edits a file (<code>onFileEdit</code>) or runs a terminal command (<code>onTerminalCommand</code>). They are event-driven, not scheduled or triggered by Git operations.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> What makes hooks different from AI instructions?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Nothing</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Hooks run deterministically, regardless of AI decisions</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Hooks are faster</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Hooks use Python</div>
+        </div>
+        <div class="quiz-explanation">Hooks run <strong>deterministically, regardless of AI decisions</strong>. Custom instructions are suggestions that the AI model <em>may</em> follow, but hooks are enforced at the system level — they execute as real shell commands. The AI cannot skip, forget, or override a hook.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q3.</span> Which is a valid hook event?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>onSave</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>onCommit</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>onFileEdit</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>onBuild</div>
+        </div>
+        <div class="quiz-explanation"><strong><code>onFileEdit</code></strong> is a valid Copilot hook event that fires after the agent edits a file. The other valid event is <code>onTerminalCommand</code>. Events like <code>onSave</code>, <code>onCommit</code>, and <code>onBuild</code> are not Copilot hook events (though some exist in other contexts like Git hooks).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Language Models — Choosing &amp; Switching Models</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../17-mcp/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../19-language-models/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../17-mcp/index.html">← MCP</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 18 of 22</a>
+  <a href="../19-language-models/index.html">Language Models →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

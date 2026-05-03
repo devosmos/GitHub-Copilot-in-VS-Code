@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="10-prompt-files">
+  <title>Prompt Files — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h1>Prompt Files</h1>
+    <p class="subtitle">Create reusable task templates that become slash commands</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Create .prompt.md files</li>
+      <li class="animate-in">Invoke prompt files as slash commands</li>
+      <li class="animate-in">Include context references in prompt files</li>
+      <li class="animate-in">Build a library of reusable prompts</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Prompt Files? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>What Are Prompt Files?</h2>
+    <p>Markdown files ending with <code>.prompt.md</code> that define <strong>reusable AI task templates</strong>. Once created, they appear as <strong>slash commands</strong> in Copilot Chat. Think of them as <em>"macros"</em> for your AI assistant — standard procedures you want to repeat consistently.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>Reusable Templates</h4>
+        <p>Write a prompt once, use it forever. Each <code>.prompt.md</code> file becomes a slash command that anyone on your team can invoke instantly.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Slash Commands</h4>
+        <p>Type <code>/</code> in Copilot Chat to see your prompt files listed. Select one and Copilot runs the full template — no need to retype complex instructions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">👥</span>
+        <h4>Team Consistency</h4>
+        <p>Commit prompt files to your repo. Everyone on the team gets the same AI behaviors, patterns, and code generation standards.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Enable prompt files:</strong> Add <code>"chat.promptFiles": true</code> to your VS Code settings, or use <code>"chat.promptFilesLocations"</code> to specify custom directories where your prompt files live.
+    </div>
+  </section>
+
+  <!-- Slide 4: Prompt File Anatomy -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Prompt File Anatomy</h2>
+    <p>A prompt file has two parts: <strong>YAML front matter</strong> (metadata) and the <strong>markdown body</strong> (instructions). The front matter configures how the prompt behaves; the body tells Copilot what to do.</p>
+    <pre><code><span class="com">---</span>
+<span class="kw">mode</span>: <span class="str">agent</span>          <span class="com"># ask | edit | agent</span>
+<span class="kw">description</span>: <span class="str">"Generate pytest tests for a module"</span>
+<span class="kw">tools</span>:
+  <span class="op">-</span> <span class="str">create_file</span>      <span class="com"># tools the agent can use</span>
+  <span class="op">-</span> <span class="str">run_in_terminal</span>
+<span class="com">---</span>
+
+<span class="com"># Generate Tests</span>
+
+Analyze the current file and generate comprehensive
+<span class="fn">pytest</span> tests following our project standards.
+
+<span class="com">## Requirements</span>
+<span class="op">-</span> Test every public function <span class="kw">and</span> method
+<span class="op">-</span> Include edge cases: empty inputs, <span class="kw">None</span>, boundaries
+<span class="op">-</span> Use descriptive test names:
+  <span class="fn">test_function_scenario_expected</span>
+<span class="op">-</span> Add fixtures <span class="kw">for</span> shared setup
+
+<span class="com">## Context</span>
+Use <span class="fn">#{file}</span> to analyze the target file.
+Use <span class="fn">#{selection}</span> <span class="kw">for</span> the selected code block.</code></pre>
+    <div class="callout callout-tip">
+      <strong>Modes explained:</strong> <code>ask</code> — responds in chat only. <code>edit</code> — makes inline edits to files. <code>agent</code> — full autonomous agent that can create files, run commands, and iterate.
+    </div>
+  </section>
+
+  <!-- Slide 5: Example: API Scaffold Prompt -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Example: API Scaffold Prompt</h2>
+    <p>The <strong>scaffold-api.prompt.md</strong> file in this chapter auto-generates a Flask REST API endpoint with standard patterns. Invoke it with <code>/scaffold-api</code> in Copilot Chat.</p>
+    <pre><code><span class="com">---</span>
+<span class="kw">mode</span>: <span class="str">agent</span>
+<span class="kw">description</span>: <span class="str">"Scaffold a new Flask REST API endpoint"</span>
+<span class="kw">tools</span>:
+  <span class="op">-</span> <span class="str">create_file</span>
+  <span class="op">-</span> <span class="str">run_in_terminal</span>
+<span class="com">---</span>
+
+<span class="com"># Scaffold a Flask REST API Endpoint</span>
+
+Create a new endpoint <span class="kw">with</span>:
+<span class="op">-</span> Input validation using <span class="fn">request.get_json()</span>
+<span class="op">-</span> Type checking on all required fields
+<span class="op">-</span> Try/except <span class="kw">with</span> specific exception types
+<span class="op">-</span> Status codes: <span class="num">200</span>, <span class="num">201</span>, <span class="num">400</span>, <span class="num">404</span>, <span class="num">500</span>
+<span class="op">-</span> JSON format: <span class="str">{"status": "...", "data": ...}</span>
+<span class="op">-</span> Logging at INFO <span class="kw">and</span> ERROR levels
+<span class="op">-</span> Full docstrings <span class="kw">and</span> type hints</code></pre>
+    <p style="margin-top:1em;">When invoked, Copilot asks for the resource name and HTTP methods, then generates a complete endpoint file and matching pytest tests — all following your project standards.</p>
+  </section>
+
+  <!-- Slide 6: Building a Prompt Library -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Building a Prompt Library</h2>
+    <p>Create a collection of prompt files for your team's most common tasks. Store them in <code>.github/prompts/</code> or the project root, and commit them to version control.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🏗️</span>
+        <h4>/scaffold-api</h4>
+        <p>Generate a new REST API endpoint with input validation, error handling, logging, docstrings, and corresponding test files.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>/add-tests</h4>
+        <p>Analyze a module and generate comprehensive pytest tests with edge cases, fixtures, and descriptive test names.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🐛</span>
+        <h4>/fix-and-explain</h4>
+        <p>Fix the current code issue and provide a clear explanation of what was wrong, why it failed, and how the fix works.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>/pr-description</h4>
+        <p>Generate a pull request description summarizing changes, motivation, testing done, and any breaking changes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">♻️</span>
+        <h4>/refactor</h4>
+        <p>Refactor code following specific patterns: extract functions, reduce complexity, improve naming, and add documentation.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Team tip:</strong> Share prompt files in your team repository so everyone gets consistent AI behavior. New team members instantly get access to all your team's AI workflows.
+    </div>
+  </section>
+
+  <!-- Slide 7: Context in Prompt Files -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Context in Prompt Files</h2>
+    <p>Prompt files can reference <strong>files and variables</strong> to make them adaptive. When the prompt runs, Copilot resolves these references using your current workspace and editor state.</p>
+    <pre><code><span class="com">---</span>
+<span class="kw">mode</span>: <span class="str">edit</span>
+<span class="kw">description</span>: <span class="str">"Add comprehensive docstrings to all functions"</span>
+<span class="com">---</span>
+
+<span class="com"># Add Docstrings</span>
+
+Analyze <span class="fn">#{file}</span> <span class="kw">and</span> add Google-style docstrings
+to every function <span class="kw">and</span> class that lacks one.
+
+<span class="com">## Rules</span>
+<span class="op">-</span> Use the current code <span class="kw">in</span> <span class="fn">#{selection}</span> <span class="kw">as</span> context
+<span class="op">-</span> Include <span class="str">Args</span>, <span class="str">Returns</span>, <span class="kw">and</span> <span class="str">Raises</span> sections
+<span class="op">-</span> Add a one-line summary + detailed description
+<span class="op">-</span> Include a usage <span class="str">Example</span> section <span class="kw">with</span> doctests</code></pre>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4><code>#{file}</code></h4>
+        <p>References a specific file from the workspace. Copilot reads its full content and uses it as context for the prompt.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4><code>#{selection}</code></h4>
+        <p>Uses the currently selected text in the editor. Perfect for prompts that operate on a specific code block or function.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Context stacking:</strong> You can combine multiple references in a single prompt file. For example, reference a model file and a test file to generate tests that match your data structures.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Hands-on: Prompt Files in Action</h2>
+    <p>Try these exercises using <strong>scaffold-api.prompt.md</strong> and <strong>example_prompt.py</strong>.</p>
+    <pre><code><span class="com"># Step 1: Enable prompt files in VS Code</span>
+<span class="com"># Add to settings.json:</span>
+<span class="str">"chat.promptFiles"</span>: <span class="kw">true</span>
+
+<span class="com"># Step 2: Review the prompt template</span>
+<span class="com"># Open scaffold-api.prompt.md and read through it</span>
+<span class="com"># Notice: mode, description, tools, and instructions</span>
+
+<span class="com"># Step 3: Invoke the prompt</span>
+<span class="com"># Open Copilot Chat and type: /scaffold-api</span>
+<span class="com"># Ask Copilot to create a /api/tasks endpoint</span>
+
+<span class="com"># Step 4: Compare the output</span>
+<span class="com"># Open example_prompt.py to see the expected patterns</span>
+<span class="com"># Verify: input validation, error handling, logging,</span>
+<span class="com"># docstrings, type hints, standard response format</span>
+
+<span class="com"># Step 5: Create your own prompt file</span>
+<span class="com"># Try creating an add-tests.prompt.md that generates</span>
+<span class="com"># pytest tests for any given Python file</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Enable and invoke your first prompt file. 2) See how templates produce consistent, high-quality code. 3) Compare generated code with the example patterns. 4) Practice creating your own reusable prompt file.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">⚡</span>
+        <h4>Slash Commands</h4>
+        <p>Every <code>.prompt.md</code> file becomes a slash command in Copilot Chat. Type <code>/</code> and select your prompt to run it instantly.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📋</span>
+        <h4>YAML Front Matter</h4>
+        <p>Configure <code>mode</code> (ask/edit/agent), <code>description</code>, and <code>tools</code> in the front matter to control how the prompt executes.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">♻️</span>
+        <h4>Reusable Templates</h4>
+        <p>Write complex instructions once, reuse them forever. No more retyping the same detailed prompts for common tasks.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📚</span>
+        <h4>Prompt Library</h4>
+        <p>Build a library of prompt files for your team: scaffold endpoints, generate tests, create PR descriptions, refactor code.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔗</span>
+        <h4>Context References</h4>
+        <p>Use <code>#{file}</code> and <code>#{selection}</code> in prompt files to make them adaptive to your current workspace and editor state.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 10</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What file extension do prompt files use?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>.prompt</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.prompt.md</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>.template.md</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>.copilot.md</div>
+        </div>
+        <div class="quiz-explanation">Prompt files use the <strong>.prompt.md</strong> extension. The filename (minus the extension) becomes the slash command name — for example, <code>scaffold-api.prompt.md</code> becomes <code>/scaffold-api</code>.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> How do you invoke a prompt file in Chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>@prompt</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>#prompt</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>As a / slash command</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Ctrl+P</div>
+        </div>
+        <div class="quiz-explanation">Prompt files are invoked as <strong>slash commands</strong>. Type <code>/</code> in Copilot Chat to see a list of available prompt files, then select the one you want to run. For example, <code>/scaffold-api</code> runs the scaffold-api.prompt.md template.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What VS Code setting enables prompt files?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>copilot.prompts</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>chat.promptFiles</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>github.prompts</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>editor.prompts</div>
+        </div>
+        <div class="quiz-explanation">The setting <strong><code>"chat.promptFiles": true</code></strong> enables prompt file support in VS Code. You can also use <code>"chat.promptFilesLocations"</code> to specify custom directories where your prompt files are stored.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q4.</span> What is the benefit of prompt files for teams?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>They encrypt code</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Everyone gets consistent AI behavior for common tasks</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>They speed up VS Code</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>They reduce file sizes</div>
+        </div>
+        <div class="quiz-explanation">The primary team benefit is <strong>consistency</strong>. When prompt files are committed to the repository, every team member gets the same slash commands that produce the same code patterns, standards, and conventions — ensuring consistent AI behavior across the entire team.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Custom Agents</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../09-copilot-instructions/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../11-custom-agents/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../09-copilot-instructions/index.html">← Copilot Instructions</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 10 of 22</a>
+  <a href="../11-custom-agents/index.html">Custom Agents →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

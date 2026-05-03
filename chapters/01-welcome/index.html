@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="01-welcome">
+  <title>Welcome &amp; Course Overview — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h1>Welcome to the Course</h1>
+    <p class="subtitle">Your journey to mastering AI-powered development starts here</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand what GitHub Copilot is and how it works</li>
+      <li class="animate-in">Know the course structure and how each chapter builds on the last</li>
+      <li class="animate-in">Learn what you'll build throughout the course</li>
+      <li class="animate-in">Understand prerequisites and what you need to get started</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What is GitHub Copilot? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>What is GitHub Copilot?</h2>
+    <p>GitHub Copilot is an <strong>AI pair programmer</strong> developed by GitHub. Powered by large language models (LLMs), it integrates directly into VS Code and understands the context of your code — open files, project structure, comments, and more — to generate intelligent suggestions in real time.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4>Code Completions</h4>
+        <p>Real-time ghost text suggestions that appear as you type. Accept entire lines or go word-by-word for fine-grained control.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Chat Interface</h4>
+        <p>A conversational AI assistant built into VS Code. Ask questions, get explanations, generate code, and debug issues through natural language.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>Agent Mode</h4>
+        <p>An autonomous coding agent that can plan multi-step tasks, edit multiple files, run terminal commands, and iterate on errors automatically.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Code Review</h4>
+        <p>AI-powered code review that catches bugs, suggests improvements, and helps maintain code quality before changes are merged.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Your Learning Journey -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>Your Learning Journey</h2>
+    <p>This course is organized into four progressive phases, each building on the skills learned in the previous one.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🏗️</span>
+        <h4>Phase 1: Foundations</h4>
+        <p><strong>Chapters 1–4</strong> — Course overview, environment setup, inline suggestions, and next-edit suggestions. Build your core skills with Copilot's basic features.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💡</span>
+        <h4>Phase 2: Chat &amp; Context</h4>
+        <p><strong>Chapters 5–8</strong> — Copilot Chat, prompt engineering, context management, and the @workspace agent. Learn to communicate effectively with AI.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>Phase 3: Customization &amp; Agents</h4>
+        <p><strong>Chapters 9–14</strong> — Custom instructions, slash commands, agent mode, multi-file editing, testing, and MCP servers. Tailor Copilot to your workflow.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🚀</span>
+        <h4>Phase 4: Advanced Mastery</h4>
+        <p><strong>Chapters 15–22</strong> — Debugging, refactoring, documentation, security, DevOps, extensions, collaboration, and the capstone project. Master every facet of AI-assisted development.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: What You'll Build -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>What You'll Build</h2>
+    <p>Throughout this course, you'll progressively build a <strong>Python Task Manager application</strong>, enhancing it with each Copilot feature you learn. By the end, you'll have a fully-featured project — and the skills to build anything with AI assistance.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🛠️</span>
+        <span>Setup</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✏️</span>
+        <span>Completions</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>Chat</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🎯</span>
+        <span>Context</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📋</span>
+        <span>Instructions</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Agents</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔌</span>
+        <span>MCP</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🏆</span>
+        <span>Full App</span>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Tip:</strong> Each chapter includes runnable Python files. You're encouraged to experiment with them — change comments, try new prompts, and see how Copilot adapts to your style.
+    </div>
+  </section>
+
+  <!-- Slide 6: Prerequisites -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>Prerequisites</h2>
+    <p>Before diving in, make sure you have the following ready:</p>
+    <ul class="objectives">
+      <li class="animate-in"><strong>Python 3.10+</strong> — Installed and available from your terminal. Verify with <code>python --version</code>.</li>
+      <li class="animate-in"><strong>Visual Studio Code (latest)</strong> — Download from <em>code.visualstudio.com</em>. Keep it up to date for the best Copilot experience.</li>
+      <li class="animate-in"><strong>GitHub account with Copilot access</strong> — You need an active GitHub Copilot subscription (Free, Pro, Business, or Enterprise).</li>
+      <li class="animate-in"><strong>Basic Python knowledge</strong> — You should be comfortable with variables, functions, classes, and modules. We'll teach everything else.</li>
+      <li class="animate-in"><strong>Willingness to experiment</strong> — AI tools work best when you explore, iterate, and try creative prompts. Don't be afraid to experiment!</li>
+    </ul>
+    <div class="callout callout-info">
+      <strong>Note:</strong> Chapter 02 walks you through the complete setup process step-by-step. If anything listed above is missing, we'll help you get it installed.
+    </div>
+  </section>
+
+  <!-- Slide 7: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>AI Pair Programmer</h4>
+        <p>GitHub Copilot acts as your always-available coding partner, powered by state-of-the-art large language models.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📚</span>
+        <h4>22 Chapters</h4>
+        <p>A comprehensive curriculum spanning foundations, chat, agents, customization, and advanced development workflows.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🐍</span>
+        <h4>Python Examples</h4>
+        <p>All code examples are written in Python — one of the best-supported languages in GitHub Copilot.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">❓</span>
+        <h4>Interactive Quizzes</h4>
+        <p>Every chapter ends with a knowledge check to reinforce what you've learned.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🧪</span>
+        <h4>Hands-on Labs</h4>
+        <p>Practice with real, runnable Python files designed to showcase each Copilot feature.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🏗️</span>
+        <h4>Progressive Project</h4>
+        <p>Build a complete Task Manager app step-by-step, applying new skills in each chapter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 01</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What is GitHub Copilot?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>A version control system</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>An AI-powered coding assistant integrated into VS Code</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>A programming language</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>A VS Code theme</div>
+        </div>
+        <div class="quiz-explanation">GitHub Copilot is an AI-powered coding assistant developed by GitHub. It integrates directly into VS Code and uses large language models to provide code completions, chat, agent mode, and more.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> What programming language will examples use?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>JavaScript</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Python</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Java</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>C++</div>
+        </div>
+        <div class="quiz-explanation">All code examples in this course are written in Python, which is one of the best-supported languages in GitHub Copilot and widely used across many domains.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Setting Up — Extensions &amp; Prerequisites</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../../index.html" class="btn btn-ghost">← Course Home</a>
+      <a href="../../toc.html" class="btn btn-secondary">📚 All Chapters</a>
+      <a href="../02-setup-extensions/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../../index.html">← Course Home</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 1 of 22</a>
+  <a href="../02-setup-extensions/index.html">Setting Up →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

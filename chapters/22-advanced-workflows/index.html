@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="22-advanced-workflows">
+  <title>Chapter 22 — Advanced Workflows &amp; Capstone | Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h1>Advanced Workflows &amp; Capstone</h1>
+    <p class="subtitle">Combine everything — build a production-ready project with Copilot</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Combine multiple Copilot features in a real workflow</li>
+      <li class="animate-in">Design effective AI-assisted development processes</li>
+      <li class="animate-in">Complete a capstone project using all skills</li>
+      <li class="animate-in">Create a personal Copilot productivity playbook</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: The Full Copilot Toolkit -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>The Full Copilot Toolkit</h2>
+    <p>Over 21 chapters, you've learned the complete Copilot feature set. Here's a <strong>skill progression pyramid</strong> — from foundation skills to expert-level capabilities.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🟢</span>
+        <h4>Foundation (Ch 1–5)</h4>
+        <p><strong>Extensions</strong> — install and configure Copilot. <strong>Inline Suggestions</strong> — accept, reject, cycle completions. <strong>Next Edit Suggestions</strong> — predictive edits. <strong>Chat View</strong> — ask questions, get explanations.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔵</span>
+        <h4>Intermediate (Ch 6–9)</h4>
+        <p><strong>Inline Chat</strong> — quick edits in the editor. <strong>Context References</strong> — #file, #selection, #codebase. <strong>Vision</strong> — image and mockup context. <strong>Instructions</strong> — project-level AI behavior.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🟣</span>
+        <h4>Advanced (Ch 10–14)</h4>
+        <p><strong>Prompt Files</strong> — reusable templates. <strong>Custom Agents</strong> — specialized AI personas. <strong>Agent Skills</strong> — tool-enhanced agents. <strong>Built-in Agents</strong> — @workspace, @terminal. <strong>Subagents</strong> — orchestrated AI teams.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🟠</span>
+        <h4>Expert (Ch 15–21)</h4>
+        <p><strong>Background Agents</strong> — async AI work. <strong>Cloud Agents</strong> — remote AI. <strong>MCP</strong> — external tools. <strong>Hooks</strong> — lifecycle automation. <strong>Language Models</strong> — multi-model. <strong>Code Review</strong> — AI review. <strong>Terminal</strong> — CLI AI.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>You've completed the full progression.</strong> From basic inline completions to orchestrating multi-agent workflows with external tool access — you now have the knowledge to use every layer of Copilot's capabilities. This chapter brings it all together.
+    </div>
+  </section>
+
+  <!-- Slide 4: The AI-Assisted Development Loop -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>The AI-Assisted Development Loop</h2>
+    <p>A modern development workflow using Copilot at every stage. Each step leverages different Copilot features you've learned throughout the course.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📐</span>
+        <span>1. Plan</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🏗️</span>
+        <span>2. Scaffold</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💻</span>
+        <span>3. Implement</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>4. Review</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧪</span>
+        <span>5. Test</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>6. Document</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📦</span>
+        <span>7. Commit</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🚀</span>
+        <span>8. Deploy</span>
+      </div>
+    </div>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in">
+        <span class="card-icon">📐</span>
+        <h4>1. Plan with Agent Mode</h4>
+        <p><em>"Design the architecture for a REST API with authentication."</em> Use Agent mode to brainstorm, create diagrams, and define the project structure before writing any code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🏗️</span>
+        <h4>2. Scaffold with Prompt Files</h4>
+        <p>Use reusable <code>.prompt.md</code> templates to generate consistent project scaffolds. Define your team's patterns once, reuse them across every new project.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>3. Implement with Copilot</h4>
+        <p>Combine <strong>inline suggestions</strong>, <strong>Chat</strong>, and <strong>Agent mode</strong> to write code. Use context references (#file, #codebase) to help Copilot understand your project.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>4–8. Review → Deploy</h4>
+        <p><strong>Review</strong> with /review. <strong>Test</strong> with @terminal + Agent. <strong>Document</strong> with Chat-generated docstrings. <strong>Commit</strong> with smart messages. <strong>Deploy</strong> with CLI + cloud agents.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Configuration Stack -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Configuration Stack</h2>
+    <p>The complete Copilot configuration for a professional project. Each file plays a specific role in tailoring Copilot to your team's needs.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>copilot-instructions.md</h4>
+        <p><code>.github/copilot-instructions.md</code> — Defines <strong>global AI behavior</strong> for the project: coding style, naming conventions, patterns to use/avoid, language preferences.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4>.prompt.md Files</h4>
+        <p><code>.github/prompts/*.prompt.md</code> — <strong>Reusable prompt templates</strong> for common tasks. Scaffold APIs, generate tests, create documentation — same quality every time.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>.agent.md Files</h4>
+        <p><code>.github/agents/*.agent.md</code> — <strong>Custom agent definitions</strong> for specialized tasks. Security reviewers, database admins, documentation writers — each with focused expertise.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔌</span>
+        <h4>mcp.json</h4>
+        <p><code>.vscode/mcp.json</code> — <strong>External tool connections</strong>. Database access, API integrations, file system tools — all available to agents automatically.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>settings.json (Hooks)</h4>
+        <p><code>.vscode/settings.json</code> — <strong>Lifecycle hooks</strong> for auto-formatting, security gates, audit trails. Deterministic enforcement that runs on every agent action.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Model Preferences</h4>
+        <p>Personal settings for <strong>model preferences</strong> and BYOK configuration. Choose default models, configure custom endpoints, and set up team-wide model policies.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Professional project Copilot configuration:</span>
+<span class="com"># .</span>
+<span class="com"># ├── .github/</span>
+<span class="com"># │   ├── copilot-instructions.md    ← global AI behavior</span>
+<span class="com"># │   ├── prompts/</span>
+<span class="com"># │   │   ├── scaffold-api.prompt.md  ← reusable templates</span>
+<span class="com"># │   │   └── generate-tests.prompt.md</span>
+<span class="com"># │   └── agents/</span>
+<span class="com"># │       ├── security-reviewer.agent.md  ← custom agents</span>
+<span class="com"># │       └── db-admin.agent.md</span>
+<span class="com"># ├── .vscode/</span>
+<span class="com"># │   ├── mcp.json                   ← external tools</span>
+<span class="com"># │   └── settings.json              ← hooks + preferences</span>
+<span class="com"># └── src/</span>
+<span class="com">#     └── ...your code...</span></code></pre>
+  </section>
+
+  <!-- Slide 6: Capstone: Build a Full REST API -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Capstone: Build a Full REST API</h2>
+    <p>The capstone project brings together <strong>every Copilot skill</strong> you've learned. You'll build a complete Task Manager using AI assistance at every step.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">1️⃣</span>
+        <h4>Scaffold with Prompt Files</h4>
+        <p>Start with a <code>.prompt.md</code> template to generate the project structure: models, routes, database layer, tests. Consistent architecture from the start.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">2️⃣</span>
+        <h4>Implement with Agent Mode</h4>
+        <p>Use Agent mode to implement the TODO sections: repository pattern, service layer, reporting. Copilot generates implementations that follow your instructions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">3️⃣</span>
+        <h4>Configure the Stack</h4>
+        <p>Set up: <code>copilot-instructions.md</code> for project style, MCP for database access, hooks for auto-formatting. The full configuration stack working together.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">4️⃣</span>
+        <h4>Review, Test, Ship</h4>
+        <p>Use <code>/review</code> to check the result. Generate tests with Agent mode. Run tests with <code>@terminal</code>. Generate a commit message. The complete AI-assisted development cycle.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Capstone goal:</strong> Open <code>example_advanced.py</code> and use Agent mode to implement all TODO sections. Then review, test, and commit — using Copilot features from every chapter in the course.
+    </div>
+  </section>
+
+  <!-- Slide 7: Your Copilot Playbook -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Your Copilot Playbook</h2>
+    <p>Your efficiency with Copilot grows as you build a <strong>personal configuration library</strong>. Here are the habits that turn a Copilot user into a Copilot power user.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>Prompt File Library</h4>
+        <p>Create a library of <code>.prompt.md</code> files for common patterns: API endpoints, React components, database migrations, test suites. Same quality, every time, across every project.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Instructions Per Project</h4>
+        <p>Write a <code>copilot-instructions.md</code> for every project. Define your stack, naming conventions, error handling patterns, and preferred libraries. New team members get instant AI alignment.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>Agent Definitions</h4>
+        <p>Keep <code>.agent.md</code> definitions for recurring tasks: security review, database management, documentation generation, code migration. Specialized agents for specialized work.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Strategic Model Switching</h4>
+        <p>Quick tasks → GPT-4o-mini. Complex design → Claude or o1. Large codebase → Gemini. Build muscle memory for switching — each model has a sweet spot.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔌</span>
+        <h4>MCP for Your Tools</h4>
+        <p>Build MCP connections for your team's tools: internal APIs, project databases, CI/CD pipelines, monitoring systems. The more context Copilot has, the more useful it becomes.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Your efficiency with Copilot grows as you build your personal configuration library.</strong> Every prompt file, agent definition, and instruction document you create makes future work faster. Invest time in configuration now — it pays compound interest on every project.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on — Capstone -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Hands-on: Capstone Project</h2>
+    <p>Open <strong>example_advanced.py</strong> and use every Copilot skill to complete the Task Manager project.</p>
+    <pre><code><span class="com"># CAPSTONE: Full-Stack Task Manager</span>
+<span class="com"># Use every Copilot skill you've learned!</span>
+
+<span class="com"># Step 1: Review the skeleton code</span>
+<span class="com"># Open example_advanced.py</span>
+<span class="com"># Read: Models, Repository interface, Service stub, Reporter stub</span>
+<span class="com"># Understand the architecture before implementing.</span>
+
+<span class="com"># Step 2: Implement with Agent mode</span>
+<span class="com"># Open Agent mode (Ctrl+Shift+I) and say:</span>
+<span class="com">#   "Implement all TODO sections in this file"</span>
+<span class="com"># Agent will implement: InMemoryTaskRepository, TaskService,</span>
+<span class="com"># TaskReporter — following the Protocol definitions.</span>
+
+<span class="com"># Step 3: Review the implementation</span>
+<span class="com"># Select the completed code and ask:</span>
+<span class="com">#   "/review this implementation for bugs and improvements"</span>
+<span class="com"># Fix any issues Copilot identifies.</span>
+
+<span class="com"># Step 4: Generate tests</span>
+<span class="com"># Ask Copilot: "Generate pytest tests for this module"</span>
+<span class="com"># Review the generated tests for completeness.</span>
+
+<span class="com"># Step 5: Run tests with @terminal</span>
+<span class="com"># Use terminal chat: "run pytest on the generated test file"</span>
+<span class="com"># If tests fail, ask @terminal to explain errors.</span>
+
+<span class="com"># Step 6: Generate a commit message</span>
+<span class="com"># Stage all changes and click ✨ in Source Control.</span>
+
+<span class="com"># 🎓 You've used every major Copilot feature!</span></code></pre>
+    <div class="callout callout-info">
+      <strong>Skills checklist:</strong> ✅ Inline suggestions ✅ Chat ✅ Agent mode ✅ Context references ✅ /review command ✅ Smart commit messages ✅ Terminal chat — you've exercised the full Copilot toolkit in one project.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📐</span>
+        <h4>Plan with AI</h4>
+        <p>Use Agent mode to design architecture before writing code. AI-assisted planning creates better structure from the start. <em>(Chapters 5, 13)</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🏗️</span>
+        <h4>Scaffold</h4>
+        <p>Use prompt files to generate consistent project scaffolds. Reusable templates ensure quality and consistency across projects. <em>(Chapter 10)</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💻</span>
+        <h4>Implement</h4>
+        <p>Combine inline suggestions, Chat, inline chat, and Agent mode. Context references and instructions guide Copilot to produce the right code. <em>(Chapters 3, 4, 5, 6, 7, 9)</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔍</span>
+        <h4>Review</h4>
+        <p>Use /review and diff view to catch bugs before they ship. Copilot as first-pass reviewer, humans for business logic. <em>(Chapter 20)</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🧪</span>
+        <h4>Test</h4>
+        <p>Generate tests with Agent mode, run with @terminal. Copilot produces comprehensive test suites from your implementation. <em>(Chapters 13, 21)</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🚀</span>
+        <h4>Deploy</h4>
+        <p>Smart commit messages, CLI operations, cloud agents. The full pipeline from code to production with AI assistance at every step. <em>(Chapters 16, 20, 21)</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 22</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What file defines global Copilot behavior for a project?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>.vscode/settings.json</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.github/copilot-instructions.md</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>package.json</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>README.md</div>
+        </div>
+        <div class="quiz-explanation"><strong><code>.github/copilot-instructions.md</code></strong> defines global Copilot behavior for the project. It's automatically included as context in every Copilot interaction, guiding the AI's coding style, naming conventions, patterns, and language preferences.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> Which configuration file defines reusable prompt templates?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>.agent.md files</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.prompt.md files</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>.env files</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>.hook files</div>
+        </div>
+        <div class="quiz-explanation"><strong><code>.prompt.md</code> files</strong> (stored in <code>.github/prompts/</code>) define reusable prompt templates. They contain structured instructions that can be invoked from the Chat panel to consistently generate code, tests, documentation, or any repeatable task.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What is the FIRST step in AI-assisted development?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Write code immediately</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Plan the architecture with Agent mode</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Run tests</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Deploy</div>
+        </div>
+        <div class="quiz-explanation"><strong>Plan the architecture with Agent mode.</strong> The AI-assisted development loop starts with planning — using Agent mode to design the architecture, define the structure, and think through the approach before writing any code. Good planning leads to better implementations and fewer rewrites.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q4.</span> Which combination maximizes Copilot productivity?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Only inline suggestions</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Instructions + prompt files + agents + model switching</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Only Chat</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Only CLI</div>
+        </div>
+        <div class="quiz-explanation"><strong>Instructions + prompt files + agents + model switching</strong> provides the maximum productivity. Each component multiplies Copilot's effectiveness: instructions set the baseline, prompt files ensure consistency, agents provide specialization, and model switching optimizes for each task type.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>🎓 Course Complete!</h2>
+    <p class="subtitle">Congratulations — you've mastered GitHub Copilot in VS Code</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../21-copilot-cli/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary">📚 All Chapters</a>
+      <a href="../../index.html" class="btn btn-primary">🏠 Course Home</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../21-copilot-cli/index.html">← Copilot CLI</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 22 of 22</a>
+  <a href="../../index.html">🏠 Home</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

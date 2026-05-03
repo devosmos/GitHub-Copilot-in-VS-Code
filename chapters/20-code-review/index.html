@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="20-code-review">
+  <title>Chapter 20 — Code Review | Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h1>Code Review</h1>
+    <p class="subtitle">Let Copilot be your first reviewer — smart suggestions, commit messages, and more</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Use Copilot for inline code review</li>
+      <li class="animate-in">Generate meaningful commit messages</li>
+      <li class="animate-in">Use review features in the diff view</li>
+      <li class="animate-in">Understand Copilot's review capabilities and limitations</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Copilot as Code Reviewer -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Copilot as Code Reviewer</h2>
+    <p>Copilot can review code at <strong>multiple levels</strong> — from inline suggestions as you type, to full reviews in Chat, to automated PR comments on GitHub. It checks for common issues that human reviewers often catch.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4>Inline Suggestions</h4>
+        <p>As you type, Copilot proactively suggests improvements. It can catch issues in real time — before you even finish writing the code. This is your <strong>first line of defense</strong>.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Review in Chat</h4>
+        <p>Paste code or use <code>#selection</code> to ask Copilot to review it. It identifies: <strong>bugs</strong>, performance issues, security vulnerabilities, style problems, and missing error handling.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🐙</span>
+        <h4>PR Review on GitHub</h4>
+        <p>Copilot can be added as a <strong>reviewer on Pull Requests</strong>. It comments directly on PR diffs with line-specific feedback, just like a human reviewer.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>What It Checks</h4>
+        <p>Bugs and logic errors, performance issues, <strong>security vulnerabilities</strong>, naming and style inconsistencies, missing error handling, and potential edge cases.</p>
+      </div>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Copilot is a FIRST reviewer, not the ONLY reviewer.</strong> AI review catches many common issues but cannot understand full business context, verify business logic correctness, or replace thorough testing. Always follow up with human review.
+    </div>
+  </section>
+
+  <!-- Slide 4: Review in Chat -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Review in Chat</h2>
+    <p>There are several ways to get Copilot to review your code in the Chat panel. Each method provides detailed, actionable feedback.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🖱️</span>
+        <h4>Right-Click Menu</h4>
+        <p>Select code → right-click → <strong>"Copilot: Review and Comment"</strong>. The selected code is sent to Chat with a review request. Copilot returns line-by-line feedback.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>/review Command</h4>
+        <p>In Chat, type <strong><code>/review</code></strong> or ask <em>"Review this code for bugs and improvements."</em> Use <code>#selection</code> or <code>#file</code> to reference specific code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📊</span>
+        <h4>Severity Levels</h4>
+        <p>Copilot categorizes issues by severity: <strong>🔴 Critical</strong> (bugs, security), <strong>🟡 Warning</strong> (performance, patterns), and <strong>ℹ️ Info</strong> (style, naming, suggestions).</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🛠️</span>
+        <h4>Suggested Fixes</h4>
+        <p>For each issue found, Copilot provides: a <strong>specific line reference</strong>, an explanation of why it's an issue, and a <strong>suggested fix</strong> you can apply directly.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Example: Asking Copilot to review code in Chat</span>
+
+<span class="com"># YOU: "Review this function for bugs and security issues"</span>
+<span class="com">#</span>
+<span class="com"># COPILOT responds with:</span>
+<span class="com"># 🔴 Critical: SQL injection on line 12</span>
+<span class="com">#    query = f"SELECT * FROM users WHERE name = '{name}'"</span>
+<span class="com">#    FIX: Use parameterized queries instead</span>
+<span class="com">#</span>
+<span class="com"># 🟡 Warning: No error handling around database calls</span>
+<span class="com">#    FIX: Wrap in try/except for sqlite3.Error</span>
+<span class="com">#</span>
+<span class="com"># ℹ️ Info: Consider adding type hints to parameters</span>
+<span class="com">#    FIX: def find_user(name: str) -> Optional[dict]:</span></code></pre>
+  </section>
+
+  <!-- Slide 5: Smart Commit Messages -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Smart Commit Messages</h2>
+    <p>Copilot can <strong>generate commit messages</strong> from your staged changes — analyzing the diff to produce meaningful, conventional commit messages automatically.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✨</span>
+        <h4>Sparkle Icon</h4>
+        <p>In the <strong>Source Control panel</strong>, click the ✨ sparkle icon (or Copilot icon) next to the commit message input. Copilot analyzes your staged changes and generates a message.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4>Diff Analysis</h4>
+        <p>Copilot reads the actual <strong>diff of staged files</strong> — not just file names. It understands what changed semantically: new functions, bug fixes, refactors, configuration changes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>Conventional Format</h4>
+        <p>Generated messages follow <strong>conventional commit format</strong>: a concise subject line, an optional body with detail, and references to affected files. Example: <code>fix: resolve SQL injection in UserRepository</code></p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>Customizable</h4>
+        <p>You can customize commit message style in <strong>Copilot Instructions</strong>. Define your team's conventions (prefix format, max length, language) and Copilot will follow them.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>You can customize commit message style in Copilot Instructions.</strong> Add a rule like <em>"Use conventional commits: type(scope): description. Types: feat, fix, refactor, docs, test, chore."</em> in your <code>.github/copilot-instructions.md</code> and Copilot will generate messages matching your team's conventions.
+    </div>
+  </section>
+
+  <!-- Slide 6: Review in Diff View -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Review in Diff View</h2>
+    <p>When viewing diffs (Git changes), Copilot provides <strong>inline review capabilities</strong> directly in the diff editor — catching issues before you commit.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>Edit code</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📊</span>
+        <span>Open diff view</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Review with Copilot</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Fix &amp; commit</span>
+      </div>
+    </div>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Diff Toolbar Button</h4>
+        <p>Click <strong>"Review with Copilot"</strong> in the diff editor toolbar. Copilot highlights potential issues directly in the diff gutter — right where the changes are.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Inline Comments</h4>
+        <p>Copilot adds <strong>inline suggestions</strong> in the diff gutter, just like a human reviewer would comment on specific lines in a Pull Request.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔀</span>
+        <h4>Works Everywhere</h4>
+        <p>Works with <strong>staged changes</strong>, branch comparisons, and PR diffs. Use it as a pre-commit sanity check to catch issues before they reach the team.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Pre-commit review workflow:</span>
+<span class="com"># 1. Make your code changes</span>
+<span class="com"># 2. Stage files: git add .</span>
+<span class="com"># 3. Open Source Control → click on a changed file to see diff</span>
+<span class="com"># 4. Click "Review with Copilot" in the diff toolbar</span>
+<span class="com"># 5. Review Copilot's inline comments</span>
+<span class="com"># 6. Fix any flagged issues</span>
+<span class="com"># 7. Click ✨ to generate a commit message</span>
+<span class="com"># 8. Commit with confidence</span></code></pre>
+  </section>
+
+  <!-- Slide 7: Review Limitations & Best Practices -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Review Limitations &amp; Best Practices</h2>
+    <p>Understanding what Copilot review <strong>can and cannot do</strong> helps you use it effectively as part of your development workflow.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Copilot CAN</h4>
+        <p>Catch common bugs and logic errors. Suggest performance improvements. Identify missing error handling. Flag security anti-patterns (SQL injection, hardcoded secrets). Spot naming and style issues.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">❌</span>
+        <h4>Copilot CANNOT</h4>
+        <p>Understand full business context. Verify correctness of business logic. Replace thorough testing (unit, integration, e2e). Catch all security vulnerabilities. Guarantee bug-free code.</p>
+      </div>
+    </div>
+    <div class="flow-diagram" style="margin-top:1.5em;">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Copilot first-pass</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">👤</span>
+        <span>Human review</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧪</span>
+        <span>Automated tests</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🚀</span>
+        <span>Ship with confidence</span>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Best practice:</strong> Use Copilot as a <strong>first-pass reviewer</strong> to catch low-hanging fruit. Then do a thorough human review for business logic and architecture. Finally, run automated tests to verify correctness. This three-layer approach catches the most issues with the least effort.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Hands-on: Code Review Practice</h2>
+    <p>Open <strong>example_review.py</strong> — it contains several intentional issues. Use Copilot to find them, fix them, and generate a commit message.</p>
+    <pre><code><span class="com"># Step 1: Open example_review.py</span>
+<span class="com"># The file contains a UserRepository class and a</span>
+<span class="com"># calculate_project_health function with intentional bugs:</span>
+<span class="com">#   - SQL injection vulnerability</span>
+<span class="com">#   - Missing error handling</span>
+<span class="com">#   - N+1 query performance issue</span>
+<span class="com">#   - Type inconsistency</span>
+<span class="com">#   - Resource leak (file not closed)</span>
+<span class="com">#   - Division by zero</span>
+<span class="com">#   - Magic numbers</span>
+
+<span class="com"># Step 2: Select the entire file</span>
+<span class="com"># Open Chat and ask:</span>
+<span class="com"># "Review this code for bugs, security issues, and improvements"</span>
+
+<span class="com"># Step 3: Examine Copilot's findings</span>
+<span class="com"># - Which issues did Copilot catch?</span>
+<span class="com"># - Did it miss anything? (Check the list above)</span>
+<span class="com"># - Are the suggested fixes correct?</span>
+
+<span class="com"># Step 4: Fix the issues</span>
+<span class="com"># Apply Copilot's suggestions or fix them manually.</span>
+<span class="com"># Use inline chat for individual fixes.</span>
+
+<span class="com"># Step 5: Generate a commit message</span>
+<span class="com"># Stage the fixed file, then click ✨ in Source Control.</span>
+<span class="com"># Compare the generated message with what you'd write manually.</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Practice using Copilot's review capabilities. 2) Understand what Copilot catches vs. what it misses. 3) Learn the review-fix-commit workflow. 4) Experience smart commit message generation on real changes.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">✏️</span>
+        <h4>Inline Review</h4>
+        <p>Copilot proactively flags issues as you type — catching bugs, security problems, and style issues in real time before you even finish writing code.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💬</span>
+        <h4>Chat Review</h4>
+        <p>Select code and ask Copilot to review it in Chat. Get detailed feedback with severity levels, line references, explanations, and suggested fixes.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📋</span>
+        <h4>/review Command</h4>
+        <p>Use the <code>/review</code> command in Chat for a structured code review. Combine with <code>#selection</code> or <code>#file</code> to target specific code for review.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✨</span>
+        <h4>Smart Commits</h4>
+        <p>Click the sparkle icon in Source Control to generate commit messages from your diff. Copilot produces conventional commit format messages that describe the actual changes.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📊</span>
+        <h4>Diff Review</h4>
+        <p>Review changes directly in the diff view. Click "Review with Copilot" in the diff toolbar for inline feedback on staged changes, branch comparisons, and PR diffs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 20</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> How can you generate a commit message with Copilot?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Type it manually</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Click the sparkle icon in Source Control</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Run a terminal command</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Edit settings.json</div>
+        </div>
+        <div class="quiz-explanation">Click the <strong>✨ sparkle icon in Source Control</strong> next to the commit message input. Copilot analyzes your staged changes (the actual diff) and generates a descriptive, conventional commit message automatically.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> What should Copilot code review replace?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>All human review</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Nothing — use it alongside human review</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Unit tests</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Documentation</div>
+        </div>
+        <div class="quiz-explanation">Copilot should replace <strong>nothing</strong> — it should be used <strong>alongside human review</strong>. Copilot is a first-pass reviewer that catches common issues, but human reviewers understand business context, verify correctness, and provide architectural feedback that AI cannot.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> Which is a valid way to request a code review from Copilot?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Push to a special branch</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Select code and use Chat to ask for review</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Create a .review file</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Run copilot --review</div>
+        </div>
+        <div class="quiz-explanation"><strong>Select code and use Chat to ask for review</strong> is a valid approach. You can select code, right-click for "Copilot: Review and Comment," or use the Chat panel with <code>/review</code>, <code>#selection</code>, or a natural language request like "Review this code for bugs."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Copilot in the Terminal — AI-Powered Command Generation</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../19-language-models/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../21-copilot-cli/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../19-language-models/index.html">← Language Models</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 20 of 22</a>
+  <a href="../21-copilot-cli/index.html">Copilot CLI →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  },
+  "python.analysis.typeCheckingMode": "basic",
+  "github.copilot.enable": {
+    "*": true
+  },
+  "github.copilot.chat.localeOverride": "en",
+  "chat.tools.terminal.autoApprove": {
+    "/^cd \"c:\\\\Code\\\\Mastering GitHub Copilot in VS Code\" ; python -m http\\.server 8765$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

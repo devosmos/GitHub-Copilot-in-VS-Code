@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" fill="none">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00e5ff"/>
+      <stop offset="100%" stop-color="#b388ff"/>
+    </linearGradient>
+  </defs>
+  <!-- Copilot icon stylised -->
+  <circle cx="50" cy="50" r="36" stroke="url(#grad)" stroke-width="3" fill="none"/>
+  <path d="M35 42 C35 32, 65 32, 65 42 L65 55 C65 65, 35 65, 35 55Z" fill="url(#grad)" opacity="0.15"/>
+  <circle cx="43" cy="47" r="4" fill="#00e5ff"/>
+  <circle cx="57" cy="47" r="4" fill="#b388ff"/>
+  <path d="M40 58 Q50 64, 60 58" stroke="url(#grad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Text -->
+  <text x="100" y="40" font-family="'Space Grotesk', system-ui, sans-serif" font-size="24" font-weight="700" fill="url(#grad)">Mastering GitHub Copilot</text>
+  <text x="100" y="68" font-family="'Inter', system-ui, sans-serif" font-size="16" font-weight="400" fill="#b388ff" opacity="0.8">in Visual Studio Code</text>
+</svg>

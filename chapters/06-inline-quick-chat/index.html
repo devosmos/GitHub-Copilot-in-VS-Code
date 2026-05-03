@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="06-inline-quick-chat">
+  <title>Inline &amp; Quick Chat — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h1>Inline &amp; Quick Chat</h1>
+    <p class="subtitle">Edit code in place and ask quick questions without leaving your flow</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Use Inline Chat to edit code directly in the editor</li>
+      <li class="animate-in">Use Quick Chat for rapid questions</li>
+      <li class="animate-in">Know when to use each chat surface</li>
+      <li class="animate-in">Review and accept/reject inline edits</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Inline Chat — Edit in Place -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Inline Chat — Edit in Place</h2>
+    <p>Inline Chat opens a chat input <strong>directly in the editor</strong> at your cursor position. Instead of switching to the sidebar, you stay right where you're coding — making it perfect for targeted, in-place edits.</p>
+    <p style="margin-top:0.5em;">Shortcut: <kbd>Ctrl</kbd>+<kbd>I</kbd></p>
+    <p style="margin-top:1em;">Inline Chat is ideal for:</p>
+    <ul class="objectives">
+      <li class="animate-in"><strong>Refactoring selected code</strong> — rename, restructure, simplify</li>
+      <li class="animate-in"><strong>Adding error handling</strong> — wrap code in try/except blocks</li>
+      <li class="animate-in"><strong>Optimizing a function</strong> — improve performance or readability</li>
+      <li class="animate-in"><strong>Changing implementation</strong> — switch algorithms, add parameters</li>
+    </ul>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>Select code</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">⌨️</span>
+        <span><kbd>Ctrl</kbd>+<kbd>I</kbd></span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>Type instruction</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>Review diff</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Accept / Reject</span>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key difference:</strong> Unlike Chat View, Inline Chat works <em>directly inside your editor</em>. You see the proposed changes as an inline diff — no context switching required.
+    </div>
+  </section>
+
+  <!-- Slide 4: Quick Chat — Fast Answers -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Quick Chat — Fast Answers</h2>
+    <p>Quick Chat is a lightweight flyout overlay that appears at the top of the editor. It lets you ask Copilot a question without opening the full Chat View or leaving your current editing flow.</p>
+    <p style="margin-top:0.5em;">Shortcut: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></p>
+    <p style="margin-top:1em;">Quick Chat is perfect for:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">❓</span>
+        <h4>Quick Questions</h4>
+        <p>"What does <code>__slots__</code> do in Python?" — get a concise answer without opening a sidebar.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📖</span>
+        <h4>Syntax Lookups</h4>
+        <p>"How do I write a list comprehension with a condition?" — instant syntax reference.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔌</span>
+        <h4>API Questions</h4>
+        <p>"What parameters does <code>requests.get()</code> accept?" — quick API exploration.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💡</span>
+        <h4>Quick Explanations</h4>
+        <p>"Explain this regex: <code>^[a-z]+\\d{2,4}$</code>" — understand unfamiliar code patterns fast.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Minimal disruption:</strong> Quick Chat closes after you're done — it doesn't persist in the sidebar like Chat View. Think of it as a quick lookup tool that vanishes when you no longer need it.
+    </div>
+  </section>
+
+  <!-- Slide 5: When to Use Which -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>When to Use Which</h2>
+    <p>Copilot offers three chat surfaces, each optimized for different workflows. Use this decision matrix to pick the right one:</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Chat View</th>
+          <th>Inline Chat</th>
+          <th>Quick Chat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Purpose</strong></td>
+          <td>Full conversations &amp; complex tasks</td>
+          <td>Targeted, in-place code edits</td>
+          <td>Fast questions &amp; lookups</td>
+        </tr>
+        <tr>
+          <td><strong>Shortcut</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd></td>
+          <td><kbd>Ctrl</kbd>+<kbd>I</kbd></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd></td>
+        </tr>
+        <tr>
+          <td><strong>Multi-turn?</strong></td>
+          <td>Yes — full conversation history</td>
+          <td>No — single prompt per invocation</td>
+          <td>No — ephemeral, closes after use</td>
+        </tr>
+        <tr>
+          <td><strong>Makes edits?</strong></td>
+          <td>Yes — via Edit / Agent modes</td>
+          <td>Yes — inline diff in editor</td>
+          <td>No — answers only</td>
+        </tr>
+        <tr>
+          <td><strong>Best for</strong></td>
+          <td>Multi-step tasks, brainstorming, agent workflows</td>
+          <td>Refactoring, adding features to selected code</td>
+          <td>Syntax lookups, quick explanations, API questions</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-info">
+      <strong>Rule of thumb:</strong> Need to <em>change code</em> in place? → <strong>Inline Chat</strong>. Need a quick <em>answer</em>? → <strong>Quick Chat</strong>. Need a long <em>conversation</em>? → <strong>Chat View</strong>.
+    </div>
+  </section>
+
+  <!-- Slide 6: Reviewing Inline Edits -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Reviewing Inline Edits</h2>
+    <p>When Inline Chat suggests changes, you see a <strong>diff view</strong> directly in your editor. This shows exactly what lines are being added, modified, or removed — just like a pull request diff.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Accept (✓)</h4>
+        <p>Click the accept button or press <kbd>Enter</kbd> to apply the suggested changes to your file immediately.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">❌</span>
+        <h4>Reject (✗)</h4>
+        <p>Click reject or press <kbd>Esc</kbd> to discard the suggestion entirely and return to your original code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4>Edit the Suggestion</h4>
+        <p>Type a follow-up instruction to refine the suggestion before accepting — iterate until it's perfect.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Original code:</span>
+<span class="kw">def</span> <span class="fn">sort_tasks</span>(tasks, sort_by=<span class="str">"priority"</span>):
+    <span class="kw">if</span> sort_by == <span class="str">"priority"</span>:
+        <span class="kw">return</span> <span class="bi">sorted</span>(tasks, key=<span class="kw">lambda</span> t: t.priority)
+
+<span class="com"># After Inline Chat → "Add reverse sorting":</span>
+<span class="kw">def</span> <span class="fn">sort_tasks</span>(tasks, sort_by=<span class="str">"priority"</span>, reverse=<span class="kw">False</span>):
+    <span class="kw">if</span> sort_by == <span class="str">"priority"</span>:
+        <span class="kw">return</span> <span class="bi">sorted</span>(tasks, key=<span class="kw">lambda</span> t: t.priority, reverse=reverse)</code></pre>
+    <div class="callout callout-tip">
+      <strong>Pro tip:</strong> Select specific code before pressing <kbd>Ctrl</kbd>+<kbd>I</kbd> to focus Copilot's attention on exactly what you want changed. The more precise your selection, the more targeted the edit.
+    </div>
+  </section>
+
+  <!-- Slide 7: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Hands-on: Inline Chat Editing</h2>
+    <p>Open <strong>example_inline.py</strong> and use Inline Chat to make targeted edits without leaving the editor.</p>
+    <pre><code><span class="com"># Step 1: Open example_inline.py</span>
+
+<span class="com"># Step 2: Select the sort_tasks function (all lines)</span>
+<span class="com">#         Press Ctrl+I to open Inline Chat</span>
+
+<span class="com"># Step 3: Type this instruction:</span>
+<span class="str">"Add support for sorting by multiple fields"</span>
+<span class="com">→ Review the diff that appears inline</span>
+
+<span class="com"># Step 4: Accept the changes (✓) or Reject (✗)</span>
+
+<span class="com"># Step 5: Now select search_tasks, press Ctrl+I:</span>
+<span class="str">"Make this case-insensitive and support regex patterns"</span>
+<span class="com">→ See how Copilot rewrites the function in place</span>
+
+<span class="com"># Step 6: Try Quick Chat (Ctrl+Shift+Alt+L):</span>
+<span class="str">"What's the time complexity of the sort_tasks function?"</span>
+<span class="com">→ Get a fast answer without leaving your editor</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Experience Inline Chat's in-place editing. 2) Practice selecting code before invoking. 3) Review and accept/reject diffs. 4) Compare Inline Chat vs Quick Chat workflows.
+    </div>
+  </section>
+
+  <!-- Slide 8: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">⌨️</span>
+        <h4>Inline Chat</h4>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>I</kbd> to open a chat prompt directly in the editor. Select code first for targeted edits with inline diff review.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💬</span>
+        <h4>Quick Chat</h4>
+        <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd> for a flyout overlay. Ask fast questions, get answers, and it disappears — minimal disruption.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📝</span>
+        <h4>Diff Review</h4>
+        <p>Inline Chat shows a diff view of proposed changes. Accept (✓), reject (✗), or refine with follow-up instructions before committing.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎯</span>
+        <h4>Right Tool, Right Job</h4>
+        <p>Chat View for conversations, Inline Chat for edits, Quick Chat for questions. Choose the surface that matches your intent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 06</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What shortcut opens Inline Chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Ctrl+Alt+I</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Ctrl+I</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Ctrl+Shift+I</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Alt+I</div>
+        </div>
+        <div class="quiz-explanation"><kbd>Ctrl</kbd>+<kbd>I</kbd> opens Inline Chat directly in the editor at your cursor position. This is distinct from <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>, which opens the Chat View sidebar.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> Which chat surface is best for a quick syntax question?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Chat View</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Inline Chat</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Quick Chat</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Terminal</div>
+        </div>
+        <div class="quiz-explanation"><strong>Quick Chat</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>L</kbd>) is designed for fast, ephemeral questions. It opens as a flyout, gives you an answer, and closes when done — perfect for syntax lookups and quick explanations without switching context.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What happens when you use Inline Chat on selected code?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>It deletes the code</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>It shows a diff with suggested changes</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>It copies the code</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>It opens a new file</div>
+        </div>
+        <div class="quiz-explanation">Inline Chat presents its suggestion as an <strong>inline diff</strong> in the editor. You see exactly which lines are added, modified, or removed. You can then accept the changes, reject them, or type a follow-up instruction to refine the suggestion.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Context &amp; References</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../05-chat-view/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../07-context-references/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../05-chat-view/index.html">← Chat View</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 6 of 22</a>
+  <a href="../07-context-references/index.html">Context &amp; References →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

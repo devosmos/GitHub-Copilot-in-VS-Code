@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="08-vision-image-context">
+  <title>Vision &amp; Image Context — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h1>Vision &amp; Image Context</h1>
+    <p class="subtitle">Show Copilot what you see — screenshots, mockups, and diagrams</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Attach images to Copilot Chat</li>
+      <li class="animate-in">Use screenshots for debugging</li>
+      <li class="animate-in">Provide UI mockups to generate code</li>
+      <li class="animate-in">Understand vision capabilities and limitations</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Visual Context for AI -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Visual Context for AI</h2>
+    <p>Copilot can <strong>see</strong>! You can attach images directly to Copilot Chat, giving it visual context alongside your text prompts. This opens up entirely new workflows for development.</p>
+    <p style="margin-top:1em;">What you can share with Copilot:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📸</span>
+        <h4>Screenshots of Errors</h4>
+        <p>Paste a screenshot of an error dialog, stack trace, or broken UI and ask Copilot to help debug it.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🎨</span>
+        <h4>UI Mockups &amp; Wireframes</h4>
+        <p>Share a design mockup or hand-drawn wireframe and ask Copilot to generate the corresponding code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📐</span>
+        <h4>Architecture Diagrams</h4>
+        <p>Paste a system diagram and ask Copilot to scaffold the code structure or explain the architecture.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🖥️</span>
+        <h4>Terminal Output</h4>
+        <p>Screenshot complex terminal output — especially useful when the formatting or colors carry meaning.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>How to attach:</strong> Drag and drop an image into the chat, paste from clipboard (<kbd>Ctrl</kbd>+<kbd>V</kbd>), or use the attach button (📎) in the chat input area.
+    </div>
+  </section>
+
+  <!-- Slide 4: Use Cases -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Use Cases</h2>
+    <p>Vision capabilities unlock four powerful workflows that go beyond text-only prompts:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🐛</span>
+        <h4>Debug from Screenshots</h4>
+        <p>Paste an error screenshot into Chat. Copilot reads the error message, traceback, and surrounding context to suggest a fix — even from error dialogs that aren't easily copy-pasteable.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🖼️</span>
+        <h4>UI to Code</h4>
+        <p>Paste a mockup or wireframe and ask Copilot to generate HTML/CSS, Python Tkinter, or any framework-specific code. Provide the target framework in your prompt for best results.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📊</span>
+        <h4>Diagram to Implementation</h4>
+        <p>Paste an architecture or flow diagram. Ask Copilot to scaffold the classes, modules, endpoints, or database schema shown in the diagram.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📚</span>
+        <h4>Learn from Visuals</h4>
+        <p>Paste code screenshots from documentation, tutorials, or blog posts. Ask Copilot to explain the code, adapt it to your project, or convert it to a different language.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: How Vision Works -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>How Vision Works</h2>
+    <p>When you attach an image, Copilot sends it to the language model along with your text prompt. The model analyzes both the visual content and your instructions to produce a contextual response.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📸</span>
+        <span>Attach Image</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>Add Text Prompt</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧠</span>
+        <span>Model Analyzes Both</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🎯</span>
+        <span>Contextual Response</span>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Works best with:</strong></p>
+    <ul class="objectives">
+      <li class="animate-in">Clear, readable text in images (error messages, code, labels)</li>
+      <li class="animate-in">Simple diagrams with labeled components and clear relationships</li>
+      <li class="animate-in">UI layouts with identifiable elements (buttons, forms, tables)</li>
+      <li class="animate-in">Error screenshots with visible stack traces or messages</li>
+    </ul>
+    <div class="callout callout-info">
+      <strong>Limitations:</strong> Vision may struggle with very complex or densely packed diagrams, handwritten text with poor legibility, very small text or low-resolution images, and highly abstract or artistic visuals without clear structure.
+    </div>
+  </section>
+
+  <!-- Slide 6: Tips for Best Results -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Tips for Best Results</h2>
+    <p>Follow these steps to maximize the quality of Copilot's vision-based responses:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✂️</span>
+        <h4>1. Crop to Relevance</h4>
+        <p>Crop images to show only the relevant content. Remove extra whitespace, unrelated UI elements, and distractions. A focused image yields a focused response.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>2. Pair with Text</h4>
+        <p>Combine your image with a specific text prompt. Don't just paste an image — describe what you want: "Generate HTML/CSS that matches this mockup".</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🏗️</span>
+        <h4>3. Mention the Framework</h4>
+        <p>For UI mockups, specify the target framework: "Generate this as a Python Tkinter app" or "Create this layout using React and Tailwind CSS".</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📎</span>
+        <h4>4. Include File Context</h4>
+        <p>For error screenshots, also include the relevant file with <code>#file</code>. The image shows the error; the file reference provides the code context for a fix.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Power combo:</strong> Pair your image with a specific prompt like <em>"Generate a Python Flask endpoint that matches this API diagram"</em>. The more specific your text, the better Copilot interprets your image.
+    </div>
+  </section>
+
+  <!-- Slide 7: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Hands-on: Vision in Action</h2>
+    <p>Try these exercises using <strong>example_ui_mockup.py</strong> and Copilot's vision capabilities.</p>
+    <pre><code><span class="com"># Exercise 1: Debug from a Screenshot</span>
+<span class="com"># 1. Introduce a deliberate error in example_ui_mockup.py</span>
+<span class="com"># 2. Run the file and screenshot the traceback</span>
+<span class="com"># 3. Paste the screenshot into Copilot Chat</span>
+<span class="com"># 4. Ask: "What's causing this error and how do I fix it?"</span>
+
+<span class="com"># Exercise 2: UI Mockup to Code</span>
+<span class="com"># 1. Run: python example_ui_mockup.py</span>
+<span class="com"># 2. Screenshot the terminal dashboard output</span>
+<span class="com"># 3. Paste into Chat and ask:</span>
+<span class="str">"Improve this UI — add colors, better alignment,</span>
+<span class="str"> and a progress bar for each task's priority"</span>
+
+<span class="com"># Exercise 3: Hand-drawn ➜ Code</span>
+<span class="com"># 1. Draw a simple UI sketch on paper</span>
+<span class="com"># 2. Take a photo and paste it into Chat</span>
+<span class="com"># 3. Ask: "Generate Python Tkinter code for this UI"</span>
+<span class="com"># 4. See Copilot interpret your sketch!</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Experience vision-based debugging from error screenshots. 2) See how Copilot interprets terminal UI output. 3) Try converting a hand-drawn sketch to real code. 4) Practice pairing images with specific text prompts.
+    </div>
+  </section>
+
+  <!-- Slide 8: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📸</span>
+        <h4>Screenshots</h4>
+        <p>Paste error screenshots, stack traces, or broken UIs into Chat. Copilot reads the visual information and provides targeted debugging help.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎨</span>
+        <h4>UI Mockups</h4>
+        <p>Share design mockups, wireframes, or hand-drawn sketches. Copilot generates framework-specific code that matches your visual design.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📐</span>
+        <h4>Diagrams</h4>
+        <p>Attach architecture or flow diagrams. Copilot scaffolds classes, modules, endpoints, and data structures based on the visual layout.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🐛</span>
+        <h4>Error Debugging</h4>
+        <p>Combine an error screenshot with <code>#file</code> context for the most effective debugging. Copilot sees the error and understands the code.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 08</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> How do you attach an image to Copilot Chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Use a special command</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Drag-and-drop or paste from clipboard</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Upload to a server first</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Convert to base64</div>
+        </div>
+        <div class="quiz-explanation">You can attach images to Copilot Chat by <strong>dragging and dropping</strong> them into the chat panel, <strong>pasting from clipboard</strong> (<kbd>Ctrl</kbd>+<kbd>V</kbd>), or clicking the <strong>attach button</strong> (📎) in the chat input area.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> Which is NOT a good use case for vision?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Debugging from error screenshots</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Generating code from UI mockups</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Processing 1000 images in batch</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Understanding architecture diagrams</div>
+        </div>
+        <div class="quiz-explanation">Copilot's vision is designed for <strong>individual, interactive image analysis</strong> — not batch processing. It excels at understanding one image at a time in the context of a conversation: debugging screenshots, interpreting mockups, and analyzing diagrams. Batch image processing requires different tools.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What helps get the best results with image context?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Sending very large uncropped screenshots</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Cropping to relevant content and adding a specific prompt</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Using only images without text</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Only using PNG format</div>
+        </div>
+        <div class="quiz-explanation">For the best results, <strong>crop your image</strong> to show only the relevant content and <strong>pair it with a specific text prompt</strong>. Describe what you want Copilot to do with the image — mention the target framework, the desired output, and any specific requirements.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Copilot Instructions</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../07-context-references/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../09-copilot-instructions/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../07-context-references/index.html">← Context &amp; References</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 8 of 22</a>
+  <a href="../09-copilot-instructions/index.html">Copilot Instructions →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

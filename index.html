@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mastering GitHub Copilot in VS Code</title>
+  <link rel="stylesheet" href="assets/css/slides.css">
+  <style>
+    /* Landing-specific overrides */
+    body {
+      overflow-y: auto !important;
+      height: auto !important;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: clamp(20px, 4vh, 50px) clamp(20px, 4vw, 40px) clamp(30px, 5vh, 60px);
+      position: relative;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero img { width: clamp(100px, 15vw, 200px); margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); max-width: 800px; margin-bottom: 0.3em; }
+    .hero .subtitle { font-size: clamp(0.95rem, 2vw, 1.3rem); max-width: 650px; margin-bottom: 1.5em; }
+    .stats { display: flex; gap: clamp(16px, 3vw, 40px); margin: 1em 0 1.5em; flex-wrap: wrap; justify-content: center; }
+    .stat { text-align: center; }
+    .stat-num { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--neon-cyan); display: block; }
+    .stat-label { font-size: clamp(0.65rem, 1.2vw, 0.82rem); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .section-title { text-align: center; padding: 60px 20px 20px; }
+    .section-title h2 { font-size: 2.2rem; }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 40px 80px;
+    }
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--border-radius);
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+      position: relative;
+      overflow: hidden;
+      display: block;
+    }
+    .chapter-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+      transform: scaleX(0);
+      transition: transform 0.35s ease;
+    }
+    .chapter-card:hover { border-color: rgba(0,229,255,0.3); box-shadow: var(--glow-cyan); transform: translateY(-4px); }
+    .chapter-card:hover::after { transform: scaleX(1); }
+    .ch-num { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: block; margin-bottom: 6px; }
+    .chapter-card h3 { font-size: 1.05rem; color: var(--text-primary); margin-bottom: 6px; }
+    .chapter-card p { font-size: 0.85rem; color: var(--text-muted); margin: 0; line-height: 1.5; }
+    .chapter-card .ch-icon { font-size: 1.6rem; margin-bottom: 4px; display: block; }
+    footer { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer a { color: var(--neon-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Table of Contents ──────────────────────────────── */
+    .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .hero-buttons .btn { font-size: clamp(0.9rem, 1.5vw, 1.05rem); padding: clamp(10px, 1.5vh, 16px) clamp(20px, 3vw, 36px); }
+
+    @media (max-width: 560px) {
+      .chapter-grid { grid-template-columns: 1fr; padding: 16px 20px 60px; }
+      .section-title { padding: 40px 16px 12px; }
+    }
+  </style>
+</head>
+<body class="landing">
+
+  <!-- ─── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <img src="assets/img/logo.svg" alt="Course Logo">
+    <h1>Mastering GitHub Copilot in VS Code</h1>
+    <p class="subtitle">A hands-on, 22-chapter interactive course that takes you from first install to advanced AI-powered development workflows.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-num">22</span><span class="stat-label">Chapters</span></div>
+      <div class="stat"><span class="stat-num">80+</span><span class="stat-label">Slides</span></div>
+      <div class="stat"><span class="stat-num">22</span><span class="stat-label">Hands-on Labs</span></div>
+      <div class="stat"><span class="stat-num">75+</span><span class="stat-label">Quiz Questions</span></div>
+    </div>
+    <div class="hero-buttons">
+      <a href="chapters/01-welcome/index.html" class="btn btn-primary">Start Learning →</a>
+      <a href="toc.html" class="btn btn-ghost">Browse Chapters →</a>
+    </div>
+  </section>
+
+  <!-- ─── Chapter Cards ────────────────────────────────────── -->
+  <section class="section-title">
+    <h2>Course Chapters</h2>
+    <p class="subtitle" style="max-width:600px; margin:0.5em auto;">Click any chapter to begin. Progress is saved automatically.</p>
+  </section>
+
+  <div class="chapter-grid">
+
+    <a class="chapter-card" href="chapters/01-welcome/index.html">
+      <span class="ch-icon">🚀</span><span class="ch-num">01</span>
+      <h3>Welcome & Course Overview</h3>
+      <p>Introduction, roadmap, what you'll build throughout the course</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/02-setup-extensions/index.html">
+      <span class="ch-icon">🔧</span><span class="ch-num">02</span>
+      <h3>Setup & Extensions</h3>
+      <p>Install Copilot, configure VS Code, verify everything works</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/03-inline-suggestions/index.html">
+      <span class="ch-icon">💡</span><span class="ch-num">03</span>
+      <h3>Inline Code Suggestions</h3>
+      <p>Ghost text, accept/reject, comment-driven completions</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/04-next-edit-suggestions/index.html">
+      <span class="ch-icon">⚡</span><span class="ch-num">04</span>
+      <h3>Next Edit Suggestions</h3>
+      <p>NES, gutter arrows, predictive edits, intent propagation</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/05-chat-view/index.html">
+      <span class="ch-icon">💬</span><span class="ch-num">05</span>
+      <h3>Chat View</h3>
+      <p>Multi-turn conversations, Ask/Edit/Agent modes</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/06-inline-quick-chat/index.html">
+      <span class="ch-icon">⌨️</span><span class="ch-num">06</span>
+      <h3>Inline & Quick Chat</h3>
+      <p>In-place code edits, lightweight flyout questions</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/07-context-references/index.html">
+      <span class="ch-icon">🔗</span><span class="ch-num">07</span>
+      <h3>Context & References</h3>
+      <p>#file, #codebase, @workspace, @terminal and more</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/08-vision-image-context/index.html">
+      <span class="ch-icon">👁️</span><span class="ch-num">08</span>
+      <h3>Vision & Image Context</h3>
+      <p>Attach screenshots, UI mockups, diagrams as context</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/09-copilot-instructions/index.html">
+      <span class="ch-icon">📜</span><span class="ch-num">09</span>
+      <h3>Copilot Instructions</h3>
+      <p>.github/copilot-instructions.md and scoped rules</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/10-prompt-files/index.html">
+      <span class="ch-icon">📝</span><span class="ch-num">10</span>
+      <h3>Prompt Files</h3>
+      <p>.prompt.md reusable task templates as slash commands</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/11-custom-agents/index.html">
+      <span class="ch-icon">🤖</span><span class="ch-num">11</span>
+      <h3>Custom Agents</h3>
+      <p>.agent.md personas with roles, tools & instructions</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/12-agent-skills/index.html">
+      <span class="ch-icon">🛠️</span><span class="ch-num">12</span>
+      <h3>Agent Skills</h3>
+      <p>Portable skill folders, cross-tool compatibility</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/13-builtin-agents/index.html">
+      <span class="ch-icon">🎯</span><span class="ch-num">13</span>
+      <h3>Built-in Agents</h3>
+      <p>Agent, Edit, Ask modes — the power trio deep dive</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/14-subagents/index.html">
+      <span class="ch-icon">🔀</span><span class="ch-num">14</span>
+      <h3>Subagents</h3>
+      <p>Multi-agent orchestration, fan-out/fan-in patterns</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/15-background-agents/index.html">
+      <span class="ch-icon">⏳</span><span class="ch-num">15</span>
+      <h3>Background Agents</h3>
+      <p>CLI-based autonomous agents running in Git worktrees</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/16-cloud-agents/index.html">
+      <span class="ch-icon">☁️</span><span class="ch-num">16</span>
+      <h3>Cloud Agents</h3>
+      <p>Copilot coding agent, PR creation, team collaboration</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/17-mcp/index.html">
+      <span class="ch-icon">🔌</span><span class="ch-num">17</span>
+      <h3>MCP — Model Context Protocol</h3>
+      <p>Connect external tools, databases & APIs to Copilot</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/18-hooks/index.html">
+      <span class="ch-icon">🪝</span><span class="ch-num">18</span>
+      <h3>Hooks</h3>
+      <p>Lifecycle automation, security gates, audit logs</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/19-language-models/index.html">
+      <span class="ch-icon">🧠</span><span class="ch-num">19</span>
+      <h3>Language Models</h3>
+      <p>Multi-model support, BYOK, model comparison</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/20-code-review/index.html">
+      <span class="ch-icon">✅</span><span class="ch-num">20</span>
+      <h3>Code Review & Smart Actions</h3>
+      <p>AI commit messages, checkpoints, symbol renaming</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/21-copilot-cli/index.html">
+      <span class="ch-icon">🖥️</span><span class="ch-num">21</span>
+      <h3>Copilot in the Terminal</h3>
+      <p>code chat, terminal integration, CLI workflows</p>
+    </a>
+
+    <a class="chapter-card" href="chapters/22-advanced-workflows/index.html">
+      <span class="ch-icon">🏆</span><span class="ch-num">22</span>
+      <h3>Advanced Workflows & Capstone</h3>
+      <p>End-to-end projects, prompt engineering, best practices</p>
+    </a>
+
+  </div>
+
+  <footer>
+    <p>Mastering GitHub Copilot in VS Code — Built with ❤️ for developers</p>
+    <p style="margin-top:8px;"><a href="https://github.com/features/copilot" target="_blank">GitHub Copilot</a> · <a href="https://code.visualstudio.com/" target="_blank">VS Code</a></p>
+  </footer>
+
+  <script>
+    // Highlight completed chapters from localStorage
+    try {
+      const completed = JSON.parse(localStorage.getItem('copilot-course-completed') || '[]');
+      document.querySelectorAll('.chapter-card').forEach(card => {
+        const href = card.getAttribute('href');
+        const match = href.match(/chapters\/(\d{2}-[^/]+)\//);
+        if (match && completed.includes(match[1])) {
+          card.style.borderColor = 'rgba(118,255,3,0.3)';
+          card.insertAdjacentHTML('beforeend', '<span style="position:absolute;top:12px;right:14px;color:#76ff03;font-size:1.2rem;">✓</span>');
+        }
+      });
+    } catch (e) {}
+  </script>
+
+</body>
+</html>

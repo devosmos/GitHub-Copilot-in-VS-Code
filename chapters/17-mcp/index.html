@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="17-mcp">
+  <title>Model Context Protocol — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h1>Model Context Protocol</h1>
+    <p class="subtitle">Connect Copilot to external tools, databases, and APIs</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand MCP architecture and purpose</li>
+      <li class="animate-in">Configure MCP servers in VS Code</li>
+      <li class="animate-in">Use MCP tools in agent conversations</li>
+      <li class="animate-in">Build workflows connecting external services</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What is MCP? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>What is MCP?</h2>
+    <p><strong>Model Context Protocol (MCP)</strong> is a standardized protocol that connects AI assistants to external tools and data sources. Think of it as <strong>"USB-C for AI"</strong> — any MCP-compliant tool works with any MCP-compatible AI, regardless of vendor or implementation.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🗄️</span>
+        <h4>Database Access</h4>
+        <p>Query databases directly from agent conversations. SQLite, PostgreSQL, MySQL — the agent can read schemas, run queries, and analyze results without you writing SQL manually.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔌</span>
+        <h4>API Integrations</h4>
+        <p>Connect to REST APIs, GraphQL endpoints, and web services. The agent can fetch data, create resources, and orchestrate workflows across multiple services.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📁</span>
+        <h4>File System Tools</h4>
+        <p>Access files outside the current workspace. Read configuration files, search across directories, and manage file operations through standardized MCP tools.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">☁️</span>
+        <h4>Cloud Services</h4>
+        <p>Interact with cloud providers, CI/CD pipelines, monitoring systems, and deployment tools. The agent becomes a bridge between your code and your infrastructure.</p>
+      </div>
+    </div>
+    <div class="flow-diagram" style="margin-top:1.5em;">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Copilot</span>
+      </div>
+      <div class="flow-arrow">↔</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔗</span>
+        <span>MCP Protocol</span>
+      </div>
+      <div class="flow-arrow">↔</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🗄️</span>
+        <span>Database</span>
+      </div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🌐</span>
+        <span>APIs</span>
+      </div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🛠️</span>
+        <span>Tools</span>
+      </div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">☁️</span>
+        <span>Services</span>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Why MCP matters:</strong> Without MCP, the agent can only see your open files and workspace. With MCP, it can query your database, check your CI pipeline, read your Jira tickets, and interact with any external system — all within the same conversation.
+    </div>
+  </section>
+
+  <!-- Slide 4: MCP Architecture -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>MCP Architecture</h2>
+    <p>MCP uses a simple <strong>client-server architecture</strong> with three components. The protocol is lightweight and transport-agnostic.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>MCP Client</h4>
+        <p><strong>Copilot</strong> acts as the MCP client. It sends requests to MCP servers, interprets responses, and decides when to invoke tools based on the conversation context. You never call MCP tools directly — the agent decides.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>MCP Server</h4>
+        <p>A program that <strong>provides tools and resources</strong>. Each server exposes a set of capabilities — for example, a SQLite server provides <code>query</code>, <code>insert</code>, and <code>get_schema</code> tools. Servers can be written in any language.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Transport</h4>
+        <p>How the client and server communicate. Two common transports: <strong>stdio</strong> (standard input/output — the server runs as a subprocess) and <strong>SSE/HTTP</strong> (remote servers over the network).</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># MCP Architecture — three-component model</span>
+
+<span class="com"># ┌────────────────┐     ┌────────────────┐     ┌────────────────┐</span>
+<span class="com"># │   MCP Client   │     │   Transport    │     │   MCP Server   │</span>
+<span class="com"># │   (Copilot)    │ ←──→│  (stdio/HTTP)  │←──→ │  (Tools/Data)  │</span>
+<span class="com"># └────────────────┘     └────────────────┘     └────────────────┘</span>
+<span class="com">#</span>
+<span class="com"># Client sends:   "list_tools" → discovers available tools</span>
+<span class="com">#                 "call_tool"  → invokes a specific tool</span>
+<span class="com">#</span>
+<span class="com"># Server returns: tool definitions (name, description, parameters)</span>
+<span class="com">#                 tool results (data, errors, status)</span>
+<span class="com">#</span>
+<span class="com"># The agent AUTOMATICALLY decides when to call MCP tools</span>
+<span class="com"># based on the conversation context — no manual invocation needed</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Auto-discovery:</strong> When you configure an MCP server, the agent automatically discovers all the tools it provides. You don't need to tell the agent which tools exist — it queries the server and knows what's available.
+    </div>
+  </section>
+
+  <!-- Slide 5: Configuring MCP Servers -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Configuring MCP Servers</h2>
+    <p>There are <strong>two ways</strong> to configure MCP servers. Both approaches make the tools available to Copilot in Agent mode automatically.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>1. VS Code Settings</h4>
+        <p>Add MCP server configuration to your <strong>settings.json</strong> (user or workspace level). Good for personal tools that don't need to be shared with the team.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4>2. .vscode/mcp.json</h4>
+        <p>Create a <strong>.vscode/mcp.json</strong> file in your project. This file is committed to the repo and shared with the team — everyone gets the same MCP tools.</p>
+      </div>
+    </div>
+    <pre><code><span class="com">// .vscode/mcp.json — shareable MCP configuration</span>
+{
+  <span class="str">"servers"</span>: {
+    <span class="str">"sqlite-tasks"</span>: {
+      <span class="str">"type"</span>: <span class="str">"stdio"</span>,
+      <span class="str">"command"</span>: <span class="str">"python"</span>,
+      <span class="str">"args"</span>: [<span class="str">"-m"</span>, <span class="str">"mcp_server_sqlite"</span>, <span class="str">"--db-path"</span>, <span class="str">"./tasks.db"</span>],
+      <span class="str">"description"</span>: <span class="str">"SQLite MCP server for the tasks database"</span>,
+      <span class="str">"env"</span>: {
+        <span class="str">"PYTHONPATH"</span>: <span class="str">"."</span>
+      }
+    },
+    <span class="str">"filesystem"</span>: {
+      <span class="str">"type"</span>: <span class="str">"stdio"</span>,
+      <span class="str">"command"</span>: <span class="str">"npx"</span>,
+      <span class="str">"args"</span>: [<span class="str">"-y"</span>, <span class="str">"@anthropic/mcp-filesystem"</span>, <span class="str">"--root"</span>, <span class="str">"."</span>],
+      <span class="str">"description"</span>: <span class="str">"Filesystem access MCP server"</span>
+    }
+  }
+}</code></pre>
+    <div class="callout callout-info">
+      <strong>Configuration fields:</strong> <code>type</code> is the transport (usually "stdio"). <code>command</code> is the executable to run. <code>args</code> are command-line arguments. <code>env</code> sets environment variables. <code>description</code> helps the agent understand what the server does.
+    </div>
+  </section>
+
+  <!-- Slide 6: Using MCP in Practice -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Using MCP in Practice</h2>
+    <p>Once configured, MCP tools appear in Agent mode <strong>automatically</strong>. The agent decides when to use them based on your conversation — you never need to invoke them manually.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>You ask a question</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧠</span>
+        <span>Agent recognizes need</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔌</span>
+        <span>Invokes MCP tool</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🗄️</span>
+        <span>Gets external data</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📊</span>
+        <span>Formats results</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Returns answer</span>
+      </div>
+    </div>
+    <pre><code><span class="com"># Example conversation with MCP-enabled Agent mode:</span>
+
+<span class="com"># YOU: "What are the most common customer complaints?"</span>
+<span class="com">#</span>
+<span class="com"># AGENT thinks: "I need to query the database for this."</span>
+<span class="com"># AGENT invokes: MCP sqlite tool → query(</span>
+<span class="com">#   "SELECT category, COUNT(*) as count</span>
+<span class="com">#    FROM complaints</span>
+<span class="com">#    GROUP BY category</span>
+<span class="com">#    ORDER BY count DESC</span>
+<span class="com">#    LIMIT 10"</span>
+<span class="com"># )</span>
+<span class="com">#</span>
+<span class="com"># AGENT returns: formatted table of complaint categories</span>
+<span class="com">#</span>
+<span class="com"># YOU: "Generate a Python script to categorize these"</span>
+<span class="com">#</span>
+<span class="com"># AGENT: Creates a Python script using the actual data</span>
+<span class="com"># from the database, with real category names and counts</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Chained workflows:</strong> MCP tools work seamlessly in multi-step conversations. Ask the agent to query data, then analyze it, then generate code based on the results — all in one conversation flow. The agent maintains context across all steps.
+    </div>
+  </section>
+
+  <!-- Slide 7: MCP Server Examples -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>MCP Server Examples</h2>
+    <p>The MCP ecosystem is growing rapidly. Here are common server types and what they enable in your agent conversations.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🗄️</span>
+        <h4>Database</h4>
+        <p><strong>SQLite, PostgreSQL, MySQL.</strong> Query tables, inspect schemas, insert data, run aggregations. The agent can explore your database structure and write optimized queries automatically.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🐙</span>
+        <h4>GitHub</h4>
+        <p><strong>Repos, Issues, Pull Requests.</strong> Manage project work directly from agent conversations. List open issues, create PRs, check CI status, and coordinate team workflows.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📁</span>
+        <h4>Filesystem</h4>
+        <p><strong>Read, write, search files</strong> outside the current workspace. Access configuration files, logs, documentation, or any file path on your system through a sandboxed interface.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>Web</h4>
+        <p><strong>Fetch URLs, scrape data, call APIs.</strong> The agent can retrieve live data from web endpoints, parse HTML/JSON responses, and incorporate real-time information into its work.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🛠️</span>
+        <h4>Custom</h4>
+        <p><strong>Build your own MCP server</strong> in Python or Node.js. Any script that reads stdin and writes stdout can become an MCP server. Wrap internal tools, legacy systems, or proprietary APIs.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Composability:</strong> You can run multiple MCP servers simultaneously. The agent has access to all their tools at once — it can query a database, check a GitHub issue, and read a config file in a single conversation, choosing the right tool for each step.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Hands-on: MCP Database Access</h2>
+    <p>This chapter includes a working MCP configuration and a database setup script. Follow these steps to experience MCP-powered agent conversations.</p>
+    <pre><code><span class="com"># Step 1: Review the mcp.json configuration</span>
+<span class="com"># Open mcp.json in this folder to see the SQLite server config</span>
+<span class="com"># Notice: type, command, args, env, description fields</span>
+
+<span class="com"># Step 2: Create the sample database</span>
+<span class="com"># Run example_mcp.py to create and populate tasks.db</span>
+<span class="com"># $ python example_mcp.py</span>
+<span class="com"># This creates: users, projects, tasks, task_comments tables</span>
+
+<span class="com"># Step 3: Install the MCP SQLite server (if needed)</span>
+<span class="com"># $ pip install mcp-server-sqlite</span>
+
+<span class="com"># Step 4: Configure VS Code</span>
+<span class="com"># Copy mcp.json to your project's .vscode/ folder</span>
+<span class="com"># Or add the config to your VS Code settings.json</span>
+
+<span class="com"># Step 5: Try it in Agent mode</span>
+<span class="com"># Open Chat in Agent mode and ask:</span>
+<span class="com"># "Query the tasks database — show me all high-priority</span>
+<span class="com">#  tasks and generate a summary report"</span>
+<span class="com">#</span>
+<span class="com"># Watch the agent automatically invoke the SQLite MCP tool,</span>
+<span class="com"># run queries, and format the results — all without you</span>
+<span class="com"># writing a single line of SQL</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Understand MCP server configuration format. 2) See how the agent auto-discovers and uses MCP tools. 3) Experience database-powered agent conversations. 4) Explore multi-step workflows where the agent queries, analyzes, and generates code from external data.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🔗</span>
+        <h4>Standardized Protocol</h4>
+        <p>MCP provides a universal standard for connecting AI to external tools. Any MCP-compliant tool works with any MCP-compatible AI — the "USB-C for AI."</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⚙️</span>
+        <h4>Client-Server</h4>
+        <p>Simple architecture: Copilot is the client, MCP servers provide tools, and the transport (stdio or HTTP) handles communication between them.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔍</span>
+        <h4>Auto-Discovery</h4>
+        <p>When configured, the agent automatically discovers all available MCP tools and decides when to use them based on the conversation context.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🗄️</span>
+        <h4>Database Access</h4>
+        <p>MCP servers for SQLite, PostgreSQL, and other databases let the agent query, analyze, and work with your data directly in agent conversations.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🛠️</span>
+        <h4>Custom Servers</h4>
+        <p>Build your own MCP servers in Python or Node.js to wrap any tool, API, or service. If it can read stdin and write stdout, it can be an MCP server.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 17</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What does MCP stand for?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Model Code Protocol</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Model Context Protocol</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Machine Copilot Protocol</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Multi-Channel Protocol</div>
+        </div>
+        <div class="quiz-explanation"><strong>Model Context Protocol</strong> — MCP is a standardized protocol that connects AI assistants to external tools and data sources. The name reflects its purpose: providing <em>context</em> from external sources to the AI <em>model</em>.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> Where do you configure MCP servers?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>GitHub settings</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.vscode/mcp.json or VS Code settings</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>package.json</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>.env file</div>
+        </div>
+        <div class="quiz-explanation">MCP servers are configured in <strong>.vscode/mcp.json</strong> (shareable with the team) or in <strong>VS Code settings.json</strong> (user or workspace level). Both approaches make MCP tools automatically available to the agent in Agent mode.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> Who decides when to call MCP tools?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>The user explicitly</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>The agent automatically based on the conversation</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>A cron job</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>The MCP server</div>
+        </div>
+        <div class="quiz-explanation">The <strong>agent automatically decides</strong> when to call MCP tools based on the conversation context. You don't need to explicitly invoke tools — the agent recognizes when external data or actions are needed and calls the appropriate MCP tool.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q4.</span> Which is NOT a typical MCP server?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Database connector</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>GitHub integration</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>A video editor</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>File system access</div>
+        </div>
+        <div class="quiz-explanation">MCP servers typically provide <strong>data access and tool integration</strong> — databases, APIs, file systems, and developer tools. A <strong>video editor</strong> is a full GUI application, not a tool that an AI assistant would invoke through a protocol. MCP servers are lightweight and text/data-oriented.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Hooks — Lifecycle Automation</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../16-cloud-agents/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../18-hooks/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../16-cloud-agents/index.html">← Cloud Agents</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 17 of 22</a>
+  <a href="../18-hooks/index.html">Hooks →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

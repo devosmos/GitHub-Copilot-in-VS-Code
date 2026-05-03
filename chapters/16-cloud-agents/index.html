@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="16-cloud-agents">
+  <title>Cloud Agents — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h1>Cloud Agents</h1>
+    <p class="subtitle">AI that creates pull requests — Copilot's coding agent on GitHub</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand cloud-based coding agents</li>
+      <li class="animate-in">Assign GitHub Issues to Copilot</li>
+      <li class="animate-in">Review and merge agent-created PRs</li>
+      <li class="animate-in">Know the differences between local, background, and cloud agents</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Cloud Agents? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>What Are Cloud Agents?</h2>
+    <p>Cloud agents run on <strong>GitHub's cloud infrastructure</strong> — not on your local machine. They operate at the repository level, turning GitHub Issues into fully implemented Pull Requests that the entire team can review.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Read a GitHub Issue</h4>
+        <p>The cloud agent starts by reading the Issue description, understanding what needs to be built, and analyzing acceptance criteria and constraints you've provided.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧠</span>
+        <h4>Plan an Implementation</h4>
+        <p>It analyzes the entire codebase — file structure, existing patterns, dependencies — and creates a step-by-step plan for implementing the requested change.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4>Write Code &amp; Create a Branch</h4>
+        <p>The agent writes the implementation following your project's conventions, creates a dedicated branch, and commits all changes with descriptive commit messages.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔀</span>
+        <h4>Open a Pull Request</h4>
+        <p>When the implementation is ready, the agent opens a PR with a detailed description of what was changed and why. The full team workflow kicks in — anyone can review.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>How to trigger:</strong> Assign a GitHub Issue to <code>copilot</code>, or mention <code>@copilot</code> in an issue comment. The cloud agent picks up the task and starts working autonomously on GitHub's infrastructure.
+    </div>
+  </section>
+
+  <!-- Slide 4: The Cloud Agent Workflow -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>The Cloud Agent Workflow</h2>
+    <p>From issue to merged code — the cloud agent follows a structured, auditable workflow that integrates seamlessly with your team's existing GitHub process.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>1. Create Issue</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🏷️</span>
+        <span>2. Assign to copilot</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>3. Analyze codebase</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📐</span>
+        <span>4. Create plan</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💻</span>
+        <span>5. Write code</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔀</span>
+        <span>6. Open PR</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>7. Team reviews &amp; merges</span>
+      </div>
+    </div>
+    <pre><code><span class="com"># The cloud agent workflow in detail:</span>
+
+<span class="com"># Step 1 — Create a GitHub Issue with a clear description</span>
+<span class="com"># Include: what to build, acceptance criteria, edge cases</span>
+
+<span class="com"># Step 2 — Assign the issue to `copilot`</span>
+<span class="com"># Or comment "@copilot implement this" on the issue</span>
+
+<span class="com"># Step 3 — Agent reads and analyzes the entire repository</span>
+<span class="com"># Understands file structure, patterns, dependencies</span>
+
+<span class="com"># Step 4 — Agent creates an implementation plan</span>
+<span class="com"># Determines which files to create/modify</span>
+
+<span class="com"># Step 5 — Agent writes code on a new branch</span>
+<span class="com"># Follows existing conventions, adds tests if applicable</span>
+
+<span class="com"># Step 6 — Agent opens a Pull Request</span>
+<span class="com"># PR includes description of changes, linked to the issue</span>
+
+<span class="com"># Step 7 — Team reviews, requests changes, and merges</span>
+<span class="com"># Standard code review process — treat it like any PR</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Team workflow:</strong> Cloud agents integrate into your existing review process. The PR is visible to the entire team — anyone can comment, request changes, or approve, just like a PR from any other contributor.
+    </div>
+  </section>
+
+  <!-- Slide 5: Local vs Background vs Cloud -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Local vs Background vs Cloud</h2>
+    <p>Copilot offers <strong>three agent modes</strong>, each suited to different scenarios. Understanding when to use each one is key to an efficient AI-assisted workflow.</p>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Local Agent</th>
+          <th>Background Agent</th>
+          <th>Cloud Agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Where it runs</td>
+          <td>In VS Code</td>
+          <td>In a Git worktree</td>
+          <td>On GitHub infrastructure</td>
+        </tr>
+        <tr>
+          <td>Interaction</td>
+          <td>Interactive, real-time</td>
+          <td>Autonomous, reports back</td>
+          <td>Creates PRs, full team review</td>
+        </tr>
+        <tr>
+          <td>Results</td>
+          <td>Immediate edits</td>
+          <td>Branch with commits</td>
+          <td>Pull Request</td>
+        </tr>
+        <tr>
+          <td>Audience</td>
+          <td>Single developer</td>
+          <td>Single developer</td>
+          <td>Anyone on the team</td>
+        </tr>
+        <tr>
+          <td>Best for</td>
+          <td>Prototyping &amp; exploring</td>
+          <td>Well-defined solo tasks</td>
+          <td>Team issues &amp; collaboration</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="card-grid" style="margin-top:1.5em;">
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Use Local When…</h4>
+        <p>You're <strong>prototyping</strong>, exploring ideas, or need real-time guidance. The task is interactive and benefits from you steering each step as the agent works.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>Use Background When…</h4>
+        <p>The task is <strong>well-defined</strong> and you want to keep working on other things. You'd be comfortable writing a clear ticket description and reviewing the result later.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">☁️</span>
+        <h4>Use Cloud When…</h4>
+        <p>The work belongs on a <strong>team issue board</strong>. Multiple people may need to review, the change should go through your standard PR process, and you want full audit trail.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Writing Good Issues for Copilot -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Writing Good Issues for Copilot</h2>
+    <p>The quality of the cloud agent's output directly depends on the clarity of your Issue. Here's how to write issues that produce excellent results.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Be Specific</h4>
+        <p>State exactly what endpoint, method, or feature to implement. Avoid vague descriptions like "improve the API" — specify the exact change needed.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📁</span>
+        <h4>Reference Files &amp; Patterns</h4>
+        <p>Point to existing files or patterns to follow. "Use the same pagination approach as <code>GET /api/users</code>" gives the agent a concrete template.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Include Acceptance Criteria</h4>
+        <p>Define what "done" looks like. List specific behaviors, parameter ranges, response formats, and error handling requirements.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚠️</span>
+        <h4>Mention Edge Cases</h4>
+        <p>Call out boundary conditions, error scenarios, and special cases. The agent handles them much better when they're explicitly mentioned.</p>
+      </div>
+    </div>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in" style="border-left:3px solid var(--neon-pink);">
+        <span class="card-icon">❌</span>
+        <h4>Vague Issue</h4>
+        <p style="font-family:var(--font-code);font-size:0.85em;">"Add pagination to the tasks endpoint."</p>
+        <p>Too vague — which endpoint? What style of pagination? What limits? The agent has to guess at every detail.</p>
+      </div>
+      <div class="card animate-in" style="border-left:3px solid var(--neon-green);">
+        <span class="card-icon">✅</span>
+        <h4>Clear Issue</h4>
+        <p style="font-family:var(--font-code);font-size:0.85em;">"Add cursor-based pagination to GET /api/tasks. Use the existing pattern from GET /api/users. Include limit (default 20, max 100) and cursor parameters. Return next_cursor in response."</p>
+        <p>Specific endpoint, pattern reference, parameter details, and response format — the agent has everything it needs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Reviewing Agent PRs -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Reviewing Agent PRs</h2>
+    <p>Cloud agent Pull Requests follow the same review process as human-authored PRs. Here's what to expect and what to look for.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>PR Description</h4>
+        <p>The agent writes a detailed description explaining what was changed and why, linked back to the original Issue. It summarizes the approach and lists affected files.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📂</span>
+        <h4>File-by-File Changes</h4>
+        <p>Review the diff file by file. The agent organizes changes logically — new files, modified files, updated tests — making the review straightforward to follow.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Test Coverage</h4>
+        <p>If the project has existing tests, the agent adds or updates tests for the new functionality. Check that edge cases and error paths are covered.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Request Changes</h4>
+        <p>You can request changes on agent PRs exactly like human PRs. Leave comments, suggest edits, or ask for revisions — the agent can iterate based on your review feedback.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># What to check in an agent PR review:</span>
+
+<span class="com"># 1. Logic — Does the implementation match the Issue?</span>
+<span class="com">#    Verify the approach solves the right problem</span>
+
+<span class="com"># 2. Edge cases — Are boundary conditions handled?</span>
+<span class="com">#    Check for None inputs, empty lists, max values</span>
+
+<span class="com"># 3. Naming — Are variables/functions named clearly?</span>
+<span class="com">#    Consistent with existing project conventions</span>
+
+<span class="com"># 4. Tests — Are new behaviors tested?</span>
+<span class="com">#    Look for happy path AND error path coverage</span>
+
+<span class="com"># 5. Performance — Any unnecessary loops or queries?</span>
+<span class="com">#    Watch for N+1 queries, large memory allocations</span>
+
+<span class="com"># 6. Security — Any sensitive data exposed?</span>
+<span class="com">#    Check for SQL injection, auth bypass, hardcoded secrets</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Treat agent PRs like any code review</strong> — check logic, edge cases, naming, and tests. The code was written by an AI, but your review standards should stay exactly the same. If something isn't right, request changes just like you would for a teammate's PR.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Hands-on: Issue-Driven Development</h2>
+    <p>Explore <strong>example_cloud.py</strong> in this chapter. This file simulates a project that a cloud agent might work on. Practice writing a GitHub Issue description, then try implementing it locally with Agent mode.</p>
+    <pre><code><span class="com"># Step 1: Open example_cloud.py</span>
+<span class="com"># Review the TaskService class and its list_tasks() method</span>
+<span class="com"># Notice the PaginatedResponse dataclass already defined</span>
+
+<span class="com"># Step 2: Write a GitHub Issue description</span>
+<span class="com"># Title: "Add pagination to task listing"</span>
+<span class="com"># Body: Include specific endpoint, parameters, defaults,</span>
+<span class="com"># max values, response format, and edge cases</span>
+<span class="com"># Reference the existing PaginatedResponse class</span>
+
+<span class="com"># Step 3: Implement with Agent mode locally</span>
+<span class="com"># In Chat (Agent mode), paste your Issue description:</span>
+<span class="com"># "Implement this GitHub Issue: [your description]"</span>
+<span class="com"># Watch Agent mode implement cursor-based pagination</span>
+
+<span class="com"># Step 4: Compare your result to what a cloud agent produces</span>
+<span class="com"># The cloud agent would do the same work, but:</span>
+<span class="com">#   - On GitHub's infrastructure (not your machine)</span>
+<span class="com">#   - Creating a branch and PR (not editing locally)</span>
+<span class="com">#   - Visible to the entire team (not just you)</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Practice writing clear, detailed GitHub Issue descriptions. 2) Understand the relationship between issue quality and implementation quality. 3) See what a cloud agent would produce by simulating the workflow locally. 4) Build intuition for when to use local vs cloud agents.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📋</span>
+        <h4>GitHub Issues</h4>
+        <p>Cloud agents are triggered by assigning a GitHub Issue to <code>copilot</code> or mentioning <code>@copilot</code> in a comment. Clear, detailed issues produce the best results.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🧠</span>
+        <h4>Auto-Plan</h4>
+        <p>The agent analyzes your entire repository — file structure, patterns, dependencies — and creates a comprehensive implementation plan before writing any code.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔀</span>
+        <h4>Branch &amp; PR</h4>
+        <p>The agent creates a dedicated branch, writes code following your project's conventions, and opens a Pull Request with a detailed description of changes.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">👥</span>
+        <h4>Team Review</h4>
+        <p>Cloud agent PRs are visible to the entire team. Anyone can review, comment, request changes, or approve — full standard code review workflow.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🚀</span>
+        <h4>Merge &amp; Deploy</h4>
+        <p>Once the team is satisfied with the review, merge the PR like any other. CI/CD pipelines run, tests pass, and the change ships to production.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 16</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> How do you trigger a cloud coding agent?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Run a CLI command</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Assign a GitHub Issue to copilot</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Push to main</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Open VS Code</div>
+        </div>
+        <div class="quiz-explanation">Cloud coding agents are triggered by <strong>assigning a GitHub Issue to <code>copilot</code></strong> or by mentioning <code>@copilot</code> in an issue comment. The agent then picks up the task and works autonomously on GitHub's cloud infrastructure.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> Where does the cloud agent run?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>On your local machine</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>In a Docker container</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>On GitHub's cloud infrastructure</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>In VS Code</div>
+        </div>
+        <div class="quiz-explanation">Cloud agents run on <strong>GitHub's cloud infrastructure</strong>, not on your local machine. This means they can work at any time, don't consume your system resources, and their output (Pull Requests) is immediately visible to the entire team.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What does the cloud agent create when finished?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>A zip file</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>A Pull Request</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>A release</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>An email</div>
+        </div>
+        <div class="quiz-explanation">When the cloud agent finishes its work, it opens a <strong>Pull Request</strong> with a detailed description of what was changed and why. The PR links back to the original Issue, and the team can review and merge it through the standard GitHub workflow.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">MCP — Model Context Protocol</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../15-background-agents/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../17-mcp/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../15-background-agents/index.html">← Background Agents</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 16 of 22</a>
+  <a href="../17-mcp/index.html">MCP →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

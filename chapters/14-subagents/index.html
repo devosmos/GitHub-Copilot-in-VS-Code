@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="14-subagents">
+  <title>Subagents — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h1>Subagents</h1>
+    <p class="subtitle">Orchestrate multiple agents for complex, multi-step workflows</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand subagent architecture and isolation</li>
+      <li class="animate-in">Design multi-agent orchestration patterns</li>
+      <li class="animate-in">Create parent-child agent workflows</li>
+      <li class="animate-in">Implement fan-out/fan-in patterns</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Subagents? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>What Are Subagents?</h2>
+    <p>When a parent agent needs specialized help, it can spawn <strong>child agents</strong> (subagents). Each subagent runs in an <strong>isolated context window</strong>, has its own tools and instructions, reports results back to the parent, and doesn't see the parent's full conversation. Like a manager delegating to specialists.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🔒</span>
+        <h4>Isolated Context</h4>
+        <p>Each subagent operates in its own context window. It cannot see the parent's full conversation history — only the specific instructions and context the parent provides.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Own Tools &amp; Instructions</h4>
+        <p>Subagents have their own tool access and instruction set defined in their <code>.agent.md</code> file. They are specialists scoped to their domain of expertise.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📤</span>
+        <h4>Reports to Parent</h4>
+        <p>When a subagent completes its task, it returns its results to the parent agent. The parent then decides how to use that output in the broader workflow.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧑‍💼</span>
+        <h4>Manager-Specialist Model</h4>
+        <p>Think of it like a team lead delegating work: the parent breaks down the problem, assigns pieces to experts, and assembles the final deliverable.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key insight:</strong> Subagents are not just a convenience — isolation is a feature. By giving each subagent a focused context, you avoid the "context overload" problem where a single agent loses track of details across a sprawling conversation.
+    </div>
+  </section>
+
+  <!-- Slide 4: Orchestration Patterns -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Orchestration Patterns</h2>
+    <p>There are two main patterns for coordinating multiple subagents. Choose based on whether your subtasks have <strong>dependencies</strong> between them or can run <strong>independently</strong>.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🔗</span>
+        <h4>Pipeline (Sequential)</h4>
+        <p>Agent A → Agent B → Agent C. Each agent builds on the output of the previous one. Use when later steps depend on earlier results — like schema design before API creation.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>Fan-out / Fan-in (Parallel)</h4>
+        <p>Parent sends independent tasks to multiple agents simultaneously, then combines their results. Use when subtasks don't depend on each other — like linting, testing, and docs in parallel.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Pipeline pattern — sequential handoff:</strong></p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧑‍💼</span>
+        <span>Parent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🗄️</span>
+        <span>DB Agent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🌐</span>
+        <span>API Agent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧪</span>
+        <span>Test Agent</span>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Fan-out/fan-in pattern — parallel execution:</strong></p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧑‍💼</span>
+        <span>Parent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>Lint Agent</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧑‍💼</span>
+        <span>Parent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧪</span>
+        <span>Test Agent</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧑‍💼</span>
+        <span>Parent</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📚</span>
+        <span>Docs Agent</span>
+      </div>
+    </div>
+    <div class="flow-diagram" style="margin-top:0.5em;">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📦</span>
+        <span>All results → Parent combines</span>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Choosing a pattern:</strong> If task B needs the output of task A, use a <strong>pipeline</strong>. If tasks A, B, and C are independent, use <strong>fan-out/fan-in</strong> for faster execution. Many real workflows combine both — a pipeline where one stage fans out internally.
+    </div>
+  </section>
+
+  <!-- Slide 5: Parent Agent Design -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Parent Agent Design</h2>
+    <p>The parent agent's job is to act as the <strong>orchestrator</strong>. It doesn't do the specialized work itself — it breaks a complex task into subtasks, assigns each subtask to the right specialist, collects and combines results, and presents a unified output.</p>
+    <pre><code><span class="com"># Parent agent orchestration workflow (conceptual)</span>
+
+<span class="com"># 1. Break the complex task into subtasks</span>
+<span class="fn">subtasks</span> = [
+    {<span class="str">"agent"</span>: <span class="str">"db-admin"</span>,    <span class="str">"task"</span>: <span class="str">"Design schema for tasks, users, projects"</span>},
+    {<span class="str">"agent"</span>: <span class="str">"api-builder"</span>, <span class="str">"task"</span>: <span class="str">"Create REST endpoints using the schema"</span>},
+    {<span class="str">"agent"</span>: <span class="str">"test-writer"</span>, <span class="str">"task"</span>: <span class="str">"Write test suite for all endpoints"</span>},
+]
+
+<span class="com"># 2. Assign each subtask to the right specialist</span>
+<span class="kw">for</span> subtask <span class="kw">in</span> subtasks:
+    <span class="fn">result</span> = <span class="fn">invoke_subagent</span>(
+        <span class="fn">agent</span>=subtask[<span class="str">"agent"</span>],
+        <span class="fn">task</span>=subtask[<span class="str">"task"</span>],
+        <span class="fn">context</span>=<span class="fn">previous_results</span>,  <span class="com"># pipeline: pass output forward</span>
+    )
+    <span class="fn">previous_results</span>.<span class="fn">append</span>(result)
+
+<span class="com"># 3. Collect and combine results</span>
+<span class="fn">final_output</span> = <span class="fn">combine_results</span>(previous_results)
+
+<span class="com"># 4. Present a unified output to the user</span>
+<span class="fn">present</span>(final_output)</code></pre>
+    <div class="callout callout-info">
+      <strong>The parent is a coordinator, not a doer.</strong> The parent agent's value comes from its ability to decompose problems, select the right specialist, manage data flow between agents, and synthesize the final result. Keep parent instructions focused on orchestration logic.
+    </div>
+  </section>
+
+  <!-- Slide 6: Communication Between Agents -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Communication Between Agents</h2>
+    <p>The parent defines <strong>what context each subagent gets</strong>. This boundary is intentional — it keeps each specialist focused and prevents context overload across a complex workflow.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Subagents CAN Access</h4>
+        <p>Files in the workspace, tools listed in their <code>.agent.md</code> definition, and specific context passed by the parent agent when invoking them.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🚫</span>
+        <h4>Subagents CANNOT</h4>
+        <p>See the parent's full chat history, directly communicate with other subagents, or modify the parent agent's internal state or conversation context.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># What the parent passes to a subagent:</span>
+
+<span class="fn">invoke_subagent</span>(
+    <span class="fn">agent</span>=<span class="str">"api-builder"</span>,
+    <span class="fn">task</span>=<span class="str">"Create REST endpoints for the task management models"</span>,
+    <span class="fn">context</span>={
+        <span class="str">"schema_files"</span>: [<span class="str">"models/task.py"</span>, <span class="str">"models/project.py"</span>],
+        <span class="str">"conventions"</span>: <span class="str">"Use Flask-RESTful, return JSON, include pagination"</span>,
+    }
+)
+
+<span class="com"># The API agent sees:</span>
+<span class="com">#   ✅ The task description and context above</span>
+<span class="com">#   ✅ Files in the workspace (models/task.py, etc.)</span>
+<span class="com">#   ✅ Tools from its own .agent.md definition</span>
+<span class="com">#   ❌ The parent's full conversation with the user</span>
+<span class="com">#   ❌ What the DB agent discussed or planned</span>
+<span class="com">#   ❌ The parent's internal decision-making process</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Isolation is a feature:</strong> Subagent isolation prevents context bleed — a DB agent won't be confused by frontend discussions, and a test agent won't be distracted by deployment concerns. Each specialist stays focused on its domain.
+    </div>
+  </section>
+
+  <!-- Slide 7: Real-World Example -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Real-World Example</h2>
+    <p>Building a <strong>task management feature</strong> with three subagents working in a pipeline. Each specialist handles its domain while the parent coordinates the flow.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">👤</span>
+        <span>User describes feature</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧑‍💼</span>
+        <span>Parent plans subtasks</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🗄️</span>
+        <span>DB Agent designs schema</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🌐</span>
+        <span>API Agent creates routes</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧪</span>
+        <span>Test Agent writes tests</span>
+      </div>
+    </div>
+    <div class="card-grid" style="margin-top:1.5em;">
+      <div class="card animate-in">
+        <span class="card-icon">🗄️</span>
+        <h4>DB Agent</h4>
+        <p>Designs the schema: <code>Task</code>, <code>User</code>, and <code>Project</code> models with proper relationships, indexes, UUID primary keys, timestamps, and soft-delete support.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>API Agent</h4>
+        <p>Uses the DB Agent's schema to create CRUD endpoints: <code>POST /tasks</code>, <code>GET /tasks</code>, <code>PUT /tasks/:id</code>, <code>DELETE /tasks/:id</code>, plus filtering and pagination.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Test Agent</h4>
+        <p>Writes a comprehensive test suite for all API endpoints: happy paths, error cases, edge cases for soft deletes, and integration tests with the database layer.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Pipeline in action:</strong> The DB Agent's output (model files) becomes the API Agent's input. The API Agent's output (route files) becomes the Test Agent's input. Each agent builds on the work of the previous specialist.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Hands-on: Multi-Agent Orchestration</h2>
+    <p>Explore <strong>example_orchestrate.py</strong> and <strong>db-admin.agent.md</strong> in this chapter. This example shows a project structured for multi-agent orchestration. The db-admin agent handles database tasks while other agents handle API and tests.</p>
+    <pre><code><span class="com"># Step 1: Read db-admin.agent.md</span>
+<span class="com"># Notice how it defines a specialist persona:</span>
+<span class="com">#   - Role: Senior Database Administrator</span>
+<span class="com">#   - Tools: create_file, read_file, run_in_terminal, semantic_search</span>
+<span class="com">#   - Rules: SQLAlchemy ORM, timestamps, UUIDs, soft deletes</span>
+
+<span class="com"># Step 2: Read example_orchestrate.py</span>
+<span class="com"># See how the code is structured as if 3 agents built it:</span>
+<span class="com">#   - Step 1: DB Admin designed the data models</span>
+<span class="com">#   - Step 2: API Agent built the endpoints</span>
+<span class="com">#   - Step 3: Test Agent wrote the test suite</span>
+
+<span class="com"># Step 3: Try it in Agent mode</span>
+<span class="com"># Open Chat in Agent mode and ask:</span>
+<span class="com"># "I need a task management feature with:</span>
+<span class="com">#  - Database schema for tasks, users, and projects</span>
+<span class="com">#  - REST API endpoints for CRUD operations</span>
+<span class="com">#  - Test suite for all endpoints</span>
+<span class="com"># Plan the work and delegate to specialists."</span>
+
+<span class="com"># Step 4: Observe the orchestration</span>
+<span class="com"># Watch how the agent breaks the work into phases,</span>
+<span class="com"># invokes the DB Admin agent for schema design,</span>
+<span class="com"># builds API endpoints using that schema,</span>
+<span class="com"># and creates tests for the endpoints.</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Understand how <code>.agent.md</code> files define specialists. 2) See the pipeline structure in the example code. 3) Experience multi-agent orchestration in Agent mode. 4) Recognize how isolation keeps each specialist focused.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🔒</span>
+        <h4>Isolated Context</h4>
+        <p>Each subagent runs in its own context window with only the tools and information it needs. Isolation prevents context overload and keeps specialists focused on their domain.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔗</span>
+        <h4>Pipeline Pattern</h4>
+        <p>Sequential handoff: Agent A → Agent B → Agent C. Each agent builds on the previous one's output. Use when later steps depend on earlier results.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🌐</span>
+        <h4>Fan-out / Fan-in</h4>
+        <p>Parallel execution: the parent sends independent tasks to multiple agents simultaneously, then combines their results. Use for independent subtasks.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📦</span>
+        <h4>Result Aggregation</h4>
+        <p>The parent agent collects outputs from all subagents, resolves any conflicts, and assembles a unified final result. Orchestration is the parent's primary responsibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 14</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What context do subagents have?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Full parent conversation</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Only what the parent provides plus workspace files</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>None</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Internet access</div>
+        </div>
+        <div class="quiz-explanation">Subagents have access to <strong>only what the parent provides plus workspace files</strong>. They cannot see the parent's full conversation history or communicate with other subagents directly. The parent controls exactly what context each specialist receives.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> In the fan-out pattern, how do subagents work?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Sequentially</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>In parallel on different subtasks</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>They replace the parent</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>They merge into one</div>
+        </div>
+        <div class="quiz-explanation">In the <strong>fan-out pattern</strong>, the parent sends independent tasks to multiple subagents that work <strong>in parallel on different subtasks</strong>. Once all agents complete their work, the parent collects and combines the results (fan-in). This is ideal when subtasks don't depend on each other.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What is the parent agent's primary role?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Write all the code</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Break tasks into subtasks and coordinate specialists</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Run tests</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Deploy</div>
+        </div>
+        <div class="quiz-explanation">The parent agent's primary role is to <strong>break tasks into subtasks and coordinate specialists</strong>. It acts as an orchestrator: decomposing complex problems, assigning pieces to the right subagents, managing data flow between them, and assembling the final output.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Background Agents</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../13-builtin-agents/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../15-background-agents/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../13-builtin-agents/index.html">← Built-in Agent Modes</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 14 of 22</a>
+  <a href="../15-background-agents/index.html">Background Agents →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

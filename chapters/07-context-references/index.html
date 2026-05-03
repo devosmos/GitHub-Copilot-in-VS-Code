@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="07-context-references">
+  <title>Context &amp; References — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h1>Context &amp; References</h1>
+    <p class="subtitle">Give Copilot the right context with powerful # and @ references</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Use <code>#file</code> to reference specific files</li>
+      <li class="animate-in">Use <code>#codebase</code> for workspace-wide search</li>
+      <li class="animate-in">Leverage <code>@workspace</code>, <code>@vscode</code>, <code>@terminal</code> participants</li>
+      <li class="animate-in">Understand implicit vs explicit context</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Implicit Context -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Implicit Context</h2>
+    <p>Before you add any explicit references, Copilot already has access to a baseline of context from your current editing session. Understanding what Copilot sees automatically helps you know when you need to add more.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4>Active File</h4>
+        <p>The full content of the file you currently have open and focused in the editor.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Current Selection</h4>
+        <p>Any text you have highlighted — this narrows the focus of Copilot's response.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🏷️</span>
+        <h4>File Name &amp; Language</h4>
+        <p>The file name and detected language give Copilot hints about framework, purpose, and conventions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📑</span>
+        <h4>Open Editor Tabs</h4>
+        <p>Nearby files that are open in tabs provide additional context (sometimes called "neighbor tabs").</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Remember:</strong> Copilot always has your current file context. Add explicit references when you need cross-file or workspace-wide context for your question.
+    </div>
+  </section>
+
+  <!-- Slide 4: Hash References (#) -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Hash References (#)</h2>
+    <p>Hash references let you explicitly include specific context in your chat prompt. Type <code>#</code> in the chat input to see available references:</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>What It Does</th>
+          <th>When to Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>#file</code></td>
+          <td>Opens a file picker to include a specific file</td>
+          <td>When Copilot needs to see a file you're not currently editing</td>
+        </tr>
+        <tr>
+          <td><code>#codebase</code></td>
+          <td>Searches your entire workspace semantically</td>
+          <td>When you don't know which files are relevant</td>
+        </tr>
+        <tr>
+          <td><code>#selection</code></td>
+          <td>Includes your current editor selection</td>
+          <td>When you want to reference highlighted code explicitly</td>
+        </tr>
+        <tr>
+          <td><code>#terminalSelection</code></td>
+          <td>Includes selected terminal output</td>
+          <td>When debugging a command's output in the terminal</td>
+        </tr>
+        <tr>
+          <td><code>#terminalLastCommand</code></td>
+          <td>Includes the last terminal command + output</td>
+          <td>When the last command failed and you need help fixing it</td>
+        </tr>
+        <tr>
+          <td><code>#fetch</code></td>
+          <td>Fetches a URL and includes its content</td>
+          <td>When referencing external documentation or API specs</td>
+        </tr>
+      </tbody>
+    </table>
+    <pre><code><span class="com"># Example usage in Chat:</span>
+<span class="str">"Using #file:models.py, add validation to the User class"</span>
+<span class="str">"Search #codebase for all database query patterns"</span>
+<span class="str">"Explain #selection — what does this regex do?"</span>
+<span class="str">"Fix the error from #terminalLastCommand"</span></code></pre>
+  </section>
+
+  <!-- Slide 5: At-Mention Participants (@) -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>At-Mention Participants (@)</h2>
+    <p>Participants are specialized assistants that have deep knowledge of specific domains. Mention them with <code>@</code> to route your question to the right expert:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🗂️</span>
+        <h4>@workspace</h4>
+        <p><strong>Workspace-aware assistant.</strong> Finds relevant files automatically, understands project structure, and can answer questions about your codebase as a whole. Use it for discovery and cross-file tasks.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>@vscode</h4>
+        <p><strong>VS Code expert.</strong> Knows about settings, keybindings, extensions, commands, and the editor API. Ask it how to configure your editor or find a specific command.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🖥️</span>
+        <h4>@terminal</h4>
+        <p><strong>Terminal assistant.</strong> Understands terminal context, suggests shell commands, helps debug command-line errors, and can explain terminal output.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Example prompts with participants:</span>
+<span class="str">"@workspace find all files that define REST endpoints"</span>
+<span class="str">"@vscode how do I change the font size?"</span>
+<span class="str">"@terminal suggest a command to find large files"</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Think of participants as specialists:</strong> <code>@workspace</code> knows your code, <code>@vscode</code> knows the editor, and <code>@terminal</code> knows the command line. Route your question to the right one for the best answer.
+    </div>
+  </section>
+
+  <!-- Slide 6: Combining Context for Power -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Combining Context for Power</h2>
+    <p>The real power of context references comes from combining them. You can include multiple files, mix hash references with text, and create rich, multi-source prompts:</p>
+    <pre><code><span class="com"># Power prompt — combining multiple references:</span>
+<span class="str">"Based on #file:models.py and #file:database.py,</span>
+<span class="str"> create a new API endpoint that follows</span>
+<span class="str"> the patterns in #codebase for REST endpoints."</span>
+
+<span class="com"># Copilot now has context from:</span>
+<span class="com"># 1. models.py — your data models</span>
+<span class="com"># 2. database.py — your DB access patterns</span>
+<span class="com"># 3. #codebase — existing REST endpoint patterns</span></code></pre>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📦</span>
+        <span>Gather Context</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📎</span>
+        <span>Reference Files</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">❓</span>
+        <span>Ask Question</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🎯</span>
+        <span>Get Contextual Answer</span>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>More context = better answers.</strong> When Copilot understands your data models, your database patterns, and your existing code style, it generates code that fits seamlessly into your project.
+    </div>
+  </section>
+
+  <!-- Slide 7: Best Practices -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Best Practices</h2>
+    <p>Follow these guidelines to get the most out of context references and participants:</p>
+    <ul class="objectives">
+      <li class="animate-in"><strong>Be specific with file references</strong> — use <code>#file:exact_filename.py</code> rather than describing the file</li>
+      <li class="animate-in"><strong>Use <code>@workspace</code> for discovery</strong> — ask <code>"@workspace find all database queries"</code> when you don't know which files to reference</li>
+      <li class="animate-in"><strong>Combine <code>#file</code> with specific questions</strong> — include the file <em>and</em> describe what you need from it</li>
+      <li class="animate-in"><strong>Use <code>#codebase</code> when unsure</strong> — let Copilot search semantically when you don't know which files are relevant</li>
+      <li class="animate-in"><strong>Reference terminal output for debugging</strong> — <code>#terminalLastCommand</code> gives Copilot the error context it needs to suggest fixes</li>
+    </ul>
+    <div class="comparison">
+      <div class="comparison-side animate-in">
+        <h4>❌ Vague Context</h4>
+        <pre><code><span class="str">"Add validation to my user class"</span>
+
+<span class="com">→ Which user class? Which file?</span>
+<span class="com">  What kind of validation?</span>
+<span class="com">  Copilot has to guess.</span></code></pre>
+      </div>
+      <div class="comparison-side animate-in">
+        <h4>✅ Rich Context</h4>
+        <pre><code><span class="str">"Using #file:example_helper.py,</span>
+<span class="str"> add email &amp; priority validation</span>
+<span class="str"> to #file:example_context.py"</span>
+
+<span class="com">→ Clear files, clear intent,</span>
+<span class="com">  Copilot knows exactly what to do.</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Hands-on: Cross-File Context</h2>
+    <p>Open <strong>example_context.py</strong> and <strong>example_helper.py</strong> side by side. Use Chat to combine context from both files.</p>
+    <pre><code><span class="com"># Step 1: Open both files side by side</span>
+<span class="com">#   example_context.py — the main module with UserProfile</span>
+<span class="com">#   example_helper.py — validation and utility functions</span>
+
+<span class="com"># Step 2: In Chat View, type:</span>
+<span class="str">"Using #file:example_helper.py, add data validation</span>
+<span class="str"> to the functions in #file:example_context.py"</span>
+<span class="com">→ Watch Copilot use both files' context to add proper validation</span>
+
+<span class="com"># Step 3: Try workspace search:</span>
+<span class="str">"@workspace find all functions that handle tasks"</span>
+<span class="com">→ See how @workspace discovers task-related code across files</span>
+
+<span class="com"># Step 4: Try codebase search:</span>
+<span class="str">"#codebase — what validation patterns exist in this project?"</span>
+<span class="com">→ Copilot semantically searches for validation code</span>
+
+<span class="com"># Step 5: Ask about the terminal:</span>
+<span class="str">"@terminal how do I run example_context.py?"</span>
+<span class="com">→ Get a terminal-aware suggestion</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Practice explicit file references with <code>#file</code>. 2) See cross-file context in action. 3) Use <code>@workspace</code> for discovery. 4) Combine multiple references in a single prompt.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📄</span>
+        <h4>#file</h4>
+        <p>Include a specific file in your chat context. Opens a file picker so you can select exactly which file Copilot should reference.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔍</span>
+        <h4>#codebase</h4>
+        <p>Semantically search your entire workspace. Copilot finds relevant code even if you don't know which files contain it.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✂️</span>
+        <h4>#selection</h4>
+        <p>Reference your current editor selection explicitly. Useful for focusing Copilot's attention on specific highlighted code.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🗂️</span>
+        <h4>@workspace</h4>
+        <p>A workspace-aware participant that can find relevant files, understand project structure, and answer codebase-wide questions.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⚙️</span>
+        <h4>@vscode</h4>
+        <p>A VS Code expert participant. Ask about settings, keybindings, extensions, commands, and editor configuration.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🖥️</span>
+        <h4>@terminal</h4>
+        <p>A terminal-aware participant that suggests commands, helps debug CLI errors, and understands terminal context.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 07</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> Which reference includes a specific file in chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>@file</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>#file</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>$file</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>&amp;file</div>
+        </div>
+        <div class="quiz-explanation">The <code>#file</code> reference lets you include a specific file in your chat context. Type <code>#file</code> in the chat input and a file picker will appear so you can select which file to include.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> What does #codebase do?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Deletes the codebase</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Searches the entire workspace semantically</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Opens all files</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Creates a backup</div>
+        </div>
+        <div class="quiz-explanation"><code>#codebase</code> performs a <strong>semantic search</strong> across your entire workspace. It finds code relevant to your question even if you don't know which files contain it — perfect for discovery and cross-file queries.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q3.</span> Which participant helps with VS Code settings?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>@workspace</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>@terminal</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>@vscode</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>@settings</div>
+        </div>
+        <div class="quiz-explanation">The <code>@vscode</code> participant is the VS Code expert. It knows about settings, keybindings, extensions, commands, and the editor API. Ask it questions like "How do I change the font size?" or "What extension adds bracket colorization?"</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q4.</span> What context does Copilot have automatically?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>None</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Only the file name</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Active file, selection, file name, open tabs</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Entire hard drive</div>
+        </div>
+        <div class="quiz-explanation">Copilot automatically has <strong>implicit context</strong>: the active file content, your current selection, the file name and language, and open editor tabs. This forms the baseline context before you add any explicit <code>#</code> or <code>@</code> references.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q5.</span> How do you reference terminal output in chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>@terminal</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>#terminalSelection</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>#console</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>#output</div>
+        </div>
+        <div class="quiz-explanation"><code>#terminalSelection</code> includes selected terminal output in your chat context. You can also use <code>#terminalLastCommand</code> to include the last command and its output — great for debugging command-line errors.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Vision &amp; Image Context</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../06-inline-quick-chat/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../08-vision-image-context/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../06-inline-quick-chat/index.html">← Inline &amp; Quick Chat</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 7 of 22</a>
+  <a href="../08-vision-image-context/index.html">Vision &amp; Image Context →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

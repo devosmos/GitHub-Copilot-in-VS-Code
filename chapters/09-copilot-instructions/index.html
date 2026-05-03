@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="09-copilot-instructions">
+  <title>Copilot Instructions — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h1>Copilot Instructions</h1>
+    <p class="subtitle">Teach Copilot your project's rules, standards, and conventions</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Create project-level instruction files</li>
+      <li class="animate-in">Write scoped instructions with applyTo patterns</li>
+      <li class="animate-in">Understand how Copilot applies instructions</li>
+      <li class="animate-in">Follow best practices for effective instructions</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Copilot Instructions? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>What Are Copilot Instructions?</h2>
+    <p>Files that tell Copilot <strong>how to behave</strong> in your project. Think of them as a <strong>style guide for your AI pair programmer</strong> — they ensure every suggestion follows your team's standards automatically.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Project-Level</h4>
+        <p><code>.github/copilot-instructions.md</code> — Always-on instructions that apply to <strong>every</strong> Copilot interaction in the project. Every chat, every completion, every suggestion follows these rules.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Scoped (File-Based)</h4>
+        <p><code>*.instructions.md</code> files with <code>applyTo</code> front matter — Pattern-matched instructions that activate only for specific file types. Python files get Python rules, React files get React rules.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key insight:</strong> Instructions are automatically included in every Copilot interaction within the project — you don't need to reference them manually. Once you set them up, Copilot just follows the rules.
+    </div>
+  </section>
+
+  <!-- Slide 4: Project-Level Instructions -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Project-Level Instructions</h2>
+    <p>The file <code>.github/copilot-instructions.md</code> is applied <strong>automatically to ALL</strong> Copilot interactions. Use it to define coding standards, naming conventions, architecture preferences, forbidden patterns, and preferred libraries.</p>
+    <pre><code><span class="com"># .github/copilot-instructions.md</span>
+
+<span class="com">## Coding Standards</span>
+<span class="op">-</span> Always use <span class="str">**type hints**</span> <span class="kw">for</span> all function parameters
+  <span class="kw">and</span> <span class="kw">return</span> types
+<span class="op">-</span> Always include <span class="str">**docstrings**</span> using Google-style format
+  <span class="kw">with</span> Args, Returns, <span class="kw">and</span> Raises sections
+<span class="op">-</span> Use <span class="str">**snake_case**</span> <span class="kw">for</span> functions <span class="kw">and</span> variables
+<span class="op">-</span> Prefer <span class="str">**list comprehensions**</span> over map/filter
+
+<span class="com">## Error Handling</span>
+<span class="op">-</span> Validate function inputs at the beginning
+<span class="op">-</span> Raise <span class="str">**specific exceptions**</span> (ValueError, TypeError)
+<span class="op">-</span> Never use bare <span class="str">`except:`</span>
+
+<span class="com">## Testing</span>
+<span class="op">-</span> Use <span class="str">**pytest**</span> framework
+<span class="op">-</span> Include edge cases: empty inputs, None, boundaries</code></pre>
+    <div class="callout callout-tip">
+      <strong>Tip:</strong> Keep your project-level instructions focused on universal rules that apply across all files. Use scoped instructions for language-specific or framework-specific rules.
+    </div>
+  </section>
+
+  <!-- Slide 5: Scoped Instructions -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Scoped Instructions</h2>
+    <p>Files ending with <code>.instructions.md</code> anywhere in the project use <strong>YAML front matter</strong> with <code>applyTo</code> glob patterns to target specific file types. This lets you tailor Copilot's behavior per language or module.</p>
+    <pre><code><span class="com">---</span>
+<span class="kw">applyTo</span>: <span class="str">"**/*.py"</span>
+<span class="com">---</span>
+
+<span class="com"># Python-Specific Instructions</span>
+
+<span class="op">-</span> Use <span class="fn">f-strings</span> <span class="kw">for</span> string formatting (<span class="kw">not</span> .format() or %)
+<span class="op">-</span> Use <span class="fn">pathlib.Path</span> instead of <span class="fn">os.path</span>
+<span class="op">-</span> Use <span class="fn">dataclasses</span> or <span class="fn">Pydantic</span> <span class="kw">for</span> data models
+<span class="op">-</span> Type aliases should use the <span class="fn">type</span> keyword (Python <span class="num">3.12</span>+)
+<span class="op">-</span> Prefer <span class="fn">match</span>/<span class="fn">case</span> over <span class="kw">if</span>/<span class="kw">elif</span> chains <span class="kw">for</span> pattern matching</code></pre>
+    <p style="margin-top:1em;">More <code>applyTo</code> pattern examples:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🐍</span>
+        <h4><code>"**/*.py"</code></h4>
+        <p>All Python files anywhere in the project.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4><code>"tests/**/*.py"</code></h4>
+        <p>Only Python files inside the tests directory.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚛️</span>
+        <h4><code>"**/*.tsx"</code></h4>
+        <p>All React TypeScript component files.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📄</span>
+        <h4><code>"src/api/**"</code></h4>
+        <p>All files under the src/api directory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Writing Effective Instructions -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Writing Effective Instructions</h2>
+    <p>The quality of your instructions directly affects the quality of Copilot's output. Follow these best practices:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Be Specific</h4>
+        <p>Not <em>"write good code"</em> — instead: <em>"use type hints for all function parameters and return types."</em> Specificity gives Copilot actionable rules.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Use Positive Directives</h4>
+        <p>Tell Copilot what to do, not just what to avoid. <em>"Always use..."</em> is more effective than <em>"Don't use..."</em>. Positive instructions are unambiguous.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📖</span>
+        <h4>Include Examples</h4>
+        <p>When a rule might be ambiguous, include a brief code example. Copilot learns patterns better from concrete examples than abstract descriptions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✂️</span>
+        <h4>Keep It Focused</h4>
+        <p>Don't write a novel. Concise, well-organized instructions are more effective. Group related rules and use clear headings.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># ❌ Bad instruction:</span>
+<span class="str">"Write clean code"</span>
+
+<span class="com"># ✅ Good instruction:</span>
+<span class="str">"Always include type hints. Use docstrings with</span>
+<span class="str"> Args/Returns/Raises sections. Prefer list</span>
+<span class="str"> comprehensions over map/filter for readability."</span></code></pre>
+  </section>
+
+  <!-- Slide 7: How Instructions Are Applied -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>How Instructions Are Applied</h2>
+    <p>Copilot reads and combines instructions automatically before generating any response. Here's the flow:</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📋</span>
+        <span>Read .github/ copilot-instructions.md</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🎯</span>
+        <span>Match scoped instructions by file pattern</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔗</span>
+        <span>Combine into system context</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>All responses follow these rules</span>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;">The combined instructions become part of the system prompt that guides Copilot's behavior. Project-level rules apply first, then scoped rules layer on top for the current file type.</p>
+    <div class="callout callout-info">
+      <strong>Diagnostics:</strong> Use the <strong>Diagnostics panel</strong> (<em>Configure Chat → Diagnostics</em>) to see which instructions are currently active for your session. This is invaluable for debugging why Copilot is or isn't following a particular rule.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Hands-on: Instructions in Action</h2>
+    <p>Try these exercises using <strong>example_instructions.py</strong> and the <strong>.github/copilot-instructions.md</strong> file in this chapter.</p>
+    <pre><code><span class="com"># Step 1: Read the instructions file</span>
+<span class="com"># Open .github/copilot-instructions.md in this chapter folder</span>
+<span class="com"># Notice the rules: type hints, docstrings, snake_case,</span>
+<span class="com"># list comprehensions, input validation, specific exceptions</span>
+
+<span class="com"># Step 2: Open example_instructions.py</span>
+<span class="com"># Notice how the existing code already follows all rules</span>
+<span class="com"># The TaskRecord and TaskStats classes demonstrate the style</span>
+
+<span class="com"># Step 3: Ask Copilot Chat to add new functions</span>
+<span class="com"># Try: "Add a tasks_by_priority method to TaskStats"</span>
+<span class="com"># Try: "Add a function to export tasks to CSV format"</span>
+<span class="com"># Try: "Write pytest tests for the TaskStats class"</span>
+
+<span class="com"># Step 4: Observe the results</span>
+<span class="com"># ✓ Type hints on all parameters and returns</span>
+<span class="com"># ✓ Google-style docstrings with Args/Returns/Raises</span>
+<span class="com"># ✓ snake_case naming throughout</span>
+<span class="com"># ✓ List comprehensions where appropriate</span>
+<span class="com"># ✓ Input validation and specific exceptions</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) See that Copilot reads your instruction file automatically. 2) Observe consistent style across generated code. 3) Verify that all rules (type hints, docstrings, naming) are enforced. 4) Check diagnostics to confirm instructions are active.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📋</span>
+        <h4>Project-Level</h4>
+        <p>Place a <code>.github/copilot-instructions.md</code> file in your repo root. These rules apply to every Copilot interaction across the entire project.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎯</span>
+        <h4>Scoped Rules</h4>
+        <p>Create <code>*.instructions.md</code> files with YAML front matter to target specific languages, directories, or file patterns with tailored rules.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔍</span>
+        <h4>applyTo Patterns</h4>
+        <p>Use glob patterns like <code>**/*.py</code> or <code>tests/**</code> in the <code>applyTo</code> front matter to control which files trigger scoped instructions.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⚡</span>
+        <h4>Automatic Application</h4>
+        <p>Instructions are automatically included in every Copilot interaction — no manual steps needed. Set them once and Copilot follows them silently.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔧</span>
+        <h4>Diagnostics Panel</h4>
+        <p>Use <em>Configure Chat → Diagnostics</em> to verify which instructions are active and debug why Copilot may not be following a specific rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 09</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> Where do project-level Copilot instructions go?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>.vscode/instructions.md</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.github/copilot-instructions.md</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>copilot.config</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>.instructions</div>
+        </div>
+        <div class="quiz-explanation">Project-level Copilot instructions live in <strong>.github/copilot-instructions.md</strong> at the root of your repository. This file is automatically read and applied to every Copilot interaction in the project.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> What do scoped instructions use to match files?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>regex patterns</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>file extensions only</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>applyTo glob patterns in YAML front matter</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>folder names</div>
+        </div>
+        <div class="quiz-explanation">Scoped instruction files use <strong>applyTo glob patterns in YAML front matter</strong> to match files. For example, <code>applyTo: "**/*.py"</code> matches all Python files anywhere in the project tree.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> Which is a better instruction?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>"Write clean code"</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>"Always use type hints for all function parameters and return types"</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>"Be smart"</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>"Follow best practices"</div>
+        </div>
+        <div class="quiz-explanation"><strong>Specific instructions</strong> are far more effective than vague ones. "Always use type hints for all function parameters and return types" gives Copilot a clear, actionable rule. Vague instructions like "Write clean code" or "Be smart" don't provide enough guidance.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q4.</span> How can you verify which instructions are active?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Check the terminal</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Look at the status bar</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Use Configure Chat → Diagnostics</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Read the README</div>
+        </div>
+        <div class="quiz-explanation">The <strong>Diagnostics panel</strong> (accessible via <em>Configure Chat → Diagnostics</em>) shows which instructions Copilot has loaded for the current session. This helps you verify that your instructions are being picked up and debug any issues.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Prompt Files (.prompt.md)</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../08-vision-image-context/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../10-prompt-files/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../08-vision-image-context/index.html">← Vision &amp; Image Context</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 9 of 22</a>
+  <a href="../10-prompt-files/index.html">Prompt Files →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

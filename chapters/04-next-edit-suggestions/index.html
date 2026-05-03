@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="04-next-edit-suggestions">
+  <title>Next Edit Suggestions — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h1>Next Edit Suggestions</h1>
+    <p class="subtitle">Copilot predicts WHERE and WHAT to edit next</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand how NES differs from inline suggestions</li>
+      <li class="animate-in">Navigate gutter arrows to predicted edit locations</li>
+      <li class="animate-in">Accept or dismiss NES predictions</li>
+      <li class="animate-in">Configure NES settings</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Beyond Inline — Next Edit Suggestions -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Beyond Inline: Next Edit Suggestions</h2>
+    <p>Next Edit Suggestions (NES) goes further than traditional completions — it predicts not just <strong>WHAT</strong> code to write, but <strong>WHERE</strong> your next edit should be. When you make a change in one place, Copilot anticipates related changes elsewhere in your file and guides you to them.</p>
+    <div class="comparison">
+      <div class="comparison-side animate-in">
+        <h4>Inline Suggestions</h4>
+        <p>Predicts <strong>code at your cursor</strong>. Generates completions where you're currently typing. You stay in one location.</p>
+        <pre><code><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="ghost-text">return f"Hello, {name}!"</span>
+    <span class="com">↑ Ghost text at cursor position</span></code></pre>
+      </div>
+      <div class="comparison-side animate-in">
+        <h4>Next Edit Suggestions (NES)</h4>
+        <p>Predicts <strong>location + content</strong> of your next edit. Detects patterns and suggests changes in other parts of your file.</p>
+        <pre><code><span class="com">← Gutter arrow appears here</span>
+<span class="kw">def</span> <span class="fn">greet</span>(user_name):
+    <span class="ghost-text">return f"Hello, {user_name}!"</span>
+    <span class="com">↑ NES suggests rename propagation</span></code></pre>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key difference:</strong> Inline suggestions help you write new code. NES helps you <em>maintain consistency</em> across existing code — gutter arrows appear in the editor margin to guide you to predicted edit locations.
+    </div>
+  </section>
+
+  <!-- Slide 4: How NES Works -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>How NES Works</h2>
+    <p>NES watches your editing patterns and predicts where you'll need to make related changes. Here's the flow:</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✏️</span>
+        <span>You make an edit</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>Copilot analyzes the pattern</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🧠</span>
+        <span>Predicts related changes</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">➡️</span>
+        <span>Gutter arrow appears</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">⇥</span>
+        <span>Tab to jump + accept</span>
+      </div>
+    </div>
+    <p style="margin-top: 1.5em;">NES excels in these common scenarios:</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Rename Propagation</h4>
+        <p>Rename a variable or parameter in one function, and NES suggests renaming it everywhere else it appears.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔁</span>
+        <h4>Fixing Repeated Patterns</h4>
+        <p>Change how something is done in one place, and NES detects the same pattern elsewhere and offers to update it too.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔗</span>
+        <h4>Updating Related Code</h4>
+        <p>Modify a function signature, return type, or data structure, and NES suggests matching updates to all callers and consumers.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🎨</span>
+        <h4>Matching Code Style</h4>
+        <p>Adopt a new naming convention or formatting style, and NES helps propagate it consistently across the file.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: NES in Action -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>NES in Action</h2>
+    <p>Let's see a concrete example. You rename a parameter from <code>username</code> to <code>user_name</code> in one function, and NES detects the pattern and suggests propagating that rename throughout the file.</p>
+    <div class="comparison">
+      <div class="comparison-side animate-in">
+        <h4>Before — Original Code</h4>
+        <pre><code><span class="kw">def</span> <span class="fn">get_user_profile</span>(<span class="highlight">username</span>: <span class="bi">str</span>) -> <span class="bi">dict</span>:
+    profile <span class="op">=</span> {
+        <span class="str">"username"</span>: <span class="highlight">username</span>,
+        <span class="str">"email"</span>: <span class="str">f"</span>{<span class="highlight">username</span>}<span class="str">@example.com"</span>,
+    }
+    <span class="kw">return</span> profile
+
+<span class="kw">def</span> <span class="fn">validate_username</span>(<span class="highlight">username</span>: <span class="bi">str</span>) -> <span class="bi">bool</span>:
+    <span class="kw">if</span> <span class="bi">len</span>(<span class="highlight">username</span>) <span class="op">&lt;</span> <span class="num">3</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> <span class="kw">True</span></code></pre>
+      </div>
+      <div class="comparison-side animate-in">
+        <h4>After — You Rename in First Function</h4>
+        <pre><code><span class="kw">def</span> <span class="fn">get_user_profile</span>(<span class="neon-green">user_name</span>: <span class="bi">str</span>) -> <span class="bi">dict</span>:
+    profile <span class="op">=</span> {
+        <span class="str">"username"</span>: <span class="neon-green">user_name</span>,
+        <span class="str">"email"</span>: <span class="str">f"</span>{<span class="neon-green">user_name</span>}<span class="str">@example.com"</span>,
+    }
+    <span class="kw">return</span> profile
+<span class="com">                                ← Gutter arrow</span>
+<span class="kw">def</span> <span class="fn">validate_username</span>(<span class="ghost-text">user_name</span>: <span class="bi">str</span>) -> <span class="bi">bool</span>:
+    <span class="kw">if</span> <span class="bi">len</span>(<span class="ghost-text">user_name</span>) <span class="op">&lt;</span> <span class="num">3</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">return</span> <span class="kw">True</span></code></pre>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Gutter arrow indicator:</strong> A small arrow appears in the editor gutter (the margin area next to line numbers) pointing to where NES has a predicted edit. Press <kbd>Tab</kbd> to jump to that location and accept the suggested change. Press <kbd>Esc</kbd> to dismiss it.
+    </div>
+  </section>
+
+  <!-- Slide 6: Configuring NES -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Configuring NES</h2>
+    <p>Next Edit Suggestions is controlled by a single VS Code setting. Make sure it's enabled to take advantage of this powerful feature:</p>
+    <pre><code><span class="com">// In your VS Code settings.json</span>
+{
+  <span class="str">"github.copilot.nextEditSuggestions.enabled"</span>: <span class="kw">true</span>
+}</code></pre>
+    <p style="margin-top: 1.5em;">NES works best when you're making <strong>systematic changes</strong> — edits that follow a pattern Copilot can detect and propagate. Here are scenarios where NES truly shines:</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>What You Do</th>
+          <th>What NES Suggests</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Variable rename</td>
+          <td>Rename <code>username</code> → <code>user_name</code></td>
+          <td>Same rename in all other functions</td>
+        </tr>
+        <tr>
+          <td>Type change</td>
+          <td>Change return type from <code>dict</code> → <code>UserProfile</code></td>
+          <td>Update type hints in callers</td>
+        </tr>
+        <tr>
+          <td>Pattern update</td>
+          <td>Switch from <code>print()</code> → <code>logger.info()</code></td>
+          <td>Same switch in all other print statements</td>
+        </tr>
+        <tr>
+          <td>Signature change</td>
+          <td>Add a new parameter to a function</td>
+          <td>Add the argument at all call sites</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-tip">
+      <strong>Pro tip:</strong> NES shines when refactoring — rename a variable, change a type, update a pattern, and watch it propagate. It's like having an assistant who reads your intent and applies it everywhere.
+    </div>
+  </section>
+
+  <!-- Slide 7: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Hands-on: Rename Propagation</h2>
+    <p>Open <strong>example_nes.py</strong> and experience Next Edit Suggestions firsthand. Follow these steps to see NES detect and propagate a rename across multiple functions.</p>
+    <pre><code><span class="com"># Step 1: Open example_nes.py in VS Code</span>
+<span class="com"># Step 2: In get_user_profile(), rename 'username' to 'user_name'</span>
+
+<span class="kw">def</span> <span class="fn">get_user_profile</span>(<span class="neon-green">user_name</span>: <span class="bi">str</span>) -> <span class="bi">dict</span>:
+    <span class="str">"""Fetch a user profile by username."""</span>
+    profile <span class="op">=</span> {
+        <span class="str">"username"</span>: <span class="neon-green">user_name</span>,
+        <span class="str">"display_name"</span>: <span class="neon-green">user_name</span>.<span class="fn">title</span>(),
+        <span class="str">"email"</span>: <span class="str">f"</span>{<span class="neon-green">user_name</span>}<span class="str">@example.com"</span>,
+    }
+    <span class="kw">return</span> profile
+
+<span class="com"># Step 3: Watch for gutter arrows in validate_username()</span>
+<span class="com">#         and format_greeting() — NES will suggest the</span>
+<span class="com">#         same rename in those functions</span>
+<span class="com"># Step 4: Press Tab to jump to each suggestion and accept</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise steps:</strong> 1) Open example_nes.py with Copilot active. 2) Rename <code>username</code> to <code>user_name</code> in <code>get_user_profile()</code>. 3) Look for gutter arrows in the margin near <code>validate_username()</code> and <code>format_greeting()</code>. 4) Press <kbd>Tab</kbd> to jump and accept each suggestion. 5) Bonus: Try changing the return type from <code>dict</code> to a dataclass and watch NES propagate.
+    </div>
+  </section>
+
+  <!-- Slide 8: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">📍</span>
+        <h4>Predicts Location</h4>
+        <p>NES doesn't just suggest code — it tells you <em>where</em> in the file your next edit should happen, using gutter arrows as visual guides.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✨</span>
+        <h4>Predicts Content</h4>
+        <p>At each predicted location, NES provides the exact edit to make — a rename, a type update, a pattern change — all context-aware.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">➡️</span>
+        <h4>Gutter Navigation</h4>
+        <p>Arrows in the editor gutter point you to related edit locations. Press <kbd>Tab</kbd> to jump and accept, <kbd>Esc</kbd> to dismiss.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔧</span>
+        <h4>Refactoring Power</h4>
+        <p>NES transforms tedious multi-location refactors into a smooth Tab-through experience. Rename, retype, and restyle with confidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 04</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What makes NES different from regular inline suggestions?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>It only works in Python</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>It predicts both WHERE and WHAT to edit</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>It requires internet</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>It's slower</div>
+        </div>
+        <div class="quiz-explanation">Unlike regular inline suggestions that only predict code at your cursor, NES predicts both the <strong>location</strong> and <strong>content</strong> of your next edit. It analyzes patterns in your recent changes and suggests related modifications elsewhere in the file.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> How do you accept a Next Edit Suggestion?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Enter</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Tab</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Click the gutter</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Right-click</div>
+        </div>
+        <div class="quiz-explanation">Press <kbd>Tab</kbd> to jump to the next predicted edit location and accept the suggestion. This is consistent with how inline suggestions work — <kbd>Tab</kbd> is the universal accept key for Copilot suggestions.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> Which setting enables NES?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>copilot.nes.enable</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>github.copilot.nextEditSuggestions.enabled</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>editor.nes</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>copilot.predictions</div>
+        </div>
+        <div class="quiz-explanation">The correct setting is <code>"github.copilot.nextEditSuggestions.enabled": true</code> in your VS Code settings.json. This enables Copilot to analyze your edit patterns and suggest related changes across your file.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Chat View — Your AI Conversation Partner</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../03-inline-suggestions/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../05-chat-view/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../03-inline-suggestions/index.html">← Inline Suggestions</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 4 of 22</a>
+  <a href="../05-chat-view/index.html">Chat View →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

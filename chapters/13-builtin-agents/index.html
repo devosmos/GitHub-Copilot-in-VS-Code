@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="13-builtin-agents">
+  <title>Built-in Agent Modes — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h1>Built-in Agent Modes</h1>
+    <p class="subtitle">Master the power trio: Ask, Edit, and Agent</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand the three built-in modes deeply</li>
+      <li class="animate-in">Know when to use each mode</li>
+      <li class="animate-in">Use Agent mode for autonomous multi-step tasks</li>
+      <li class="animate-in">Combine modes for optimal workflow</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: The Three Modes -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>The Three Modes</h2>
+    <p>Every Copilot Chat conversation runs in one of <strong>three modes</strong>, selected from the dropdown at the top of the chat input. Each mode has different capabilities, permissions, and use cases.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Ask Mode</h4>
+        <p><strong>Read-only.</strong> Explores and explains code without making any changes. Perfect for understanding unfamiliar codebases, learning APIs, and designing solutions before implementing them.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✏️</span>
+        <h4>Edit Mode</h4>
+        <p><strong>Targeted edits.</strong> Makes specific changes to files and shows you a diff for each one. You review and accept or reject every change. Perfect for small, focused refactoring tasks.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>Agent Mode</h4>
+        <p><strong>Autonomous.</strong> Creates and edits multiple files, runs terminal commands, installs dependencies, runs tests, and self-corrects. Perfect for complex, multi-step tasks.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Pro tip:</strong> Start with Ask mode to understand the problem, switch to Edit for small fixes, and use Agent mode when you need a multi-step implementation. Knowing which mode to use is a key Copilot skill.
+    </div>
+  </section>
+
+  <!-- Slide 4: Ask Mode Deep Dive -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Ask Mode Deep Dive</h2>
+    <p>Ask mode <strong>explores and explains code without changing anything</strong>. It reads your files, understands the architecture, and provides answers — but never modifies a single line. This makes it safe for exploration and learning.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Explore Code</h4>
+        <p>Understand unfamiliar codebases, trace execution flows, and learn how components interact — all without risk of unintended changes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📚</span>
+        <h4>Learn Libraries</h4>
+        <p>Ask about APIs, design patterns, and best practices. Copilot explains concepts with examples drawn from your actual project code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📐</span>
+        <h4>Design First</h4>
+        <p>Plan your approach before writing code. Ask Copilot to evaluate different strategies, compare trade-offs, and suggest architectures.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Example prompts for Ask mode:</strong></p>
+    <pre><code><span class="com"># Understanding code</span>
+<span class="str">"Explain how the authentication middleware works"</span>
+<span class="str">"What design patterns does this project use?"</span>
+
+<span class="com"># Planning</span>
+<span class="str">"What would be the best approach to add caching?"</span>
+<span class="str">"Compare Redis vs Memcached for our session storage"</span>
+
+<span class="com"># Learning</span>
+<span class="str">"How does the @dataclass decorator work here?"</span>
+<span class="str">"What are the trade-offs of this ORM approach?"</span></code></pre>
+  </section>
+
+  <!-- Slide 5: Edit Mode Deep Dive -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Edit Mode Deep Dive</h2>
+    <p>Edit mode makes <strong>targeted, specific changes</strong> to your files. For each change, it shows you a <strong>diff</strong> — you accept or reject every edit individually. This gives you full control over what gets changed.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Focused Changes</h4>
+        <p>Small, specific edits to one or a few files. Refactor a function, add error handling to a module, or update imports — all with full diff review.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">👁️</span>
+        <h4>Diff Review</h4>
+        <p>Every change is shown as a diff before being applied. You see exactly what's being added, removed, or modified — accept or reject each one.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔒</span>
+        <h4>Safe &amp; Controlled</h4>
+        <p>Nothing changes until you approve it. Edit mode is perfect when you want AI assistance but need to verify every change before it's applied.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Example prompts for Edit mode:</strong></p>
+    <pre><code><span class="com"># Type safety</span>
+<span class="str">"Add type hints to all functions in this file"</span>
+
+<span class="com"># Documentation</span>
+<span class="str">"Add Google-style docstrings to all public methods"</span>
+
+<span class="com"># Refactoring</span>
+<span class="str">"Extract the validation logic into a separate function"</span>
+<span class="str">"Convert this class to use dataclasses"</span>
+
+<span class="com"># Error handling</span>
+<span class="str">"Add proper error handling to all database operations"</span></code></pre>
+  </section>
+
+  <!-- Slide 6: Agent Mode Deep Dive -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Agent Mode Deep Dive</h2>
+    <p>The most powerful mode. Agent mode is <strong>fully autonomous</strong> — it plans an approach, creates and edits multiple files, runs terminal commands, checks results, and <strong>self-corrects</strong> when something goes wrong. It iterates until the task is complete.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📁</span>
+        <h4>Multi-File Operations</h4>
+        <p>Create new files, edit existing ones, and restructure your project. Agent mode handles complex changes that span multiple files and directories.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>Terminal Commands</h4>
+        <p>Install dependencies, run build tools, execute tests, and check linting. Agent mode uses the terminal to verify its work and set up environments.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Self-Correction</h4>
+        <p>If tests fail or commands error out, Agent mode reads the output, identifies the issue, and fixes it. It iterates until everything passes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🏗️</span>
+        <h4>Project Scaffolding</h4>
+        <p>Set up entire project structures: create files, configure tools, install packages, write initial tests — all from a single high-level request.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Example prompts for Agent mode:</strong></p>
+    <pre><code><span class="com"># Feature implementation</span>
+<span class="str">"Add user authentication with JWT tokens, including</span>
+<span class="str"> login, registration, and password reset endpoints"</span>
+
+<span class="com"># Bug fixing across files</span>
+<span class="str">"Fix the race condition in the caching layer and</span>
+<span class="str"> add tests to prevent regression"</span>
+
+<span class="com"># Project setup</span>
+<span class="str">"Set up a Flask API with SQLAlchemy, pytest, and</span>
+<span class="str"> Docker. Create the project structure, config files,</span>
+<span class="str"> and initial models."</span></code></pre>
+  </section>
+
+  <!-- Slide 7: Decision Matrix -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Decision Matrix</h2>
+    <p>Use this decision matrix to quickly determine which mode to use for any task. The right mode choice saves time and gives you the best results.</p>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Scenario</th>
+          <th>Best Mode</th>
+          <th>Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Understand unfamiliar code</td>
+          <td><strong>💬 Ask</strong></td>
+          <td>Read-only exploration, no risk of changes</td>
+        </tr>
+        <tr>
+          <td>Add type hints to a file</td>
+          <td><strong>✏️ Edit</strong></td>
+          <td>Targeted change, review each diff</td>
+        </tr>
+        <tr>
+          <td>Implement a new feature</td>
+          <td><strong>🤖 Agent</strong></td>
+          <td>Multi-file, needs commands, iterative</td>
+        </tr>
+        <tr>
+          <td>Compare design approaches</td>
+          <td><strong>💬 Ask</strong></td>
+          <td>Planning phase, no changes needed yet</td>
+        </tr>
+        <tr>
+          <td>Refactor a single function</td>
+          <td><strong>✏️ Edit</strong></td>
+          <td>Focused change with diff review</td>
+        </tr>
+        <tr>
+          <td>Set up project scaffolding</td>
+          <td><strong>🤖 Agent</strong></td>
+          <td>Creates files, installs deps, runs setup</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="flow-diagram" style="margin-top:1.5em;">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🚀</span>
+        <span>Start</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">❓</span>
+        <span>Making changes?</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>No → Ask</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Yes, making changes</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">❓</span>
+        <span>Simple change?</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✏️</span>
+        <span>Yes → Edit</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔧</span>
+        <span>Complex, multi-step</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>Agent</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Hands-on: Three Modes, One File</h2>
+    <p>Try the <strong>same task in all 3 modes</strong> using <strong>example_agents_mode.py</strong>. See how each mode handles the Logger class differently.</p>
+    <pre><code><span class="com"># ── Ask Mode ─────────────────────────────────</span>
+<span class="com"># Select "Ask" in the Chat mode dropdown</span>
+<span class="com"># Prompt: "Explain the Logger class and suggest</span>
+<span class="com">#          improvements for production use"</span>
+<span class="com"># → Copilot explains without changing anything</span>
+<span class="com"># → You get analysis, suggestions, architecture ideas</span>
+
+<span class="com"># ── Edit Mode ────────────────────────────────</span>
+<span class="com"># Switch to "Edit" mode</span>
+<span class="com"># Prompt: "Add type hints, proper docstrings, and</span>
+<span class="com">#          input validation to all methods"</span>
+<span class="com"># → Copilot shows diffs for each change</span>
+<span class="com"># → You review and accept/reject each edit</span>
+
+<span class="com"># ── Agent Mode ───────────────────────────────</span>
+<span class="com"># Switch to "Agent" mode</span>
+<span class="com"># Prompt: "Refactor this Logger into a production-</span>
+<span class="com">#          ready logging module. Add file rotation,</span>
+<span class="com">#          async support, and comprehensive tests."</span>
+<span class="com"># → Copilot creates new files, writes tests,</span>
+<span class="com">#   runs them, and fixes any failures</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Experience how Ask mode explains without modifying. 2) See how Edit mode gives you diff-level control. 3) Watch Agent mode autonomously create, test, and iterate. 4) Develop intuition for choosing the right mode.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">💬</span>
+        <h4>Ask Mode</h4>
+        <p>Read-only exploration and explanation. Safe for understanding code, learning APIs, and planning solutions. Never modifies files.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✏️</span>
+        <h4>Edit Mode</h4>
+        <p>Targeted edits with full diff review. You accept or reject each change. Perfect for focused refactoring, adding type hints, and documentation.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>Agent Mode</h4>
+        <p>Fully autonomous multi-file operations. Creates files, runs commands, installs dependencies, tests, and self-corrects until the task is complete.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🧭</span>
+        <h4>Decision Matrix</h4>
+        <p>Need info? → Ask. Need a focused change? → Edit. Need a complex multi-step task? → Agent. Choose the right tool for the job.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔄</span>
+        <h4>Self-Correction</h4>
+        <p>Agent mode reads terminal output, detects failures, and iterates automatically. If tests fail, it reads errors and fixes them — no manual intervention needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 13</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q1.</span> Which mode can run terminal commands?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Ask</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Edit</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Agent</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>All of them</div>
+        </div>
+        <div class="quiz-explanation">Only <strong>Agent mode</strong> can run terminal commands. Ask mode is read-only (no changes at all), and Edit mode only modifies file contents (no terminal access). Agent mode has full access to the terminal for installing packages, running tests, and executing builds.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> What does Edit mode show you before making changes?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Nothing</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>A test report</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>A diff for review</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>A summary email</div>
+        </div>
+        <div class="quiz-explanation">Edit mode shows you a <strong>diff for review</strong> before applying any change. You see exactly what's being added, removed, or modified in each file — and you can accept or reject each edit individually. This gives you full control.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> When should you use Ask mode?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>To delete files</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>To understand code without changing it</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>To install packages</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>To deploy applications</div>
+        </div>
+        <div class="quiz-explanation">Ask mode is for <strong>understanding code without changing it</strong>. It's read-only — it explores, explains, and analyzes but never modifies files, runs commands, or installs packages. Use it when you need information, not action.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="D">
+        <h4><span class="q-number">Q4.</span> Which mode self-corrects if something goes wrong?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Ask</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Edit</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Both Ask and Edit</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Agent</div>
+        </div>
+        <div class="quiz-explanation"><strong>Agent mode</strong> self-corrects when something goes wrong. If a test fails or a command produces an error, Agent reads the output, diagnoses the issue, makes fixes, and retries — iterating until the task succeeds. Ask and Edit modes don't have this autonomous loop.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Sub-Agents</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../12-agent-skills/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../14-subagents/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../12-agent-skills/index.html">← Agent Skills</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 13 of 22</a>
+  <a href="../14-subagents/index.html">Sub-Agents →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

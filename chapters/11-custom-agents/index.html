@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="11-custom-agents">
+  <title>Custom Agents — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h1>Custom Agents</h1>
+    <p class="subtitle">Create specialized AI personas with defined roles, tools, and instructions</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Create .agent.md configuration files</li>
+      <li class="animate-in">Define agent roles and responsibilities</li>
+      <li class="animate-in">Specify tools and model preferences</li>
+      <li class="animate-in">Build domain-specific AI assistants</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Custom Agents? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>What Are Custom Agents?</h2>
+    <p>Markdown files (<code>.agent.md</code>) that define <strong>specialized AI personas</strong>. Each agent has a role/identity, specific tools it can use, custom instructions, and optional model preferences. They appear in Copilot Chat as <strong>selectable participants</strong>. Think of them as <em>hiring a specialist</em>: a security reviewer, documentation writer, or test generator.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🛡️</span>
+        <h4>Role &amp; Identity</h4>
+        <p>Each agent has a clear persona — a senior security engineer, a documentation expert, or a database administrator. The identity shapes how it thinks and responds.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Specific Tools</h4>
+        <p>Agents declare which tools they can use: <code>read_file</code>, <code>run_in_terminal</code>, <code>semantic_search</code>, and more. You control exactly what each agent can access.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📜</span>
+        <h4>Custom Instructions</h4>
+        <p>The markdown body contains detailed instructions: what the agent should do, how it should report results, and what rules to follow.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>Model Preferences</h4>
+        <p>Optionally specify which model the agent should use. Pick a fast model for simple tasks or a powerful one for complex analysis.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key concept:</strong> Custom agents are like hiring specialists for your team. Instead of one general-purpose assistant, you create focused experts that excel at specific tasks — each with the right tools and instructions for their job.
+    </div>
+  </section>
+
+  <!-- Slide 4: Agent File Anatomy -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Agent File Anatomy</h2>
+    <p>An agent file has two parts: <strong>YAML front matter</strong> (metadata) and the <strong>markdown body</strong> (instructions). The front matter configures identity and tools; the body provides detailed behavioral instructions.</p>
+    <pre><code><span class="com">---</span>
+<span class="kw">name</span>: <span class="str">"Security Reviewer"</span>
+<span class="kw">description</span>: <span class="str">"A senior security engineer that audits</span>
+<span class="str">              Python code for vulnerabilities"</span>
+<span class="kw">tools</span>:
+  <span class="op">-</span> <span class="str">read_file</span>
+  <span class="op">-</span> <span class="str">semantic_search</span>
+  <span class="op">-</span> <span class="str">run_in_terminal</span>
+<span class="kw">model</span>: <span class="str">copilot-chat</span>          <span class="com"># optional</span>
+<span class="com">---</span>
+
+<span class="com"># Security Reviewer Agent</span>
+
+You are a <span class="str">**senior security engineer**</span> <span class="kw">with</span> <span class="num">15</span> years
+of experience <span class="kw">in</span> application security.
+
+<span class="com">## Your Responsibilities</span>
+<span class="num">1.</span> Scan <span class="kw">for</span> vulnerabilities (OWASP Top <span class="num">10</span>)
+<span class="num">2.</span> Check <span class="kw">for</span> hardcoded credentials
+<span class="num">3.</span> Report <span class="kw">with</span> severity, location, <span class="kw">and</span> fix
+
+<span class="com">## Rules</span>
+<span class="op">-</span> Always provide a concrete fix
+<span class="op">-</span> Never suggest ignoring warnings</code></pre>
+    <div class="callout callout-tip">
+      <strong>Front matter fields:</strong> <code>name</code> — display name in Chat. <code>description</code> — shown when selecting agents. <code>tools</code> — list of allowed tools. <code>model</code> — optional model preference. The markdown body is the agent's detailed instruction set.
+    </div>
+  </section>
+
+  <!-- Slide 5: Agent Tools -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Agent Tools</h2>
+    <p>Agents can use <strong>built-in tools</strong> and <strong>MCP (Model Context Protocol) tools</strong>. You restrict which tools an agent accesses for safety — a documentation agent doesn't need terminal access, and a reviewer doesn't need file creation.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📂</span>
+        <h4>File Operations</h4>
+        <p><code>create_file</code>, <code>read_file</code> — Read existing files for analysis or create new files. Essential for agents that generate code, docs, or configs.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>Terminal Commands</h4>
+        <p><code>run_in_terminal</code> — Execute shell commands: run tests, install packages, lint code, check dependencies. Use with caution for security.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Search &amp; Analysis</h4>
+        <p><code>semantic_search</code> — Search the entire codebase by meaning, not just text. Perfect for agents that need to understand project structure and find related code.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>External Services (MCP)</h4>
+        <p>Connect to databases, APIs, issue trackers, and more via MCP tools. Agents can interact with external systems beyond the local workspace.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Least privilege principle:</strong> Only grant tools that the agent actually needs. A security reviewer needs <code>read_file</code> and <code>semantic_search</code> but probably not <code>create_file</code>. Restricting tools makes agents safer and more predictable.
+    </div>
+  </section>
+
+  <!-- Slide 6: Building Effective Agents -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Building Effective Agents</h2>
+    <p>The quality of your agent depends on how clearly you define its identity, scope, and workflow. Follow these best practices to build agents that deliver consistent, high-quality results.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Clear Identity</h4>
+        <p>Give a specific persona: <em>"You are a senior security engineer specializing in OWASP Top 10"</em> — not just <em>"You are helpful."</em></p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">✅</span>
+        <h4>Do's and Don'ts</h4>
+        <p>Specify what the agent should and shouldn't do. Explicit boundaries prevent unexpected behavior and keep output focused.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Exact Tools</h4>
+        <p>List only the tools needed. Fewer tools means less ambiguity and better results — the agent focuses on its strengths.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Example Workflows</h4>
+        <p>Provide step-by-step workflows: scan files → identify issues → report with severity → suggest fixes. Concrete workflows guide the agent's behavior.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.5em;"><strong>Comparison — Generic vs. Focused:</strong></p>
+    <table class="comparison-table">
+      <thead><tr><th>Generic Agent</th><th>Focused Agent</th></tr></thead>
+      <tbody>
+        <tr><td><em>"You are helpful"</em></td><td><em>"You are a senior security engineer specializing in OWASP Top 10 vulnerabilities"</em></td></tr>
+        <tr><td>No tool restrictions</td><td>Only <code>read_file</code>, <code>semantic_search</code></td></tr>
+        <tr><td>Vague instructions</td><td>Detailed report format: severity, location, impact, fix</td></tr>
+        <tr><td>Unpredictable output</td><td>Consistent, actionable security audit reports</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Slide 7: Agent Use Cases -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Agent Use Cases</h2>
+    <p>Custom agents shine when you need <strong>specialized expertise</strong> applied consistently. Here are four high-impact use cases — each could be an agent in your project.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🛡️</span>
+        <h4>Security Reviewer</h4>
+        <p>Scans code for vulnerabilities following the OWASP Top 10. Identifies hardcoded credentials, SQL injection, insecure deserialization, and command injection. Reports with severity levels and specific fixes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>Documentation Writer</h4>
+        <p>Generates docstrings, README files, and API documentation. Follows your team's style guide — Google-style, NumPy-style, or Sphinx format. Ensures every public function is documented.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Test Generator</h4>
+        <p>Writes unit tests, integration tests, and edge cases. Uses pytest fixtures, parametrize decorators, and descriptive test names. Aims for high coverage with meaningful assertions.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🗄️</span>
+        <h4>Database Admin</h4>
+        <p>Assists with schema design, query optimization, and migration scripts. Reviews queries for performance issues, suggests indexes, and validates migration safety.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Start simple:</strong> Build one agent for your most repetitive task. Once you see the consistency and time savings, expand to more specialized agents.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Hands-on: Security Reviewer Agent</h2>
+    <p>Try the custom agent using <strong>security-reviewer.agent.md</strong> and <strong>example_agent.py</strong> in this chapter.</p>
+    <pre><code><span class="com"># Step 1: Read the agent definition</span>
+<span class="com"># Open security-reviewer.agent.md in this folder</span>
+<span class="com"># Notice: name, description, tools, and detailed instructions</span>
+<span class="com"># The agent has a clear identity, responsibilities, and rules</span>
+
+<span class="com"># Step 2: Open the vulnerable code</span>
+<span class="com"># Open example_agent.py — it contains intentionally</span>
+<span class="com"># vulnerable code with 6 security issues:</span>
+<span class="com"># - Hardcoded credentials</span>
+<span class="com"># - SQL injection</span>
+<span class="com"># - Insecure deserialization (pickle)</span>
+<span class="com"># - Command injection (shell=True)</span>
+<span class="com"># - Code injection (eval)</span>
+<span class="com"># - Information leakage in error responses</span>
+
+<span class="com"># Step 3: Invoke the Security Reviewer agent</span>
+<span class="com"># In Copilot Chat, select the Security Reviewer agent</span>
+<span class="com"># Ask: "Audit example_agent.py for security vulnerabilities"</span>
+
+<span class="com"># Step 4: Review the findings</span>
+<span class="com"># The agent should identify all 6 vulnerabilities</span>
+<span class="com"># Each finding includes: severity, location, impact, fix</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Understand the .agent.md file structure. 2) See how specific instructions produce focused, expert-level output. 3) Observe the agent using its allowed tools to analyze code. 4) Compare the agent's report with the known vulnerabilities.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🆔</span>
+        <h4>Agent Identity</h4>
+        <p>Give every agent a clear persona — a specific role, expertise level, and domain. <em>"You are a senior security engineer"</em> produces far better results than <em>"You are helpful."</em></p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔧</span>
+        <h4>Tools Access</h4>
+        <p>Declare exactly which tools the agent can use in the YAML front matter. Follow the least-privilege principle — only grant what the agent needs.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>Model Preferences</h4>
+        <p>Optionally specify a preferred model for each agent. Use fast models for simple tasks and powerful models for complex analysis and code generation.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📜</span>
+        <h4>Custom Instructions</h4>
+        <p>The markdown body contains the agent's detailed behavioral instructions — responsibilities, report formats, rules, and example workflows.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎯</span>
+        <h4>Domain Expertise</h4>
+        <p>Build agents for specific domains: security, testing, documentation, databases. Specialized agents deliver consistent, expert-level results every time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 11</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What file extension defines a custom agent?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>.copilot.md</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>.agent.md</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>.ai.md</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>.persona.md</div>
+        </div>
+        <div class="quiz-explanation">Custom agents use the <strong>.agent.md</strong> extension. The file contains YAML front matter (name, description, tools) and a markdown body with detailed instructions for the agent's behavior.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> What does the 'tools' field in an agent specify?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Programming languages the agent knows</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Which tools the agent can use</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Test frameworks to run</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Build systems to invoke</div>
+        </div>
+        <div class="quiz-explanation">The <strong>tools</strong> field lists the specific tools the agent is allowed to use — such as <code>read_file</code>, <code>run_in_terminal</code>, and <code>semantic_search</code>. This follows the least-privilege principle: agents only get the tools they need.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> Which is a good agent identity statement?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>"You are helpful"</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>"You are a senior security engineer specializing in OWASP Top 10 vulnerabilities"</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>"You write code"</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>"You are an agent"</div>
+        </div>
+        <div class="quiz-explanation">A good identity is <strong>specific and detailed</strong>. <em>"You are a senior security engineer specializing in OWASP Top 10 vulnerabilities"</em> gives the agent a clear role, expertise area, and domain focus — producing far more targeted and useful output.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q4.</span> Can agents have different model preferences?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>No, all agents use the same model</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Yes, each agent can specify its preferred model</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Only with Enterprise plans</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Only GPT-4</div>
+        </div>
+        <div class="quiz-explanation">Yes — the optional <strong>model</strong> field in the YAML front matter lets each agent specify its preferred model. You might use a fast model for simple formatting tasks and a more powerful model for complex security analysis.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Agent Skills</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../10-prompt-files/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../12-agent-skills/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../10-prompt-files/index.html">← Prompt Files</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 11 of 22</a>
+  <a href="../12-agent-skills/index.html">Agent Skills →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

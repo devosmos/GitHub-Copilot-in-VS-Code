@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="15-background-agents">
+  <title>Background Agents — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h1>Background Agents</h1>
+    <p class="subtitle">Autonomous agents that work in the background while you focus on other things</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand background agent architecture</li>
+      <li class="animate-in">Know when to use background vs interactive agents</li>
+      <li class="animate-in">Hand off sessions from interactive to background</li>
+      <li class="animate-in">Monitor and manage background agent sessions</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Background Agents? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>What Are Background Agents?</h2>
+    <p>Agents that run <strong>autonomously</strong> without real-time interaction. They are CLI-based, run in <strong>separate Git worktrees</strong>, and operate independently. You describe a task, the agent works on its own, and delivers results when done. Like assigning work to a team member who reports back when finished.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🤖</span>
+        <h4>Autonomous Execution</h4>
+        <p>Background agents plan, implement, and verify their work without needing your input at each step. They operate independently from start to finish.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌿</span>
+        <h4>Git Worktree Isolation</h4>
+        <p>Each background agent runs in a <strong>separate Git worktree</strong> — an isolated branch and working directory. Your main workspace is never affected until you review and merge.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>Task-Driven</h4>
+        <p>You describe what needs to be done — via a TODO comment, a CLI command, or a hand-off from an interactive session. The agent figures out the <em>how</em>.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📬</span>
+        <h4>Results on Completion</h4>
+        <p>When the agent finishes, it commits its changes and notifies you. You review the diff, run tests, and decide whether to merge — just like a pull request from a teammate.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>Key concept:</strong> Background agents are like assigning work to a junior developer. You give clear instructions, they work independently, and you review the result. The better your task description, the better the outcome.
+    </div>
+  </section>
+
+  <!-- Slide 4: Background vs Interactive -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Background vs Interactive</h2>
+    <p>Choose the right mode based on how much <strong>guidance</strong> the task requires and whether you need <strong>real-time feedback</strong>.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Interactive Agent</h4>
+        <p>Real-time conversation with immediate feedback. You guide each step and the agent runs in the VS Code UI. Best for exploratory tasks where you need to steer direction.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚙️</span>
+        <h4>Background Agent</h4>
+        <p>Autonomous execution that works independently. It reports when done and runs in a Git worktree. Best for well-defined tasks that don't need constant guidance.</p>
+      </div>
+    </div>
+    <table class="comparison-table" style="margin-top:1.5em;">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Interactive</th>
+          <th>Background</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Communication</td>
+          <td>Real-time conversation</td>
+          <td>Async — reports when done</td>
+        </tr>
+        <tr>
+          <td>Feedback</td>
+          <td>Immediate</td>
+          <td>On completion</td>
+        </tr>
+        <tr>
+          <td>Guidance</td>
+          <td>You steer each step</td>
+          <td>Agent decides independently</td>
+        </tr>
+        <tr>
+          <td>Environment</td>
+          <td>VS Code UI</td>
+          <td>Separate Git worktree</td>
+        </tr>
+        <tr>
+          <td>Best for</td>
+          <td>Exploration, complex design</td>
+          <td>Well-defined, verifiable tasks</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-tip">
+      <strong>When to go background:</strong> Use background agents when the task is well-defined, doesn't need constant guidance, and can be verified by tests or code review. If you'd be comfortable writing a ticket for a teammate, it's a good background agent task.
+    </div>
+  </section>
+
+  <!-- Slide 5: How Background Agents Work -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>How Background Agents Work</h2>
+    <p>Background agents follow a structured workflow from task description to deliverable. Each step is isolated and auditable.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">📝</span>
+        <span>1. Describe task</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🌿</span>
+        <span>2. Create worktree</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🤖</span>
+        <span>3. Plan &amp; implement</span>
+      </div>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💾</span>
+        <span>4. Commit changes</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">👁️</span>
+        <span>5. Review results</span>
+      </div>
+    </div>
+    <pre><code><span class="com"># The background agent workflow in detail:</span>
+
+<span class="com"># Step 1 — Describe the task</span>
+<span class="com"># You provide a clear description via TODO comment, CLI, or hand-off</span>
+
+<span class="com"># Step 2 — Agent creates a Git worktree branch</span>
+<span class="com"># A new branch is created in an isolated worktree directory</span>
+<span class="com"># Your main workspace is completely unaffected</span>
+
+<span class="com"># Step 3 — Agent plans and implements autonomously</span>
+<span class="com"># It reads the codebase, creates a plan, writes code,</span>
+<span class="com"># runs tests, and self-corrects — all without your input</span>
+
+<span class="com"># Step 4 — Agent commits changes</span>
+<span class="com"># All changes are committed to the worktree branch</span>
+<span class="com"># Each commit has a descriptive message</span>
+
+<span class="com"># Step 5 — You review the results</span>
+<span class="com"># View the diff, check the execution log, run tests</span>
+<span class="com"># Merge the branch if satisfied, or request changes</span></code></pre>
+    <div class="callout callout-info">
+      <strong>Git worktree isolation</strong> means the agent works in a completely separate directory with its own branch. Your main workspace stays clean — you can keep coding while the background agent works. When it's done, you review and merge like any other branch.
+    </div>
+  </section>
+
+  <!-- Slide 6: Assigning Work -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Assigning Work</h2>
+    <p>There are <strong>three ways</strong> to trigger a background agent. Each method suits a different workflow style.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📝</span>
+        <h4>1. TODO Comments</h4>
+        <p>Write a <code>TODO(@copilot)</code> comment in your code describing the work. When you commit and push, a background agent picks it up and implements it.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>2. Hand-off from Interactive</h4>
+        <p>Start a conversation in Agent mode, then hand it off to a background agent when the plan is clear. The agent continues the work autonomously.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>3. CLI Command</h4>
+        <p>Start a background agent directly from the command line with a task description. Great for scripting and automation workflows.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Method 1: TODO comments in code</span>
+<span class="com"># TODO(@copilot): Add input validation to all API endpoints.</span>
+<span class="com"># Validate required fields, check data types, and return</span>
+<span class="com"># proper 400 responses with descriptive error messages.</span>
+
+<span class="com"># Method 2: Hand-off from interactive session</span>
+<span class="com"># In Chat (Agent mode):</span>
+<span class="com"># "Continue this work as a background agent"</span>
+<span class="com"># The agent takes the current plan and runs with it</span>
+
+<span class="com"># Method 3: CLI command</span>
+<span class="com"># copilot task "Add pagination to the /tasks endpoint</span>
+<span class="com"># with limit/offset parameters and proper metadata"</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Writing good TODOs:</strong> The more specific your task description, the better the result. Include: what to build, acceptance criteria, edge cases to handle, and any constraints. Think of it as writing a clear ticket for a teammate.
+    </div>
+  </section>
+
+  <!-- Slide 7: Session Management -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Session Management</h2>
+    <p>VS Code provides a full management interface for background agent sessions. You can monitor progress, review plans, and inspect results — all without interrupting the agent.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📋</span>
+        <h4>View All Sessions</h4>
+        <p>See a list of all background agent sessions: running, completed, and failed. Each entry shows status, description, elapsed time, and files changed.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📊</span>
+        <h4>Check Progress</h4>
+        <p>View the agent's plan and execution log in real time. See which steps are complete, what it's currently working on, and any issues it encountered.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Review the Diff</h4>
+        <p>When the agent finishes, review the complete diff of all changes. See exactly what was added, modified, or removed across all files in the worktree.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Resume Interactive</h4>
+        <p>If a session needs guidance, bring it back to an interactive conversation. You can steer the agent, then optionally hand it off to the background again.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Session list in VS Code shows:</span>
+<span class="com">#</span>
+<span class="com"># Status       | Description                    | Time    | Files</span>
+<span class="com"># ─────────────┼────────────────────────────────┼─────────┼──────</span>
+<span class="com"># ✅ Done      | Add pagination to /tasks       | 4m 23s  | 3</span>
+<span class="com"># 🔄 Running   | Implement input validation     | 2m 10s  | —</span>
+<span class="com"># ❌ Failed    | Add WebSocket support          | 6m 45s  | 5</span>
+<span class="com"># ✅ Done      | Write unit tests for auth      | 3m 02s  | 2</span>
+<span class="com">#</span>
+<span class="com"># Click any session to see:</span>
+<span class="com">#   → The agent's execution plan</span>
+<span class="com">#   → Step-by-step execution log</span>
+<span class="com">#   → The final diff (for completed sessions)</span>
+<span class="com">#   → Error details (for failed sessions)</span></code></pre>
+    <div class="callout callout-info">
+      <strong>Failed sessions aren't lost.</strong> If a background agent fails, you can review its execution log to understand what went wrong, then either fix the issue and re-trigger, or bring the session back to interactive mode to guide it past the blocker.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Hands-on: TODO-Driven Development</h2>
+    <p>Explore <strong>example_background.py</strong> in this chapter. This file has <code>TODO(@copilot)</code> comments that describe work for a background agent. In a real project, committing this file would trigger a background agent to implement the TODOs.</p>
+    <pre><code><span class="com"># Step 1: Read example_background.py</span>
+<span class="com"># Notice the TODO(@copilot) comments describing:</span>
+<span class="com">#   - assign_task() — assign tasks to team members</span>
+<span class="com">#   - get_overdue_tasks() — find overdue tasks</span>
+<span class="com">#   - get_team_workload() — map assignees to task counts</span>
+<span class="com">#   - generate_report() — produce a formatted report</span>
+
+<span class="com"># Step 2: Simulate background agent work</span>
+<span class="com"># Open Chat in Agent mode and paste the TODOs:</span>
+<span class="com"># "Implement all the TODO(@copilot) methods in</span>
+<span class="com">#  example_background.py. Follow the specifications</span>
+<span class="com">#  in each TODO comment."</span>
+
+<span class="com"># Step 3: Observe the implementation</span>
+<span class="com"># Watch the agent read each TODO, plan the implementation,</span>
+<span class="com"># write the methods, and verify they work.</span>
+<span class="com"># This is exactly what a background agent would do</span>
+<span class="com"># autonomously after picking up the committed TODOs.</span>
+
+<span class="com"># Step 4: Review the results</span>
+<span class="com"># Check: Are all TODOs implemented?</span>
+<span class="com"># Do the methods follow the specifications?</span>
+<span class="com"># Would you approve this "pull request"?</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Practice writing clear, actionable <code>TODO(@copilot)</code> comments. 2) See how an agent interprets and implements TODO specifications. 3) Experience the review process — evaluating agent-generated code. 4) Build intuition for what makes a good background agent task.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>Autonomous</h4>
+        <p>Background agents work independently without real-time interaction. You describe the task, they plan, implement, and deliver — reporting back when the work is complete.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🌿</span>
+        <h4>Git Worktree</h4>
+        <p>Each background agent runs in an isolated Git worktree with its own branch. Your main workspace stays clean and unaffected until you choose to merge the results.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📝</span>
+        <h4>TODO Triggers</h4>
+        <p>Write <code>TODO(@copilot)</code> comments in your code to assign work. Commit and push — a background agent picks up the TODOs and implements them on a new branch.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📊</span>
+        <h4>Session Management</h4>
+        <p>Monitor all background sessions from VS Code: check status, view execution logs, review diffs, and bring sessions back to interactive mode if they need guidance.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔀</span>
+        <h4>Review &amp; Merge</h4>
+        <p>When a background agent finishes, review its changes like a pull request. Check the diff, run tests, and merge when satisfied — maintaining full control over your codebase.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 15</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> Where do background agents run?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>In the VS Code UI</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>In separate Git worktrees</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>In the cloud</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>In Docker containers</div>
+        </div>
+        <div class="quiz-explanation">Background agents run in <strong>separate Git worktrees</strong> — isolated branches with their own working directories. This keeps your main workspace clean and unaffected. The agent commits its changes to the worktree branch for you to review and merge.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q2.</span> How can you trigger a background agent?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Only through the CLI</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Through TODO comments, hand-offs, or CLI</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Only via GitHub Issues</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>By restarting VS Code</div>
+        </div>
+        <div class="quiz-explanation">Background agents can be triggered in <strong>three ways</strong>: writing <code>TODO(@copilot)</code> comments and committing, handing off from an interactive session, or starting directly via CLI command. Each method suits a different workflow style.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q3.</span> What happens when a background agent finishes?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>It auto-merges</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>It deletes the branch</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>It commits changes for your review</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>It sends an email</div>
+        </div>
+        <div class="quiz-explanation">When a background agent finishes, it <strong>commits changes for your review</strong>. The changes are on a separate branch in the worktree — nothing is auto-merged. You review the diff, run tests, and decide whether to merge, just like reviewing a pull request from a teammate.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Cloud Agents</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../14-subagents/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../16-cloud-agents/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../14-subagents/index.html">← Subagents</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 15 of 22</a>
+  <a href="../16-cloud-agents/index.html">Cloud Agents →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

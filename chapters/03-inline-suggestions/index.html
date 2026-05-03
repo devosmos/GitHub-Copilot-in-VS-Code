@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="03-inline-suggestions">
+  <title>Inline Code Suggestions — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h1>Inline Code Suggestions</h1>
+    <p class="subtitle">The foundation of your AI pair programming experience</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Accept and reject ghost text suggestions with confidence</li>
+      <li class="animate-in">Use partial accept for word-by-word control over suggestions</li>
+      <li class="animate-in">Trigger powerful suggestions using code comments</li>
+      <li class="animate-in">Configure suggestion behavior per language</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: What Are Inline Suggestions? -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>What Are Inline Suggestions?</h2>
+    <p>Inline suggestions appear as <strong>ghost text</strong> — dimmed, preview text that Copilot predicts you'll want to type next. They appear automatically as you write code, based on your current context.</p>
+    <div class="comparison">
+      <div class="comparison-side animate-in">
+        <h4>Before — You Type a Comment</h4>
+        <pre><code><span class="com"># Calculate the factorial of a number</span>
+<span class="kw">def</span> <span class="fn">factorial</span>(n):
+    <span class="com">█ ← cursor here</span></code></pre>
+      </div>
+      <div class="comparison-side animate-in">
+        <h4>After — Ghost Text Appears</h4>
+        <pre><code><span class="com"># Calculate the factorial of a number</span>
+<span class="kw">def</span> <span class="fn">factorial</span>(n):
+    <span class="ghost-text">if n == 0:
+        return 1
+    return n * factorial(n - 1)</span></code></pre>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>How it works:</strong> Copilot analyzes your open tabs, file name, cursor position, and surrounding code to generate contextually relevant suggestions. The more context you provide, the better the suggestions.
+    </div>
+  </section>
+
+  <!-- Slide 4: Keyboard Controls -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Keyboard Controls</h2>
+    <p>Master these shortcuts to work fluidly with Copilot's inline suggestions:</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Shortcut</th>
+          <th>Action</th>
+          <th>When to Use</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Tab</kbd></td>
+          <td>Accept entire suggestion</td>
+          <td>The suggestion looks exactly right</td>
+        </tr>
+        <tr>
+          <td><kbd>Esc</kbd></td>
+          <td>Dismiss suggestion</td>
+          <td>You want to type something different</td>
+        </tr>
+        <tr>
+          <td><kbd>Ctrl</kbd>+<kbd>→</kbd></td>
+          <td>Accept next word</td>
+          <td>The beginning is good, but you want to modify the rest</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd>+<kbd>]</kbd></td>
+          <td>Next suggestion</td>
+          <td>This suggestion isn't what you want — try another one</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd>+<kbd>[</kbd></td>
+          <td>Previous suggestion</td>
+          <td>Go back to a previous suggestion you preferred</td>
+        </tr>
+        <tr>
+          <td><kbd>Alt</kbd>+<kbd>\</kbd></td>
+          <td>Trigger suggestion manually</td>
+          <td>No suggestion appeared and you want one</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-tip">
+      <strong>Pro tip:</strong> Partial accept (<kbd>Ctrl</kbd>+<kbd>→</kbd>) is incredibly powerful. Accept the first few words of a suggestion, then let Copilot re-predict the rest based on what you've accepted. This gives you fine-grained control.
+    </div>
+  </section>
+
+  <!-- Slide 5: Comment-Driven Development -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Comment-Driven Development</h2>
+    <p>One of the most powerful patterns with Copilot: <strong>write a descriptive comment, then let Copilot generate the implementation.</strong> The more specific your comment, the better the result.</p>
+    <pre><code><span class="com"># Sort a list of dictionaries by a specific key</span>
+<span class="com"># Support both ascending and descending order</span>
+<span class="kw">def</span> <span class="fn">sort_by_key</span>(items: <span class="bi">list</span>[<span class="bi">dict</span>], key: <span class="bi">str</span>, reverse: <span class="bi">bool</span> <span class="op">=</span> <span class="kw">False</span>) -> <span class="bi">list</span>[<span class="bi">dict</span>]:
+    <span class="str">"""Sort a list of dictionaries by the given key.
+
+    Args:
+        items: List of dictionaries to sort.
+        key: The dictionary key to sort by.
+        reverse: If True, sort in descending order.
+
+    Returns:
+        A new sorted list of dictionaries.
+    """</span>
+    <span class="kw">return</span> <span class="bi">sorted</span>(items, key<span class="op">=</span><span class="kw">lambda</span> x: x.get(key, <span class="str">""</span>), reverse<span class="op">=</span>reverse)
+
+
+<span class="com"># Example usage</span>
+employees <span class="op">=</span> [
+    {<span class="str">"name"</span>: <span class="str">"Alice"</span>, <span class="str">"age"</span>: <span class="num">30</span>},
+    {<span class="str">"name"</span>: <span class="str">"Bob"</span>, <span class="str">"age"</span>: <span class="num">25</span>},
+    {<span class="str">"name"</span>: <span class="str">"Charlie"</span>, <span class="str">"age"</span>: <span class="num">35</span>},
+]
+<span class="bi">print</span>(<span class="fn">sort_by_key</span>(employees, <span class="str">"age"</span>))
+<span class="com"># [{'name': 'Bob', 'age': 25}, {'name': 'Alice', 'age': 30}, ...]</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Best practice:</strong> Be specific in your comments. Instead of <code># sort list</code>, write <code># Sort a list of dictionaries by a specific key, supporting ascending and descending order</code>. Details drive better suggestions.
+    </div>
+  </section>
+
+  <!-- Slide 6: Configuring Suggestions -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Configuring Suggestions</h2>
+    <p>You can enable or disable Copilot suggestions on a per-language basis. This is helpful if you want suggestions in code files but not in prose.</p>
+    <pre><code><span class="com">// In your VS Code settings.json</span>
+{
+  <span class="str">"github.copilot.enable"</span>: {
+    <span class="str">"*"</span>: <span class="kw">true</span>,           <span class="com">// Enable for all languages by default</span>
+    <span class="str">"python"</span>: <span class="kw">true</span>,      <span class="com">// Explicitly enable for Python</span>
+    <span class="str">"javascript"</span>: <span class="kw">true</span>,  <span class="com">// Enable for JavaScript</span>
+    <span class="str">"markdown"</span>: <span class="kw">false</span>,   <span class="com">// Disable for Markdown files</span>
+    <span class="str">"plaintext"</span>: <span class="kw">false</span>   <span class="com">// Disable for plain text</span>
+  },
+
+  <span class="com">// Control inline suggestion display</span>
+  <span class="str">"editor.inlineSuggest.enabled"</span>: <span class="kw">true</span>
+}</code></pre>
+    <p style="margin-top: 1em;">You can also <strong>temporarily snooze</strong> Copilot suggestions without changing settings:</p>
+    <ul class="objectives">
+      <li class="animate-in">Click the Copilot icon in the status bar → select "Temporarily Disable"</li>
+      <li class="animate-in">Choose a duration: 30 minutes, 1 hour, or until restart</li>
+      <li class="animate-in">Copilot Chat remains available even when completions are snoozed</li>
+    </ul>
+  </section>
+
+  <!-- Slide 7: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Build a Calculator Class</h2>
+    <p>Open <strong>example_suggestions.py</strong> and practice inline suggestions. The class skeleton is provided — let Copilot suggest each method implementation as you type.</p>
+    <pre><code><span class="kw">class</span> <span class="cls">Calculator</span>:
+    <span class="str">"""A simple calculator demonstrating inline suggestions."""</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):
+        <span class="kw">self</span>.history: <span class="bi">list</span>[<span class="bi">str</span>] <span class="op">=</span> []
+
+    <span class="kw">def</span> <span class="fn">add</span>(<span class="kw">self</span>, a: <span class="bi">float</span>, b: <span class="bi">float</span>) -> <span class="bi">float</span>:
+        <span class="str">"""Add two numbers and record the operation."""</span>
+        result <span class="op">=</span> a <span class="op">+</span> b
+        <span class="kw">self</span>.history.append(<span class="str">f"</span>{a} <span class="op">+</span> {b} <span class="op">=</span> {result}<span class="str">"</span>)
+        <span class="kw">return</span> result
+
+    <span class="com"># TIP: Place cursor below and type 'def multiply'</span>
+    <span class="com"># Let Copilot suggest the full method!</span>
+
+    <span class="com"># CHALLENGE: Add a 'power' method using only a comment</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise steps:</strong> 1) Open the file. 2) Try accepting full methods with <kbd>Tab</kbd>. 3) Try partial accept with <kbd>Ctrl</kbd>+<kbd>→</kbd>. 4) Dismiss and re-trigger suggestions. 5) Write a comment for the power method and let Copilot implement it.
+    </div>
+  </section>
+
+  <!-- Slide 8: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">👻</span>
+        <h4>Ghost Text</h4>
+        <p>Dimmed preview text that appears as you type, powered by AI analysis of your entire code context.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⇥</span>
+        <h4>Tab to Accept</h4>
+        <p>Press <kbd>Tab</kbd> to accept the full suggestion instantly. The quickest way to flow with Copilot.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📝</span>
+        <h4>Partial Accept</h4>
+        <p>Use <kbd>Ctrl</kbd>+<kbd>→</kbd> to accept word-by-word for fine control over what gets inserted.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💬</span>
+        <h4>Comment-Driven</h4>
+        <p>Write descriptive comments and let Copilot generate entire function implementations from your intent.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎛️</span>
+        <h4>Per-Language Config</h4>
+        <p>Enable or disable suggestions for specific languages. Keep them on for code, off for prose-heavy files.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 03</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What key accepts a Copilot inline suggestion?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Enter</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Tab</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Space</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Ctrl+Enter</div>
+        </div>
+        <div class="quiz-explanation">Pressing <kbd>Tab</kbd> accepts the entire inline suggestion. This is the most fundamental Copilot keyboard shortcut, and one you'll use hundreds of times a day.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> How do you accept just the next word of a suggestion?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Shift+Tab</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Alt+Right</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Ctrl+Right</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Tab+Right</div>
+        </div>
+        <div class="quiz-explanation"><kbd>Ctrl</kbd>+<kbd>→</kbd> (Ctrl+Right Arrow) accepts just the next word of the current suggestion. This "partial accept" feature gives you granular control — accept the parts you like and let Copilot re-predict the rest.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What triggers Copilot to suggest a function implementation?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Running a command</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Writing a descriptive comment</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Opening a terminal</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Pressing F5</div>
+        </div>
+        <div class="quiz-explanation">Writing a descriptive comment is one of the most effective ways to guide Copilot. It reads your comment as intent, then generates a matching implementation. The more specific the comment, the better the output.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="A">
+        <h4><span class="q-number">Q4.</span> How do you manually trigger a suggestion?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Alt+\</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Ctrl+Space</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>F1</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Ctrl+Shift+P</div>
+        </div>
+        <div class="quiz-explanation"><kbd>Alt</kbd>+<kbd>\</kbd> manually triggers Copilot to generate a suggestion at your current cursor position. This is useful when a suggestion didn't appear automatically or after you dismissed one and want to try again.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Next Edit Suggestions</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../02-setup-extensions/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../04-next-edit-suggestions/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../02-setup-extensions/index.html">← Setting Up</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 3 of 22</a>
+  <a href="../04-next-edit-suggestions/index.html">Next Edit Suggestions →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

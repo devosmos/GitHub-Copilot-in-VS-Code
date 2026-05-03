@@ -1,0 +1,24 @@
+{
+  "github.copilot.chat.hooks": {
+    "onFileEdit": [
+      {
+        "command": "python -m black ${file} --quiet",
+        "description": "Auto-format Python files with Black after edits",
+        "pattern": "**/*.py"
+      },
+      {
+        "command": "python -c \"import sys; content=open(sys.argv[1]).read(); exit(1 if any(w in content for w in ['API_KEY','SECRET','PASSWORD']) else 0)\" ${file}",
+        "description": "Block files containing hardcoded secrets",
+        "pattern": "**/*.py"
+      }
+    ],
+    "onTerminalCommand": [
+      {
+        "command": "python -c \"import sys; cmd=sys.argv[1]; exit(1 if any(d in cmd for d in ['rm -rf /','rm -rf ~','format c:',':(){:|:&};:']) else 0)\"",
+        "description": "Block dangerous terminal commands"
+      }
+    ]
+  },
+  "editor.formatOnSave": true,
+  "python.formatting.provider": "black"
+}

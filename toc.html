@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table of Contents — Mastering GitHub Copilot in VS Code</title>
+  <link rel="stylesheet" href="assets/css/slides.css">
+  <style>
+    body {
+      overflow-y: auto !important;
+      height: auto !important;
+    }
+
+    /* ── Page Header ───────────────────────────────────────── */
+    .toc-header {
+      text-align: center;
+      padding: clamp(12px, 2vh, 24px) 24px clamp(8px, 1.5vh, 16px);
+      position: relative;
+    }
+    .toc-header::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .toc-header h1 {
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      margin-bottom: 4px;
+    }
+    .toc-header p {
+      color: var(--text-muted);
+      font-size: clamp(0.78rem, 1.2vw, 0.92rem);
+      max-width: 550px;
+      margin: 0 auto 10px;
+    }
+    .toc-header .btn { font-size: 0.82rem; padding: 7px 18px; }
+    .toc-header-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ── TOC Layout ────────────────────────────────────────── */
+    .toc { max-width: 1000px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 24px) 20px; }
+    .toc-phases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .toc-phase {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--border-radius);
+      padding: 14px 16px 10px;
+    }
+    .toc-phase-label {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--neon-purple);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toc-phase-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(168,85,247,0.3), transparent);
+    }
+    .toc-list { list-style: none; padding: 0; margin: 0; }
+    .toc-list li { margin-bottom: 0; }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+      font-size: 0.82rem;
+    }
+    .toc-list a:hover {
+      background: rgba(0,229,255,0.06);
+      color: var(--neon-cyan);
+    }
+    .toc-list .toc-num {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.75rem;
+      min-width: 22px;
+      color: var(--neon-cyan);
+      opacity: 0.7;
+    }
+    .toc-list .toc-icon { font-size: 0.85rem; min-width: 18px; text-align: center; }
+    .toc-list .toc-title { flex: 1; }
+    .toc-list .toc-check {
+      color: #76ff03;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toc-list .toc-check.done { opacity: 1; }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    footer { text-align: center; padding: 16px 12px; color: var(--text-muted); font-size: 0.75rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    footer a { color: var(--neon-cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .toc-phases { grid-template-columns: 1fr; }
+      .toc-phase { padding: 12px 12px 8px; }
+      .toc-list a { padding: 4px 6px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body class="landing">
+
+  <!-- ── Header ────────────────────────────────────────────── -->
+  <div class="toc-header">
+    <h1>📚 Table of Contents</h1>
+    <p>22 chapters across 4 learning phases. Click any chapter to begin.</p>
+    <div class="toc-header-buttons">
+      <a href="index.html" class="btn btn-ghost">🏠 Course Home</a>
+    </div>
+  </div>
+
+  <!-- ── Table of Contents ─────────────────────────────────── -->
+  <section class="toc">
+    <div class="toc-phases">
+
+      <!-- Phase 1 -->
+      <div class="toc-phase">
+        <div class="toc-phase-label">Phase 1 — Foundations (Ch 1–4)</div>
+        <ol class="toc-list">
+          <li><a href="chapters/01-welcome/index.html" data-ch="01-welcome"><span class="toc-num">01</span><span class="toc-icon">🚀</span><span class="toc-title">Welcome &amp; Course Overview</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/02-setup-extensions/index.html" data-ch="02-setup-extensions"><span class="toc-num">02</span><span class="toc-icon">🔧</span><span class="toc-title">Setup &amp; Extensions</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/03-inline-suggestions/index.html" data-ch="03-inline-suggestions"><span class="toc-num">03</span><span class="toc-icon">💡</span><span class="toc-title">Inline Code Suggestions</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/04-next-edit-suggestions/index.html" data-ch="04-next-edit-suggestions"><span class="toc-num">04</span><span class="toc-icon">⚡</span><span class="toc-title">Next Edit Suggestions</span><span class="toc-check">✓</span></a></li>
+        </ol>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="toc-phase">
+        <div class="toc-phase-label">Phase 2 — Chat &amp; Context (Ch 5–8)</div>
+        <ol class="toc-list" start="5">
+          <li><a href="chapters/05-chat-view/index.html" data-ch="05-chat-view"><span class="toc-num">05</span><span class="toc-icon">💬</span><span class="toc-title">Chat View</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/06-inline-quick-chat/index.html" data-ch="06-inline-quick-chat"><span class="toc-num">06</span><span class="toc-icon">⌨️</span><span class="toc-title">Inline &amp; Quick Chat</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/07-context-references/index.html" data-ch="07-context-references"><span class="toc-num">07</span><span class="toc-icon">🔗</span><span class="toc-title">Context &amp; References</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/08-vision-image-context/index.html" data-ch="08-vision-image-context"><span class="toc-num">08</span><span class="toc-icon">👁️</span><span class="toc-title">Vision &amp; Image Context</span><span class="toc-check">✓</span></a></li>
+        </ol>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="toc-phase">
+        <div class="toc-phase-label">Phase 3 — Customization &amp; Agents (Ch 9–14)</div>
+        <ol class="toc-list" start="9">
+          <li><a href="chapters/09-copilot-instructions/index.html" data-ch="09-copilot-instructions"><span class="toc-num">09</span><span class="toc-icon">📜</span><span class="toc-title">Copilot Instructions</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/10-prompt-files/index.html" data-ch="10-prompt-files"><span class="toc-num">10</span><span class="toc-icon">📝</span><span class="toc-title">Prompt Files</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/11-custom-agents/index.html" data-ch="11-custom-agents"><span class="toc-num">11</span><span class="toc-icon">🤖</span><span class="toc-title">Custom Agents</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/12-agent-skills/index.html" data-ch="12-agent-skills"><span class="toc-num">12</span><span class="toc-icon">🛠️</span><span class="toc-title">Agent Skills</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/13-builtin-agents/index.html" data-ch="13-builtin-agents"><span class="toc-num">13</span><span class="toc-icon">🎯</span><span class="toc-title">Built-in Agents</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/14-subagents/index.html" data-ch="14-subagents"><span class="toc-num">14</span><span class="toc-icon">🔀</span><span class="toc-title">Subagents</span><span class="toc-check">✓</span></a></li>
+        </ol>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="toc-phase">
+        <div class="toc-phase-label">Phase 4 — Advanced Mastery (Ch 15–22)</div>
+        <ol class="toc-list" start="15">
+          <li><a href="chapters/15-background-agents/index.html" data-ch="15-background-agents"><span class="toc-num">15</span><span class="toc-icon">⏳</span><span class="toc-title">Background Agents</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/16-cloud-agents/index.html" data-ch="16-cloud-agents"><span class="toc-num">16</span><span class="toc-icon">☁️</span><span class="toc-title">Cloud Agents</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/17-mcp/index.html" data-ch="17-mcp"><span class="toc-num">17</span><span class="toc-icon">🔌</span><span class="toc-title">MCP — Model Context Protocol</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/18-hooks/index.html" data-ch="18-hooks"><span class="toc-num">18</span><span class="toc-icon">🪝</span><span class="toc-title">Hooks</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/19-language-models/index.html" data-ch="19-language-models"><span class="toc-num">19</span><span class="toc-icon">🧠</span><span class="toc-title">Language Models</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/20-code-review/index.html" data-ch="20-code-review"><span class="toc-num">20</span><span class="toc-icon">✅</span><span class="toc-title">Code Review &amp; Smart Actions</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/21-copilot-cli/index.html" data-ch="21-copilot-cli"><span class="toc-num">21</span><span class="toc-icon">🖥️</span><span class="toc-title">Copilot in the Terminal</span><span class="toc-check">✓</span></a></li>
+          <li><a href="chapters/22-advanced-workflows/index.html" data-ch="22-advanced-workflows"><span class="toc-num">22</span><span class="toc-icon">🏆</span><span class="toc-title">Advanced Workflows &amp; Capstone</span><span class="toc-check">✓</span></a></li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Mastering GitHub Copilot in VS Code — Built with ❤️ for developers</p>
+    <p style="margin-top:8px;"><a href="https://github.com/features/copilot" target="_blank">GitHub Copilot</a> · <a href="https://code.visualstudio.com/" target="_blank">VS Code</a></p>
+  </footer>
+
+  <script>
+    // Highlight completed chapters from localStorage
+    try {
+      const completed = JSON.parse(localStorage.getItem('copilot-course-completed') || '[]');
+      document.querySelectorAll('.toc-list a[data-ch]').forEach(link => {
+        const ch = link.dataset.ch;
+        if (completed.includes(ch)) {
+          link.querySelector('.toc-check').classList.add('done');
+        }
+      });
+    } catch (e) {}
+  </script>
+
+</body>
+</html>

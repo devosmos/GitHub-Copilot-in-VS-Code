@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="02-setup-extensions">
+  <title>Setting Up — Extensions &amp; Prerequisites — Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h1>Setting Up Your Environment</h1>
+    <p class="subtitle">Install, configure, and verify GitHub Copilot in VS Code</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Install the GitHub Copilot extension in VS Code</li>
+      <li class="animate-in">Understand the different subscription tiers and what each offers</li>
+      <li class="animate-in">Configure VS Code settings for an optimal Copilot experience</li>
+      <li class="animate-in">Verify that Copilot is working correctly with a Python test file</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: The GitHub Copilot Extension -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>The GitHub Copilot Extension</h2>
+    <p>The single extension <strong>GitHub.copilot</strong> bundles both <em>Copilot completions</em> (inline ghost text) and <em>Copilot Chat</em> (conversational AI). One install gives you everything you need.</p>
+    <div class="steps">
+      <div class="step animate-in">
+        <span class="step-number">1</span>
+        <div class="step-content">
+          <h4>Open VS Code</h4>
+          <p>Launch Visual Studio Code. Make sure you're running the latest version for full Copilot support.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">2</span>
+        <div class="step-content">
+          <h4>Open Extensions Panel</h4>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> to open the Extensions sidebar.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">3</span>
+        <div class="step-content">
+          <h4>Search for GitHub Copilot</h4>
+          <p>Type <strong>"GitHub Copilot"</strong> in the search bar. Look for the extension published by GitHub.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">4</span>
+        <div class="step-content">
+          <h4>Click Install</h4>
+          <p>Click the blue <strong>Install</strong> button. The extension will download and activate automatically.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">5</span>
+        <div class="step-content">
+          <h4>Sign In with GitHub</h4>
+          <p>A prompt will appear to authenticate. Sign in with your GitHub account that has an active Copilot subscription.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Subscription Tiers -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Subscription Tiers</h2>
+    <p>GitHub Copilot is available in several tiers to fit individual developers and teams of any size.</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Free</th>
+          <th>Pro ($10/mo)</th>
+          <th>Business ($19/user/mo)</th>
+          <th>Enterprise ($39/user/mo)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Code Completions</td>
+          <td>2,000/month</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Chat Messages</td>
+          <td>50/month</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Agent Mode</td>
+          <td>Limited</td>
+          <td>Full</td>
+          <td>Full</td>
+          <td>Full</td>
+        </tr>
+        <tr>
+          <td>Admin Controls</td>
+          <td>—</td>
+          <td>—</td>
+          <td>✅ Policy management</td>
+          <td>✅ Advanced policies</td>
+        </tr>
+        <tr>
+          <td>Knowledge Bases</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>✅ Custom knowledge</td>
+        </tr>
+        <tr>
+          <td>Best For</td>
+          <td>Trying it out</td>
+          <td>Individual devs</td>
+          <td>Teams &amp; orgs</td>
+          <td>Large enterprises</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-info">
+      <strong>Good news:</strong> The Free tier is a great way to start! You can follow this entire course with a Free plan, though a Pro subscription removes all rate limits.
+    </div>
+  </section>
+
+  <!-- Slide 5: Essential VS Code Settings -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Essential VS Code Settings</h2>
+    <p>Fine-tune your editor for the best Copilot experience. Open settings with <kbd>Ctrl</kbd>+<kbd>,</kbd> or edit <code>settings.json</code> directly.</p>
+    <pre><code>{
+  <span class="com">// Enable Copilot for specific languages</span>
+  <span class="str">"github.copilot.enable"</span>: {
+    <span class="str">"*"</span>: <span class="kw">true</span>,
+    <span class="str">"python"</span>: <span class="kw">true</span>,
+    <span class="str">"javascript"</span>: <span class="kw">true</span>,
+    <span class="str">"markdown"</span>: <span class="kw">false</span>,
+    <span class="str">"plaintext"</span>: <span class="kw">false</span>
+  },
+
+  <span class="com">// Enable Next Edit Suggestions (NES)</span>
+  <span class="str">"github.copilot.nextEditSuggestions.enabled"</span>: <span class="kw">true</span>,
+
+  <span class="com">// Use a font that supports ligatures for clean display</span>
+  <span class="str">"editor.fontFamily"</span>: <span class="str">"'Fira Code', Consolas, monospace"</span>,
+  <span class="str">"editor.fontLigatures"</span>: <span class="kw">true</span>,
+
+  <span class="com">// Inline suggestion display settings</span>
+  <span class="str">"editor.inlineSuggest.enabled"</span>: <span class="kw">true</span>
+}</code></pre>
+    <div class="callout callout-tip">
+      <strong>Tip:</strong> Run the <code>/init</code> command in Copilot Chat to auto-generate project configuration files such as <code>.github/copilot-instructions.md</code> for your project.
+    </div>
+  </section>
+
+  <!-- Slide 6: Verifying Your Setup -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Verifying Your Setup</h2>
+    <p>After installing the extension and signing in, confirm everything is working with these quick checks:</p>
+    <div class="steps">
+      <div class="step animate-in">
+        <span class="step-number">1</span>
+        <div class="step-content">
+          <h4>Check the Status Bar</h4>
+          <p>Look for the Copilot icon (a small sparkle/robot icon) in the bottom status bar of VS Code. It should show as active.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">2</span>
+        <div class="step-content">
+          <h4>Open a Python File</h4>
+          <p>Create or open any <code>.py</code> file. The file extension helps Copilot understand the language context.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">3</span>
+        <div class="step-content">
+          <h4>Test Inline Suggestions</h4>
+          <p>Start typing a function definition like <code>def hello</code> — dimmed ghost text should appear with a suggested completion.</p>
+        </div>
+      </div>
+      <div class="step animate-in">
+        <span class="step-number">4</span>
+        <div class="step-content">
+          <h4>Test Copilot Chat</h4>
+          <p>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> to open Copilot Chat. Type "Hello!" — the assistant should respond.</p>
+        </div>
+      </div>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Troubleshooting:</strong> If the Copilot icon shows a warning or error, try: 1) Reload VS Code (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → "Reload Window"), 2) Check your internet connection, 3) Re-authenticate with GitHub.
+    </div>
+  </section>
+
+  <!-- Slide 7: Hands-on Demo -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Let's Try It!</h2>
+    <p>Open <strong>example_hello.py</strong> in VS Code. Place your cursor after the comments and watch Copilot suggest completions. Press <kbd>Tab</kbd> to accept.</p>
+    <pre><code><span class="com"># Write a function that greets the user by name</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name: <span class="bi">str</span>) -> <span class="bi">str</span>:
+    <span class="str">"""Return a greeting message for the given name."""</span>
+    <span class="kw">return</span> <span class="str">f"Hello, </span>{name}<span class="str">! Welcome to GitHub Copilot."</span>
+
+
+<span class="com"># Write a function that calculates the area of a circle</span>
+<span class="kw">def</span> <span class="fn">area_of_circle</span>(radius: <span class="bi">float</span>) -> <span class="bi">float</span>:
+    <span class="str">"""Calculate the area of a circle given its radius."""</span>
+    <span class="kw">import</span> math
+    <span class="kw">return</span> math.pi <span class="op">*</span> radius <span class="op">**</span> <span class="num">2</span>
+
+
+<span class="kw">if</span> __name__ <span class="op">==</span> <span class="str">"__main__"</span>:
+    <span class="bi">print</span>(<span class="fn">greet</span>(<span class="str">"Developer"</span>))
+    <span class="bi">print</span>(<span class="str">f"Area: </span>{<span class="fn">area_of_circle</span>(<span class="num">5</span>):<span class="str">.2f</span>}<span class="str">"</span>)</code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise:</strong> After testing the provided functions, try adding a comment like <code># Write a function that converts Celsius to Fahrenheit</code> and see what Copilot suggests!
+    </div>
+  </section>
+
+  <!-- Slide 8: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🧩</span>
+        <h4>Extension</h4>
+        <p>Install the <strong>GitHub.copilot</strong> extension — it bundles completions and chat in one package.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💳</span>
+        <h4>Subscription</h4>
+        <p>Choose from Free, Pro, Business, or Enterprise tiers depending on your needs and team size.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⚙️</span>
+        <h4>Configuration</h4>
+        <p>Fine-tune <code>settings.json</code> to enable Copilot per language, activate NES, and set up your editor.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">✅</span>
+        <h4>Verification</h4>
+        <p>Check the status bar icon, test ghost text in a <code>.py</code> file, and confirm Chat responds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 9: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 02</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> What is the extension ID for GitHub Copilot?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>ms-copilot</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>GitHub.copilot</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>copilot-ai</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>github.ai-assist</div>
+        </div>
+        <div class="quiz-explanation">The official extension ID is <strong>GitHub.copilot</strong>, published by GitHub. This single extension includes both inline completions and Copilot Chat functionality.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="A">
+        <h4><span class="q-number">Q2.</span> Which keyboard shortcut opens the Extensions panel?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Ctrl+Shift+X</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Ctrl+E</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Ctrl+P</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Ctrl+Shift+E</div>
+        </div>
+        <div class="quiz-explanation"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> opens the Extensions sidebar in VS Code. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> opens the Explorer, and <kbd>Ctrl</kbd>+<kbd>P</kbd> opens Quick Open.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What does the Copilot Free plan include?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Unlimited everything</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>2,000 completions and 50 chat messages per month</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>No code completions</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Only chat, no completions</div>
+        </div>
+        <div class="quiz-explanation">The Free tier includes 2,000 code completions and 50 chat messages per month. This is enough to explore Copilot's features, though upgrading to Pro removes all rate limits.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q4.</span> Which command auto-generates project AI configuration?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>/setup</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>/configure</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>/init</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>/start</div>
+        </div>
+        <div class="quiz-explanation">The <code>/init</code> command in Copilot Chat analyzes your project and generates configuration files like <code>.github/copilot-instructions.md</code> to customize Copilot's behavior for your specific project.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Inline Code Suggestions</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../01-welcome/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../03-inline-suggestions/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../01-welcome/index.html">← Welcome</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 2 of 22</a>
+  <a href="../03-inline-suggestions/index.html">Inline Suggestions →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

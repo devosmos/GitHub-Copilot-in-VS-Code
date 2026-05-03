@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="21-copilot-cli">
+  <title>Chapter 21 — Copilot in the Terminal | Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h1>Copilot in the Terminal</h1>
+    <p class="subtitle">AI-powered command generation — from natural language to shell commands</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Use Copilot CLI for command generation</li>
+      <li class="animate-in">Use terminal inline chat in VS Code</li>
+      <li class="animate-in">Generate complex commands from natural language</li>
+      <li class="animate-in">Understand Copilot's terminal capabilities</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Terminal Chat in VS Code -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Terminal Chat in VS Code</h2>
+    <p>VS Code has <strong>built-in terminal chat</strong> — press <kbd>Ctrl+I</kbd> (or <kbd>Cmd+I</kbd> on Mac) in the terminal to type natural language and get a shell command. The command is proposed for review before running.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📂</span>
+        <h4>File Operations</h4>
+        <p><em>"find all Python files modified today"</em><br>→ <code>find . -name "*.py" -mtime 0</code><br>Natural language for complex find, grep, and file manipulation commands.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Process Management</h4>
+        <p><em>"kill the process on port 3000"</em><br>→ <code>lsof -ti:3000 | xargs kill</code><br>Copilot knows OS-specific commands and adapts to your platform.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📦</span>
+        <h4>Compression &amp; Archives</h4>
+        <p><em>"compress the logs folder"</em><br>→ <code>tar -czf logs.tar.gz logs/</code><br>No need to remember tar flags, zip syntax, or compression tool options.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔍</span>
+        <h4>Search &amp; Analysis</h4>
+        <p><em>"count lines of code in all Python files"</em><br>→ <code>find . -name "*.py" | xargs wc -l</code><br>Complex pipelines generated from simple descriptions.</p>
+      </div>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Always review generated commands before executing!</strong> Terminal chat proposes commands — it does NOT run them automatically. You see the command, can edit it, and then choose to run or cancel. This is a safety feature, especially for commands that modify or delete files.
+    </div>
+  </section>
+
+  <!-- Slide 4: GitHub Copilot CLI -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>GitHub Copilot CLI</h2>
+    <p>The <strong>GitHub Copilot CLI</strong> is a terminal extension that works outside VS Code — in any terminal. Install it via the GitHub CLI and use it anywhere you work on the command line.</p>
+    <pre><code><span class="com"># Install GitHub Copilot CLI extension</span>
+gh extension install github/gh-copilot</code></pre>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in">
+        <span class="card-icon">💡</span>
+        <h4>gh copilot suggest</h4>
+        <p>Get command suggestions from natural language. <code>gh copilot suggest "find large files over 100MB"</code> → suggests the right command for your OS and shell (bash, zsh, PowerShell, etc.).</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📖</span>
+        <h4>gh copilot explain</h4>
+        <p>Explain what a command does. <code>gh copilot explain "find . -name '*.py' | xargs wc -l"</code> → breaks down each part of the command in plain English.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>gh copilot alias</h4>
+        <p>Set up shell aliases for faster access. After running <code>gh copilot alias</code>, you can use shortcuts like <code>ghcs</code> (suggest) and <code>ghce</code> (explain) directly.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Examples of gh copilot in action:</span>
+
+<span class="com"># Suggest a command</span>
+gh copilot suggest <span class="str">"find files larger than 1MB"</span>
+<span class="com"># → find . -type f -size +1M</span>
+
+<span class="com"># Explain a complex command</span>
+gh copilot explain <span class="str">"awk '{sum+=$1} END {print sum}' data.txt"</span>
+<span class="com"># → "This command reads data.txt line by line, adds the</span>
+<span class="com">#    first field of each line to a running total, then</span>
+<span class="com">#    prints the final sum after processing all lines."</span>
+
+<span class="com"># It adapts to your OS and shell automatically</span>
+<span class="com"># On Windows PowerShell, 'find large files' gives:</span>
+<span class="com"># → Get-ChildItem -Recurse | Where-Object {$_.Length -gt 1MB}</span></code></pre>
+  </section>
+
+  <!-- Slide 5: Common Patterns -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Common Patterns</h2>
+    <p>Here are the most useful categories of commands you can generate with Copilot. Each shows a natural language prompt and the resulting command.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">📦</span>
+        <h4>Git Commands</h4>
+        <p><em>"undo last commit keeping changes"</em><br>→ <code>git reset --soft HEAD~1</code><br><em>"show commits by author this week"</em><br>→ <code>git log --author="name" --since="1 week ago"</code></p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🐳</span>
+        <h4>Docker</h4>
+        <p><em>"stop all running containers"</em><br>→ <code>docker stop $(docker ps -q)</code><br><em>"remove all unused images"</em><br>→ <code>docker image prune -a</code></p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📂</span>
+        <h4>File Operations</h4>
+        <p><em>"find duplicate files by content"</em><br>→ generates appropriate <code>find</code> + <code>md5sum</code> pipeline<br><em>"rename all .txt to .md"</em><br>→ OS-appropriate rename command</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📊</span>
+        <h4>Process Management</h4>
+        <p><em>"show memory usage by process"</em><br>→ <code>ps aux --sort=-%mem | head -20</code><br><em>"find what's using port 8080"</em><br>→ <code>lsof -i :8080</code></p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🌐</span>
+        <h4>Network</h4>
+        <p><em>"test if a port is open on a host"</em><br>→ <code>nc -zv hostname 443</code> (Linux/Mac)<br>→ <code>Test-NetConnection hostname -Port 443</code> (Windows)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: @terminal Agent -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>@terminal Agent</h2>
+    <p>In VS Code Chat, use <strong><code>@terminal</code></strong> to interact with terminal context. The agent can see your terminal output, explain errors, suggest fixes, and even run commands for you.</p>
+    <div class="flow-diagram">
+      <div class="flow-step animate-in">
+        <span class="flow-icon">❌</span>
+        <span>Command fails</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">💬</span>
+        <span>Ask @terminal</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">🔍</span>
+        <span>Reads error output</span>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step animate-in">
+        <span class="flow-icon">✅</span>
+        <span>Explains + suggests fix</span>
+      </div>
+    </div>
+    <div class="card-grid" style="margin-top:1em;">
+      <div class="card animate-in">
+        <span class="card-icon">👀</span>
+        <h4>Sees Terminal Output</h4>
+        <p>The <code>@terminal</code> agent can read your <strong>terminal's visible output</strong> — error messages, stack traces, command results. No need to copy-paste errors into Chat.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🐛</span>
+        <h4>Explains Errors</h4>
+        <p>Your build fails? Ask: <em>"@terminal why did my build fail?"</em> Copilot reads the error output, explains the root cause, and suggests a fix — all in context.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔧</span>
+        <h4>Suggests Fixes</h4>
+        <p>Beyond explanation, <code>@terminal</code> suggests <strong>specific commands to fix the problem</strong>. Missing dependency? It suggests the install command. Wrong config? It shows the correction.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">▶️</span>
+        <h4>Runs Commands</h4>
+        <p>In Agent mode, <code>@terminal</code> can <strong>run commands directly</strong> in your terminal. It can execute the fix, verify the result, and continue assisting — a full debug loop.</p>
+      </div>
+    </div>
+    <pre><code><span class="com"># Example @terminal conversation:</span>
+
+<span class="com"># Terminal shows: ModuleNotFoundError: No module named 'pandas'</span>
+<span class="com">#</span>
+<span class="com"># YOU: "@terminal why did my script fail?"</span>
+<span class="com">#</span>
+<span class="com"># COPILOT: "Your script failed because the 'pandas' module</span>
+<span class="com"># is not installed in your current Python environment.</span>
+<span class="com"># Run: pip install pandas"</span>
+<span class="com">#</span>
+<span class="com"># YOU: "@terminal run that command"</span>
+<span class="com">#</span>
+<span class="com"># COPILOT: [runs pip install pandas in terminal]</span>
+<span class="com"># "pandas has been installed. Try running your script again."</span></code></pre>
+  </section>
+
+  <!-- Slide 7: Tips and Safety -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Tips and Safety</h2>
+    <p>Terminal commands can have permanent effects — deleted files, modified configurations, killed processes. Follow these practices to use Copilot CLI safely and effectively.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">👀</span>
+        <h4>Always Review First</h4>
+        <p>Terminal chat and <code>gh copilot suggest</code> both <strong>propose commands for review</strong>. Always read the command before executing it. Understand what it does, especially if it modifies or deletes anything.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💻</span>
+        <h4>OS-Aware</h4>
+        <p>Terminal chat automatically detects your <strong>operating system and shell</strong>. Commands are tailored for your environment — bash on Linux, zsh on Mac, PowerShell on Windows.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Use --dry-run</h4>
+        <p>For destructive operations, ask Copilot to add <strong><code>--dry-run</code></strong> first. Many commands (rsync, npm, etc.) support dry-run mode to preview what would happen without making changes.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📖</span>
+        <h4>Explain Unknown Commands</h4>
+        <p>If Copilot suggests a command you don't understand, use <strong><code>gh copilot explain "command"</code></strong> to get a breakdown. Never run commands you don't understand.</p>
+      </div>
+    </div>
+    <div class="callout callout-warning">
+      <strong>Never blindly execute generated commands that modify or delete files.</strong> AI-generated commands are usually correct, but mistakes can have irreversible consequences. Always review, use <code>--dry-run</code> when available, and keep backups when doing bulk operations.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Hands-on: Terminal Copilot</h2>
+    <p>Practice using Copilot in the terminal with these exercises. Open <strong>example_cli.py</strong> and follow along.</p>
+    <pre><code><span class="com"># Step 1: Open the VS Code terminal</span>
+<span class="com"># Press Ctrl+` to open the integrated terminal.</span>
+
+<span class="com"># Step 2: Try terminal inline chat (Ctrl+I)</span>
+<span class="com"># Press Ctrl+I in the terminal and type:</span>
+<span class="com">#   "list all Python files in this project"</span>
+<span class="com"># Review the generated command, then run it.</span>
+
+<span class="com"># Step 3: Try another command</span>
+<span class="com"># Press Ctrl+I and type:</span>
+<span class="com">#   "show git log as a graph with one line per commit"</span>
+<span class="com"># Copilot generates: git log --oneline --graph --all</span>
+
+<span class="com"># Step 4: Run example_cli.py</span>
+<span class="com"># Run: python example_cli.py</span>
+<span class="com"># It scans the project and summarizes Python file stats.</span>
+<span class="com"># If it errors, ask @terminal to explain the error.</span>
+
+<span class="com"># Step 5: Use @terminal in Chat</span>
+<span class="com"># Open Chat and ask:</span>
+<span class="com">#   "@terminal how do I run this script with a specific path?"</span>
+<span class="com"># Copilot reads the script's argparse setup and tells you.</span>
+
+<span class="com"># Step 6: Try gh copilot (if installed)</span>
+<span class="com"># gh copilot suggest "find files larger than 1MB"</span>
+<span class="com"># gh copilot explain "find . -name '*.py' | xargs wc -l"</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Use terminal inline chat (Ctrl+I) to generate commands from natural language. 2) Use <code>@terminal</code> in Chat to debug script errors. 3) Try <code>gh copilot suggest</code> and <code>gh copilot explain</code> for command-line AI outside VS Code.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">⌨️</span>
+        <h4>Terminal Chat</h4>
+        <p>Press <kbd>Ctrl+I</kbd> in the VS Code terminal to type natural language and get shell commands. Commands are proposed for review — never auto-executed.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">💡</span>
+        <h4>gh copilot suggest</h4>
+        <p>Generate commands from any terminal using <code>gh copilot suggest</code>. Works outside VS Code, adapts to your OS and shell, and supports all common operations.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">📖</span>
+        <h4>gh copilot explain</h4>
+        <p>Don't understand a command? Use <code>gh copilot explain</code> to get a plain-English breakdown of what each part does. Great for learning and verifying safety.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>@terminal</h4>
+        <p>Use <code>@terminal</code> in VS Code Chat to interact with terminal context. It reads error output, explains failures, suggests fixes, and can run commands for you.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🧠</span>
+        <h4>Smart Commands</h4>
+        <p>Copilot generates OS-aware, shell-specific commands. It knows the difference between bash, zsh, and PowerShell — and generates the right syntax for your environment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 21</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> How do you activate terminal inline chat?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Type 'help'</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Press Ctrl+I / Cmd+I in the terminal</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Click a button</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Run a script</div>
+        </div>
+        <div class="quiz-explanation">Press <strong>Ctrl+I</strong> (Windows/Linux) or <strong>Cmd+I</strong> (Mac) while focused in the VS Code integrated terminal. This opens a natural language input where you type what you want, and Copilot generates the appropriate shell command for review.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> What does <code>gh copilot explain</code> do?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Generates a command</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Runs a command</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Explains what a command does</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Installs Copilot</div>
+        </div>
+        <div class="quiz-explanation"><strong><code>gh copilot explain</code></strong> takes a command as input and provides a plain-English explanation of what it does. It breaks down each part of the command, explaining flags, pipes, and operations — perfect for understanding complex or unfamiliar commands before running them.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What should you do before running a generated terminal command?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Nothing, just run it</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Review it carefully</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Save all files</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Close VS Code</div>
+        </div>
+        <div class="quiz-explanation"><strong>Review it carefully</strong> before executing. AI-generated commands are usually correct, but mistakes can have irreversible consequences — especially commands that delete files, modify configurations, or affect running processes. Always understand what a command does before running it.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Advanced Workflows &amp; Capstone — Combine Everything</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../20-code-review/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../22-advanced-workflows/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../20-code-review/index.html">← Code Review</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 21 of 22</a>
+  <a href="../22-advanced-workflows/index.html">Advanced Workflows →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

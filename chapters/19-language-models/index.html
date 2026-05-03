@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="chapter" content="19-language-models">
+  <title>Chapter 19 — Language Models | Mastering GitHub Copilot</title>
+  <link rel="stylesheet" href="../../assets/css/slides.css?v=3">
+</head>
+<body>
+<div class="slide-deck">
+
+  <!-- Slide 1: Title -->
+  <section class="slide title-slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h1>Language Models</h1>
+    <p class="subtitle">Choose the right model for every task — GPT-4o, Claude, Gemini, and more</p>
+  </section>
+
+  <!-- Slide 2: Learning Objectives -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Learning Objectives</h2>
+    <ul class="objectives">
+      <li class="animate-in">Understand multi-model support in VS Code</li>
+      <li class="animate-in">Switch models for different tasks</li>
+      <li class="animate-in">Compare model strengths and trade-offs</li>
+      <li class="animate-in">Configure BYOK (Bring Your Own Key) models</li>
+    </ul>
+  </section>
+
+  <!-- Slide 3: Multi-Model Copilot -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Multi-Model Copilot</h2>
+    <p>VS Code Copilot now supports <strong>multiple AI models</strong> from different providers. You can choose which model to use via the <strong>model picker</strong> at the top of the Chat panel. Each model excels in different scenarios — picking the right one can dramatically improve results.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🟢</span>
+        <h4>GPT-4o (OpenAI)</h4>
+        <p>Great <strong>all-round model</strong>. Reliable for most coding tasks: code generation, debugging, refactoring, and documentation. The default choice and a solid starting point for any task.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🟣</span>
+        <h4>Claude Sonnet (Anthropic)</h4>
+        <p>Excellent for <strong>nuanced code and reasoning</strong>. Particularly strong at understanding complex architecture, generating well-structured code, and providing detailed explanations of trade-offs.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔵</span>
+        <h4>Gemini (Google)</h4>
+        <p><strong>Fast and multi-language capable</strong>. Strong at cross-language tasks, very large context windows (up to 1M tokens), and quick iteration. Great when you need to process large codebases at once.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🟠</span>
+        <h4>o1 / o3 (OpenAI)</h4>
+        <p>Purpose-built for <strong>reasoning-heavy problems</strong>. Excels at math, algorithms, complex logic, and multi-step reasoning. Slower but significantly more accurate on hard problems.</p>
+      </div>
+    </div>
+    <div class="callout callout-info">
+      <strong>How to access:</strong> Click the model name at the top of the Chat panel to open the model picker dropdown. All available models are listed there. You can switch models at any time — even mid-conversation.
+    </div>
+  </section>
+
+  <!-- Slide 4: Switching Models -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Switching Models</h2>
+    <p>Click the <strong>model picker dropdown</strong> in the Chat panel to switch between models. Each conversation can use a different model, and you can change models at any time based on the task at hand.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">⚡</span>
+        <h4>Quick Edits → GPT-4o-mini</h4>
+        <p>The <strong>fastest model</strong>. Perfect for simple tasks: adding type hints, renaming variables, generating boilerplate, writing docstrings. Low latency means rapid iteration.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧠</span>
+        <h4>Complex Architecture → Claude Sonnet</h4>
+        <p>Best for <strong>nuanced reasoning</strong>. Use when designing patterns, refactoring complex code, discussing architecture trade-offs, or generating well-structured implementations.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">📦</span>
+        <h4>Multi-File Refactor → GPT-4o</h4>
+        <p><strong>Reliable with large context</strong>. Use for tasks that span multiple files, require understanding of project structure, or need consistent behavior across a large codebase.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔬</span>
+        <h4>Math / Algorithms → o1</h4>
+        <p>Designed for <strong>deep reasoning</strong>. Use when solving algorithmic problems, optimizing complexity, proving correctness, or working through multi-step mathematical logic.</p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Model selection does NOT affect your Copilot subscription — try them all!</strong> Switching models is free within your plan. Experiment with different models to discover which works best for each type of task. There is no penalty for trying.
+    </div>
+  </section>
+
+  <!-- Slide 5: BYOK — Bring Your Own Key -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>BYOK — Bring Your Own Key</h2>
+    <p>For models <strong>not included in Copilot</strong> by default, you can bring your own API key. This lets you use any compatible model from any provider — including local models running on your own hardware.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">☁️</span>
+        <h4>Azure OpenAI</h4>
+        <p>Connect to your <strong>Azure OpenAI endpoints</strong> for enterprise-grade models with data residency controls. Ideal for organizations with compliance requirements.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🏠</span>
+        <h4>Local Models (Ollama)</h4>
+        <p>Run models <strong>locally on your machine</strong> via Ollama. No data leaves your computer — perfect for sensitive code, air-gapped environments, or offline development.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔌</span>
+        <h4>OpenAI-Compatible APIs</h4>
+        <p>Any provider with an <strong>OpenAI-compatible API</strong> works. Connect to services like Together AI, Fireworks, Groq, or any custom endpoint that speaks the OpenAI protocol.</p>
+      </div>
+    </div>
+    <p style="margin-top:1em;">Configure BYOK models in VS Code settings:</p>
+    <pre><code><span class="com">// settings.json — BYOK model configuration</span>
+{
+  <span class="str">"github.copilot.chat.models"</span>: [
+    {
+      <span class="str">"vendor"</span>: <span class="str">"copilot"</span>,
+      <span class="str">"family"</span>: <span class="str">"custom-azure-gpt4"</span>,
+      <span class="str">"id"</span>: <span class="str">"azure-gpt-4o"</span>,
+      <span class="str">"name"</span>: <span class="str">"My Azure GPT-4o"</span>,
+      <span class="str">"url"</span>: <span class="str">"https://my-endpoint.openai.azure.com/"</span>,
+      <span class="str">"apiKey"</span>: <span class="str">"your-azure-api-key"</span>
+    },
+    {
+      <span class="str">"vendor"</span>: <span class="str">"copilot"</span>,
+      <span class="str">"family"</span>: <span class="str">"ollama-local"</span>,
+      <span class="str">"id"</span>: <span class="str">"ollama-codellama"</span>,
+      <span class="str">"name"</span>: <span class="str">"Local CodeLlama"</span>,
+      <span class="str">"url"</span>: <span class="str">"http://localhost:11434/v1"</span>
+    }
+  ]
+}</code></pre>
+    <div class="callout callout-info">
+      <strong>Security note:</strong> Never commit API keys to version control. Use VS Code's <strong>user settings</strong> (not workspace settings) for keys, or use environment variables referenced in the configuration.
+    </div>
+  </section>
+
+  <!-- Slide 6: Model Comparison -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Model Comparison</h2>
+    <p>Different models have different strengths. Use this table as a reference when choosing which model to use for a given task.</p>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>GPT-4o-mini</th>
+            <th>GPT-4o</th>
+            <th>Claude Sonnet</th>
+            <th>o1 / o3</th>
+            <th>Gemini 2.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Speed</strong></td>
+            <td>⚡ Fastest</td>
+            <td>🟡 Moderate</td>
+            <td>🟢 Fast</td>
+            <td>🔴 Slower</td>
+            <td>🟢 Fast</td>
+          </tr>
+          <tr>
+            <td><strong>Reasoning</strong></td>
+            <td>🟡 Good</td>
+            <td>🟢 Very good</td>
+            <td>🟢 Excellent</td>
+            <td>⭐ Best</td>
+            <td>🟢 Very good</td>
+          </tr>
+          <tr>
+            <td><strong>Code Quality</strong></td>
+            <td>🟡 Good</td>
+            <td>🟢 Excellent</td>
+            <td>🟢 Excellent</td>
+            <td>🟢 Excellent</td>
+            <td>🟢 Very good</td>
+          </tr>
+          <tr>
+            <td><strong>Context Window</strong></td>
+            <td>128K tokens</td>
+            <td>128K tokens</td>
+            <td>200K tokens</td>
+            <td>128K tokens</td>
+            <td>1M tokens</td>
+          </tr>
+          <tr>
+            <td><strong>Cost Efficiency</strong></td>
+            <td>⭐ Best</td>
+            <td>🟢 Good</td>
+            <td>🟢 Good</td>
+            <td>🔴 Expensive</td>
+            <td>🟡 Moderate</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Rule of thumb:</strong> Start with GPT-4o (good default). Switch to mini for speed, Claude for nuance, o1 for hard reasoning, Gemini for massive context. The best model depends on the specific task — there is no single "best" model for everything.
+    </div>
+  </section>
+
+  <!-- Slide 7: Best Practices -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Best Practices</h2>
+    <p>Getting the most out of multi-model support requires knowing <strong>when to switch</strong> and how to work effectively with different models.</p>
+    <div class="card-grid">
+      <div class="card animate-in">
+        <span class="card-icon">🎯</span>
+        <h4>Start with the Default</h4>
+        <p>Begin every task with <strong>GPT-4o</strong>. It handles the majority of coding tasks well. Only switch when you hit a specific limitation — don't over-optimize model selection.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🔄</span>
+        <h4>Switch When Needed</h4>
+        <p>More nuanced reasoning → <strong>Claude</strong>. Deep logic or math → <strong>o1</strong>. Fast iteration → <strong>mini</strong>. Very large context → <strong>Gemini</strong>. Let the task drive the model choice.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">💬</span>
+        <h4>Keep Conversations Focused</h4>
+        <p>Model switches <strong>don't carry context</strong> to a new conversation. If you switch models, start a new conversation with clear context. Or continue in the same conversation if the model supports it.</p>
+      </div>
+      <div class="card animate-in">
+        <span class="card-icon">🧪</span>
+        <h4>Experiment Freely</h4>
+        <p>Try the same prompt with different models. You'll quickly develop intuition for which model handles which tasks best. <strong>The best model varies by task.</strong></p>
+      </div>
+    </div>
+    <div class="callout callout-tip">
+      <strong>Experiment freely. The best model varies by task.</strong> Over time, you'll build a personal mental model of which AI model excels where. There's no substitute for hands-on experimentation — and switching is instant and free.
+    </div>
+  </section>
+
+  <!-- Slide 8: Hands-on -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Hands-on: Multi-Model Exploration</h2>
+    <p>Open <strong>example_models.py</strong> and try each task with a different model. See first-hand how model choice affects results.</p>
+    <pre><code><span class="com"># Step 1: Open example_models.py</span>
+<span class="com"># Review the three task sections — each is designed</span>
+<span class="com"># to showcase a different model's strengths.</span>
+
+<span class="com"># Step 2: Task 1 — Quick Type Hints (try GPT-4o-mini)</span>
+<span class="com"># Select calculate_statistics() and filter_and_transform()</span>
+<span class="com"># Ask Copilot: "Add type hints to all functions"</span>
+<span class="com"># Mini is fast and handles simple code transformations well.</span>
+
+<span class="com"># Step 3: Task 2 — Strategy Pattern (try Claude Sonnet)</span>
+<span class="com"># Select the TaskSorter class</span>
+<span class="com"># Ask Copilot: "Refactor to use the Strategy pattern"</span>
+<span class="com"># Claude excels at nuanced design pattern refactoring.</span>
+
+<span class="com"># Step 4: Task 3 — Algorithm Optimization (try o1)</span>
+<span class="com"># Select find_pairs_with_sum() and longest_increasing_subsequence()</span>
+<span class="com"># Ask Copilot: "Optimize the algorithm complexity"</span>
+<span class="com"># o1 is best at deep reasoning and algorithmic optimization.</span>
+
+<span class="com"># Step 5: Compare Results</span>
+<span class="com"># Try the same task with different models.</span>
+<span class="com"># Notice: speed differences, code quality, explanations.</span>
+<span class="com"># Each model has a different style and set of strengths.</span></code></pre>
+    <div class="callout callout-tip">
+      <strong>Exercise goals:</strong> 1) Learn to use the model picker to switch between models. 2) See how different models handle the same task differently. 3) Develop intuition for when to use which model. 4) Experience the speed/quality trade-offs first-hand.
+    </div>
+  </section>
+
+  <!-- Slide 9: Infographic Summary -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Chapter Summary</h2>
+    <div class="infographic">
+      <div class="info-card animate-in">
+        <span class="icon">🤖</span>
+        <h4>Multi-Model</h4>
+        <p>VS Code Copilot supports multiple AI models from different providers — GPT-4o, Claude Sonnet, Gemini, o1, and more. Each model has unique strengths suited to different tasks.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔄</span>
+        <h4>Model Picker</h4>
+        <p>Switch models instantly via the dropdown at the top of the Chat panel. Each conversation can use a different model — no configuration required.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🔑</span>
+        <h4>BYOK</h4>
+        <p>Bring Your Own Key to connect custom models — Azure OpenAI, Ollama for local models, or any OpenAI-compatible API endpoint. Full flexibility for enterprise and offline use.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">🎯</span>
+        <h4>Smart Switching</h4>
+        <p>Match the model to the task: mini for speed, GPT-4o for reliability, Claude for nuance, o1 for deep reasoning, Gemini for massive context.</p>
+      </div>
+      <div class="info-card animate-in">
+        <span class="icon">⭐</span>
+        <h4>Best Match</h4>
+        <p>There is no single "best" model. The optimal choice depends on the task. Experiment freely — model switching is instant and included in your subscription.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 10: Quiz -->
+  <section class="slide">
+    <span class="chapter-badge">Chapter 19</span>
+    <h2>Knowledge Check</h2>
+    <div class="quiz-container">
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q1.</span> How do you change the model in VS Code Copilot?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Edit settings.json</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Use the model picker in the Chat panel</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Install an extension</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Run a command</div>
+        </div>
+        <div class="quiz-explanation">Use the <strong>model picker in the Chat panel</strong>. Click the model name at the top of the Chat panel to open a dropdown and select a different model. No extension installation or settings changes required.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="C">
+        <h4><span class="q-number">Q2.</span> Which model family is best for deep reasoning and math?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>GPT-4o-mini</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Claude</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>o1 / o3 reasoning models</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Gemini</div>
+        </div>
+        <div class="quiz-explanation">The <strong>o1 / o3 reasoning models</strong> are specifically designed for deep reasoning and mathematical problem-solving. They use chain-of-thought reasoning to work through complex multi-step problems more accurately than general-purpose models.</div>
+      </div>
+
+      <div class="quiz-question" data-answer="B">
+        <h4><span class="q-number">Q3.</span> What does BYOK stand for?</h4>
+        <div class="quiz-options">
+          <div class="quiz-option" data-letter="A"><span class="option-letter">A</span>Build Your Own Kernel</div>
+          <div class="quiz-option" data-letter="B"><span class="option-letter">B</span>Bring Your Own Key</div>
+          <div class="quiz-option" data-letter="C"><span class="option-letter">C</span>Better Yield On Keyboards</div>
+          <div class="quiz-option" data-letter="D"><span class="option-letter">D</span>Binary Year One Kit</div>
+        </div>
+        <div class="quiz-explanation"><strong>Bring Your Own Key</strong> — BYOK lets you connect your own API keys from providers like Azure OpenAI, Anthropic, or local models via Ollama. The configured models appear in the model picker alongside the built-in Copilot models.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 11: Navigation -->
+  <section class="slide title-slide">
+    <h2>Up Next</h2>
+    <p class="subtitle">Code Review with Copilot — Smart Review &amp; Commit Messages</p>
+    <div style="margin-top:2em; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <a href="../18-hooks/index.html" class="btn btn-ghost">← Previous Chapter</a>
+      <a href="../../toc.html" class="btn btn-secondary"> All Chapters</a>
+      <a href="../../index.html" class="btn btn-ghost">&#127968; Course Home</a>
+      <a href="../20-code-review/index.html" class="btn btn-primary">Next Chapter →</a>
+    </div>
+  </section>
+
+</div>
+
+<nav class="chapter-nav">
+  <a href="../18-hooks/index.html">← Hooks</a>
+  <a href="../../index.html" class="nav-home" title="Course Home">&#127968;</a>
+  <a href="../../toc.html" class="nav-center" title="All Chapters"> 19 of 22</a>
+  <a href="../20-code-review/index.html">Code Review →</a>
+</nav>
+
+<script src="../../assets/js/slides.js?v=3"></script>
+<script src="../../assets/js/codeblocks.js?v=3"></script>
+<script src="../../assets/js/quiz.js?v=2"></script>
+</body>
+</html>

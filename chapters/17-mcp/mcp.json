@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "sqlite-tasks": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "mcp_server_sqlite", "--db-path", "./tasks.db"],
+      "description": "SQLite MCP server for the tasks database",
+      "env": {
+        "PYTHONPATH": "."
+      }
+    },
+    "filesystem": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-filesystem", "--root", "."],
+      "description": "Filesystem access MCP server"
+    }
+  }
+}
